@@ -169,13 +169,18 @@ nav{{display:none}}.strip .wrap{{grid-template-columns:1fr}}.strip .cell{{border
 <div class="eyebrow">Finance analyst portfolio · real data, checked in code</div>
 <h1>{name}</h1>
 <p class="lede">Four projects built on real data. Two do what an equity or corporate finance analyst does every week: read the filings, benchmark companies against each other, and turn the numbers into a valuation view you can defend. The other two optimise a ten-stock portfolio on five years of market prices and catch card fraud in 284,807 real transactions. Every figure traces to a primary source.</p>
+<div class="brief" style="margin:28px 0 0">
+<div class="card"><h4>Education</h4><p>{html.escape(P.get('school',''))} — graduating {html.escape(P.get('graduation',''))}.</p></div>
+<div class="card"><h4>Seeking</h4><p>Summer 2027 internships: finance, product management and analyst roles.</p></div>
+<div class="card"><h4>Availability</h4><p>Available for full-time roles after graduation.</p></div>
+</div>
 </div>
 <div class="strip"><div class="wrap">
 <div class="cell"><small>Project 1 · Peer analysis</small><b>3 companies</b><span>5 years of statements each, FY2021 to FY2025</span></div>
 <div class="cell"><small>Project 2 · Valuation</small><b>${ps:.2f} vs ${PR['MNST']:.2f}</b><span>DCF value per share against Monster's price</span></div>
 <div class="cell"><small>Project 3 · Optimisation</small><b>26.4% → 12.8%</b><span>Average single-stock volatility vs the minimum-volatility mix</span></div>
 <div class="cell"><small>Project 4 · Fraud detection</small><b>84 of 98</b><span>Frauds caught on held-out data, with 13 false alarms</span></div>
-<div class="cell"><small>Data</small><b>10 SEC filings</b><span>10-K, 10-Q and 8-K, cross-checked with accounting identities</span></div>
+<div class="cell"><small>Data</small><b>3 primary sources</b><span>10 SEC filings · 5 years of market prices · 284,807 transactions, each checked in code</span></div>
 </div></div></div>
 
 <section><div class="wrap">
@@ -185,7 +190,7 @@ nav{{display:none}}.strip .wrap{{grid-template-columns:1fr}}.strip .cell{{border
 <div class="card"><h4>Valuation</h4><ul><li>Discounted cash flow with CAPM discount rate</li><li>WACC and terminal growth sensitivity</li><li>Reverse DCF and trading comparables</li></ul></div>
 <div class="card"><h4>Quant</h4><ul><li>Markowitz mean-variance optimisation</li><li>Efficient frontier, max-Sharpe and minimum-volatility portfolios</li><li>Correlation and diversification analysis</li></ul></div>
 <div class="card"><h4>Machine learning</h4><ul><li>Gradient boosting and logistic regression</li><li>Precision, recall and PR-AUC under class imbalance</li><li>Cost-based decision thresholds, tested out of sample</li></ul></div>
-<div class="card"><h4>Rigor</h4><ul><li>Primary sources only, with accession numbers</li><li>Accounting identities checked in code</li><li>Stock split and fiscal calendar adjustments</li></ul></div>
+<div class="card"><h4>Rigor</h4><ul><li>Primary sources only, with accession numbers</li><li>Accounting identities checked in code</li><li>Split-adjusted prices verified; dataset checksum matched</li><li>Models and thresholds tested out of sample</li></ul></div>
 </div></div></section>
 
 <section id="p1"><div class="wrap">
@@ -305,7 +310,7 @@ nav{{display:none}}.strip .wrap{{grid-template-columns:1fr}}.strip .cell{{border
 </div></section>
 
 <section id="contact"><div class="wrap"><div class="num">CONTACT</div><h2>Let's talk</h2>
-<p class="sub">I’m interested in opportunities in finance and would welcome the chance to connect.</p><p>{contact_html}</p></div></section>
+<p class="sub">I’m seeking Summer 2027 internships in finance, product management and analyst roles, and full-time roles after graduating from {html.escape(P.get('school',''))} in {html.escape(P.get('graduation',''))}. I’d welcome the chance to connect.</p><p>{contact_html}</p></div></section>
 </main>
 <footer><div class="wrap">© {name}. Figures from company filings with the U.S. SEC, market price history and the ULB credit-card fraud dataset; educational use only, not investment advice.</div></footer>
 <script id="data" type="application/json">{json.dumps(dict(D,dcf=dict(assump=DC['base_assump'],coe=DC['coe'])),default=float)}</script>
