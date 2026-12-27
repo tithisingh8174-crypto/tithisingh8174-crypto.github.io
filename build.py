@@ -285,6 +285,23 @@ nav{{display:none}}.strip .wrap{{grid-template-columns:1fr}}.strip .cell{{border
 <li>Computed P/E ratios for Monster ({m['pe']:.1f}x) and Coca-Cola ({T['KO']['pe']:.1f}x) match the quote pages' own trailing P/E (40.9x and 27.6x), which validates the TTM EPS build and the split adjustment.</li>
 <li>Units differ by filing (Monster in thousands, PepsiCo's FY2023 income statement in dollars) and Coca-Cola and PepsiCo use 52/53-week fiscal years; all are normalised to $ millions.</li></ul>
 <p class="note">Limits: five-year DCF with a single terminal growth rate; no segment or geographic build. This is an educational project, not investment advice.</p></div></div>
+<div class="grid2"><div class="panel"><h3>Market prices used (Project 3)</h3><ul class="src">
+<li><b>Yahoo Finance chart API</b><span>Dividend- and split-adjusted daily closes for KO, PEP, MNST, AAPL, MSFT, JPM, XOM, PG, WMT and NVDA; downloaded 2026-12-27; 1,557 trading days each, 2020-10-14 to 2026-12-24</span></li>
+<li><b>Analysis windows</b><span>5-year: 2021-12-27 to 2026-12-24 (1,254 daily returns); 3-year: 2023-12-26 to 2026-12-24 (752 daily returns)</span></li></ul>
+<h3 style="margin-top:20px">How I checked the prices</h3><ul>
+<li>All ten series share the same 1,557 trading days with no missing adjusted closes on common days.</li>
+<li>Split adjustment checked explicitly: Monster split 2-for-1 on 2026-08-11 and its adjusted series shows no −50% jump that month (daily returns −4.0% to +4.1%); Walmart (3-for-1, 2024-02-26) and NVIDIA (10-for-1, 2024-06-10) are likewise adjusted, and dividends are included, so returns are total returns.</li>
+<li>Largest absolute daily move per ticker sanity-checked; no split-like −50%, −67% or −90% artefacts.</li>
+<li>Stooq was tried first and returned a browser-verification page instead of data, so no Stooq data was used.</li></ul>
+<p class="note">Limits: ten large caps chosen today (selection bias); historical average returns are noisy, which is what the frontier is most sensitive to; in-sample Sharpe overstates what the same weights should earn next; no transaction costs or taxes. Educational project, not investment advice.</p></div>
+<div class="panel"><h3>Fraud dataset used (Project 4)</h3><ul class="src">
+<li><b>ULB credit-card fraud dataset, via OpenML 1597</b><span>284,807 transactions by European cardholders over two days in September 2013, collected with Worldline; downloaded 2026-12-27</span></li>
+<li><b>Citation</b><span>Dal Pozzolo, Caelen, Johnson &amp; Bontempi (2015), “Calibrating Probability with Undersampling for Unbalanced Classification”</span></li></ul>
+<h3 style="margin-top:20px">How I checked the dataset</h3><ul>
+<li>File MD5 178bcf9bb1f31a3dfe12d0e577884add matches OpenML's published checksum for dataset 1597.</li>
+<li>Verified counts: 284,807 rows; 492 frauds (0.1727%); 284,315 legitimate; 0 missing values; 1,081 exact duplicate rows kept and disclosed.</li>
+<li>Stratified 80/20 split (seed 42): 227,845 transactions (394 frauds) train, 56,962 (98 frauds) test. Scaling fit on training data only; the alarm threshold was chosen on training out-of-fold predictions and applied once to the test set.</li></ul>
+<p class="note">Limits: features V1–V28 are PCA-anonymised, so the model ranks transactions but cannot explain fraud in business terms; two days from one European portfolio in 2013 will not match today's fraud patterns; with only 98 test frauds the operating-point counts carry wide uncertainty; amounts are in dataset units, currency not stated. Educational project on public research data, not a production system.</p></div></div>
 </div></section>
 
 <section id="contact"><div class="wrap"><div class="num">CONTACT</div><h2>Let's talk</h2>

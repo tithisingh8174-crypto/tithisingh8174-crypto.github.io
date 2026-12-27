@@ -185,120 +185,78 @@ nav{display:none}.strip .wrap{grid-template-columns:1fr}.strip .cell{border-left
 <div class="verdict"><b>Method notes.</b> CAPM: risk-free rate 5.1% (10-year Treasury, mid-October 2026, quoted between 5.1% and 5.2% by different sources), equity risk premium 4.2% (Damodaran implied, Oct 1, 2026), beta 0.66 (Blume-adjusted from a 5-year monthly raw beta of 0.49). A raw beta of 0.49 would give a WACC near 7.2%, which would raise the base value; the sensitivity table covers that range. Share prices were taken from public quote pages on Oct 14–15, 2026 and the PepsiCo quote carries no timestamp, so the price is editable.</div>
 </div></section>
 
-<section id="p3"><div class="wrap"><!-- Project 3 section. build.py inserts this file into index.html. Styles scoped under .ef-; self-contained. -->
-<section class="ef-section" id="efficient-frontier">
+<section id="p3"><div class="wrap"><!-- Project 3 section. build.py inserts this file into index.html. Markup uses the site design system (build.py CSS); only chart/select tweaks are scoped under .ef. -->
 <style>
-.ef-section{max-width:760px;line-height:1.55}
-.ef-section h2{font-size:1.7rem;line-height:1.25;margin:.2em 0 .4em}
-.ef-section h3{font-size:1.05rem;margin:1.4em 0 .4em}
-.ef-kicker{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;opacity:.65}
-.ef-headline{font-size:1.12rem}
-.ef-cards{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
-.ef-card{flex:1 1 150px;border:1px solid rgba(128,128,128,.35);border-radius:8px;padding:12px}
-.ef-card .ef-big{font-size:1.35rem;font-weight:bold}
-.ef-card .ef-lab{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;opacity:.65}
-.ef-controls{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:14px 0;font-size:.9rem}
-.ef-controls label{display:flex;flex-direction:column;gap:4px}
-.ef-controls select,.ef-controls input{font-size:1rem;padding:6px 8px;background:transparent;color:inherit;border:1px solid rgba(128,128,128,.5);border-radius:6px;width:130px}
-.ef-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.ef-section table{border-collapse:collapse;width:100%;font-size:.88rem;margin:8px 0 16px}
-.ef-section th,.ef-section td{border-bottom:1px solid rgba(128,128,128,.3);padding:6px 8px;text-align:right;white-space:nowrap}
-.ef-section th:first-child,.ef-section td:first-child,.ef-section td:nth-child(2){text-align:left}
-.ef-section svg{width:100%;height:auto;display:block}
-.ef-legend{font-size:.8rem;opacity:.78;margin:4px 0 12px}
-.ef-note{font-size:.9rem;opacity:.78}
-.ef-section ul{padding-left:1.2em}
-@media (max-width:520px){.ef-section h2{font-size:1.4rem}.ef-card{flex:1 1 42%}}
+.ef-sel{width:110px;font:600 14px 'IBM Plex Mono',monospace;padding:6px 8px;border:1px solid var(--rule-strong);border-radius:6px;background:var(--bg);color:var(--ink)}
+.ef-chart svg{display:block;max-width:100%}
+.t td.l{text-align:left;font-family:inherit}
 </style>
-
-<p class="ef-kicker">Project 3 · Portfolio optimisation</p>
+<div class="num">PROJECT 3</div>
 <h2>Ten large-cap stocks: what diversification actually buys you</h2>
-<p class="ef-headline" id="ef-headline">Over five years the average one of these ten stocks had 26.4% annualised volatility. The minimum-volatility mix of the same ten had 12.8% — 52% lower — and even a plain equal-weight portfolio had 14.9%. Diversification did most of that work; optimisation added a smaller, less reliable slice on top.</p>
-
-<div class="ef-cards">
-  <div class="ef-card"><div class="ef-lab">Max-Sharpe portfolio</div>
-    <div class="ef-big" id="ef-ms-sharpe">Sharpe 1.31</div>
-    <div class="ef-note" id="ef-ms-stats">25.6% return · 16.0% vol</div></div>
-  <div class="ef-card"><div class="ef-lab">Minimum-volatility</div>
-    <div class="ef-big" id="ef-mv-vol">12.8% vol</div>
-    <div class="ef-note" id="ef-mv-stats">15.2% return · Sharpe 0.84</div></div>
-  <div class="ef-card"><div class="ef-lab">Equal-weight (10 stocks)</div>
-    <div class="ef-big" id="ef-eq-vol">14.9% vol</div>
-    <div class="ef-note" id="ef-eq-stats">17.9% return · Sharpe 0.90</div></div>
-  <div class="ef-card"><div class="ef-lab">Average single stock</div>
-    <div class="ef-big" id="ef-avg-vol">26.4% vol</div>
-    <div class="ef-note">volatility, same window</div></div>
-</div>
-
-<div class="ef-controls">
-  <label>Lookback
-    <select id="ef-lookback">
-      <option value="5" selected>5 years</option>
-      <option value="3">3 years</option>
-    </select></label>
-  <label>Risk-free rate (% / year)
-    <input id="ef-rf" type="number" min="0" max="10" step="0.1" value="4.5"></label>
-  <span class="ef-note" id="ef-window"></span>
-</div>
-
-<div id="ef-chart" role="img" aria-label="Efficient frontier chart: annualised return against annualised volatility"></div>
-<p class="ef-legend">Grey dots: individual stocks. Blue curve: long-only efficient frontier.
-Coloured markers: max-Sharpe (recomputed when you change the inputs), minimum-volatility,
-equal-weight, and the beverage-only portfolio from Projects 1–2. NVIDIA (54.1% vol, 45.1% return, 5-year) sits off the top-right of the chart and is omitted from the axes so the portfolio region is readable.</p>
-
-<h3>What I analyzed</h3>
-<p>Daily dividend- and split-adjusted closing prices for ten large-cap US stocks — the three beverage companies from Projects 1–2 (KO, PEP, MNST) plus AAPL, MSFT, JPM, XOM, PG, WMT and NVDA — from 2021-12-27 to 2026-12-24 (1,254 daily returns; a 3-year window is in the controls above). From those returns I computed each stock's annualised return and volatility and the full covariance matrix, then traced the long-only efficient frontier (weights between 0 and 1, summing to 1) and solved for the maximum-Sharpe portfolio at a 4.5% risk-free rate and the minimum-volatility portfolio. Two benchmarks keep the optimiser honest: equal-weight across all ten, and equal-weight across just the three beverage stocks.</p>
-
-<h3>What I found</h3>
-<ul>
+<p class="sub" id="ef-headline">Over five years the average one of these ten stocks had 26.4% annualised volatility. The minimum-volatility mix of the same ten had 12.8% — 52% lower — and even a plain equal-weight portfolio had 14.9%. Diversification did most of that work; optimisation added a smaller, less reliable slice on top.</p>
+<div class="brief">
+<div class="card"><h4>What I analyzed</h4><p>Daily dividend- and split-adjusted closing prices for ten large-cap US stocks — the three beverage companies from Projects 1–2 (KO, PEP, MNST) plus AAPL, MSFT, JPM, XOM, PG, WMT and NVDA — from 2021-12-27 to 2026-12-24 (1,254 daily returns; a 3-year window is in the controls above). From those returns I computed each stock's annualised return and volatility and the full covariance matrix, then traced the long-only efficient frontier (weights between 0 and 1, summing to 1) and solved for the maximum-Sharpe portfolio at a 4.5% risk-free rate and the minimum-volatility portfolio. Two benchmarks keep the optimiser honest: equal-weight across all ten, and equal-weight across just the three beverage stocks.</p></div>
+<div class="card"><h4>What I found</h4><ul>
 <li><strong>Diversification is the big effect.</strong> Average pairwise correlation was only 0.25, so combining stocks cut volatility from 26.4% (average single stock) to 14.9% equal-weighted and 12.8% at the minimum-volatility point — with no return assumption needed for the equal-weight result.</li>
 <li><strong>The optimiser concentrates.</strong> The max-Sharpe portfolio (25.6% return, 16.0% vol, Sharpe 1.31 in-sample) holds only 6 of the ten stocks — KO 17.0%, MNST 3.2%, JPM 1.5%, XOM 30.5%, WMT 32.6%, NVDA 15.2% — with WMT and XOM alone at 63% combined, and zero in PEP, AAPL, MSFT, PG. It is mostly a bet that the recent past repeats.</li>
 <li><strong>Single-stock Sharpe ratios are dominated by the window.</strong> Best was WMT (0.84); worst was PEP (-0.16, 1.4% annualised return). NVIDIA returned 45.1% a year arithmetic (35.8% compounded) at 54.1% volatility — the frontier's top end is basically NVIDIA.</li>
 <li><strong>The beverage trio diversifies poorly.</strong> KO–PEP correlation was 0.67 (the highest pair was KO–PEP at 0.67; the lowest KO–NVDA at -0.06). Equal-weight KO/PEP/MNST returned 10.3% at 16.8% vol (Sharpe 0.35) — worse on both axes than the ten-stock equal-weight portfolio. Three stocks in one industry is not a portfolio.</li>
 <li><strong>The "optimal" weights are unstable.</strong> Switch the lookback to 3 years above: the max-Sharpe portfolio becomes KO 34.7%, MNST 1.6%, JPM 10.4%, XOM 14.6%, WMT 25.6%, NVDA 13.2% (Sharpe 1.81 in that window). KO alone jumps from 17.0% to 34.7%. Nothing about the companies changed that much — the historical means the optimiser feeds on are just noisy.</li>
-</ul>
-
-<h3>So what</h3>
-<p>For an investor, the reliable takeaway is the boring one: spreading across genuinely different businesses cut volatility roughly in half here (26.4% to 12.8%), and equal-weighting captured most of that benefit (14.9% vol, Sharpe 0.90) without forecasting anything. The max-Sharpe weights, by contrast, are an in-sample artefact: a frontier built on historical average returns is estimation-error-sensitive, so it loads up on whatever already went up (WMT, XOM, NVDA) and zeroes out whatever lagged (PEP, AAPL, MSFT, PG). I would trust the shape of the frontier — diversification works, correlations are what matter — and not the precise "optimal" weights. Anyone using this seriously would shrink the return estimates toward a common value, cap single-name weights, and judge the result out-of-sample.</p>
-
-<h3>Portfolio weights</h3>
-<div class="ef-scroll"><table>
+</ul></div>
+<div class="card"><h4>So what</h4><p>For an investor, the reliable takeaway is the boring one: spreading across genuinely different businesses cut volatility roughly in half here (26.4% to 12.8%), and equal-weighting captured most of that benefit (14.9% vol, Sharpe 0.90) without forecasting anything. The max-Sharpe weights, by contrast, are an in-sample artefact: a frontier built on historical average returns is estimation-error-sensitive, so it loads up on whatever already went up (WMT, XOM, NVDA) and zeroes out whatever lagged (PEP, AAPL, MSFT, PG). I would trust the shape of the frontier — diversification works, correlations are what matter — and not the precise "optimal" weights. Anyone using this seriously would shrink the return estimates toward a common value, cap single-name weights, and judge the result out-of-sample.</p></div>
+</div>
+<div class="kpis">
+<div class="kpi"><small>Max-Sharpe portfolio</small><b id="ef-ms-sharpe">Sharpe 1.31</b><span class="note" id="ef-ms-stats">25.6% return · 16.0% vol</span></div>
+<div class="kpi"><small>Minimum-volatility</small><b id="ef-mv-vol">12.8% vol</b><span class="note" id="ef-mv-stats">15.2% return · Sharpe 0.84</span></div>
+<div class="kpi"><small>Equal-weight (10 stocks)</small><b id="ef-eq-vol">14.9% vol</b><span class="note" id="ef-eq-stats">17.9% return · Sharpe 0.90</span></div>
+<div class="kpi"><small>Average single stock</small><b id="ef-avg-vol">26.4% vol</b><span class="note">volatility, same window</span></div>
+</div>
+<div class="panel"><h3>Return against volatility</h3>
+<div class="ctl">
+<div><label for="ef-lookback">Lookback</label><select id="ef-lookback" class="ef-sel">
+<option value="5" selected>5 years</option>
+<option value="3">3 years</option>
+</select></div>
+<div><label for="ef-rf">Risk-free rate (% / year)</label><input id="ef-rf" type="number" min="0" max="10" step="0.1" value="4.5"></div>
+</div>
+<p class="note" id="ef-window" style="margin-top:14px"></p>
+<div class="ef-chart" id="ef-chart" role="img" aria-label="Efficient frontier chart: annualised return against annualised volatility"></div>
+<p class="note" style="margin-top:12px">Grey dots: individual stocks. Blue curve: long-only efficient frontier.
+Coloured markers: max-Sharpe (recomputed when you change the inputs), minimum-volatility,
+equal-weight, and the beverage-only portfolio from Projects 1–2. NVIDIA (54.1% vol, 45.1% return, 5-year) sits off the top-right of the chart and is omitted from the axes so the portfolio region is readable.</p>
+</div>
+<div class="panel"><h3>Portfolio weights</h3><div class="tw"><table class="t">
 <thead><tr><th>Ticker</th><th>Max-Sharpe</th><th>Min-vol</th><th>Equal-weight</th><th>Beverage-only</th></tr></thead>
-<tbody id="ef-weights"><tr><td>KO</td><td data-w='ms'>17.0%</td><td>26.4%</td><td>10.0%</td><td>33.3%</td></tr>
-<tr><td>PEP</td><td data-w='ms'>0.0%</td><td>6.4%</td><td>10.0%</td><td>33.3%</td></tr>
-<tr><td>MNST</td><td data-w='ms'>3.2%</td><td>2.5%</td><td>10.0%</td><td>33.3%</td></tr>
-<tr><td>AAPL</td><td data-w='ms'>0.0%</td><td>0.0%</td><td>10.0%</td><td>0.0%</td></tr>
-<tr><td>MSFT</td><td data-w='ms'>0.0%</td><td>9.9%</td><td>10.0%</td><td>0.0%</td></tr>
-<tr><td>JPM</td><td data-w='ms'>1.5%</td><td>9.7%</td><td>10.0%</td><td>0.0%</td></tr>
-<tr><td>XOM</td><td data-w='ms'>30.5%</td><td>15.5%</td><td>10.0%</td><td>0.0%</td></tr>
-<tr><td>PG</td><td data-w='ms'>0.0%</td><td>17.8%</td><td>10.0%</td><td>0.0%</td></tr>
-<tr><td>WMT</td><td data-w='ms'>32.6%</td><td>10.3%</td><td>10.0%</td><td>0.0%</td></tr>
-<tr><td>NVDA</td><td data-w='ms'>15.2%</td><td>1.3%</td><td>10.0%</td><td>0.0%</td></tr></tbody>
+<tbody id="ef-weights"><tr><th scope="row">KO</th><td data-w='ms'>17.0%</td><td>26.4%</td><td>10.0%</td><td>33.3%</td></tr>
+<tr><th scope="row">PEP</th><td data-w='ms'>0.0%</td><td>6.4%</td><td>10.0%</td><td>33.3%</td></tr>
+<tr><th scope="row">MNST</th><td data-w='ms'>3.2%</td><td>2.5%</td><td>10.0%</td><td>33.3%</td></tr>
+<tr><th scope="row">AAPL</th><td data-w='ms'>0.0%</td><td>0.0%</td><td>10.0%</td><td>0.0%</td></tr>
+<tr><th scope="row">MSFT</th><td data-w='ms'>0.0%</td><td>9.9%</td><td>10.0%</td><td>0.0%</td></tr>
+<tr><th scope="row">JPM</th><td data-w='ms'>1.5%</td><td>9.7%</td><td>10.0%</td><td>0.0%</td></tr>
+<tr><th scope="row">XOM</th><td data-w='ms'>30.5%</td><td>15.5%</td><td>10.0%</td><td>0.0%</td></tr>
+<tr><th scope="row">PG</th><td data-w='ms'>0.0%</td><td>17.8%</td><td>10.0%</td><td>0.0%</td></tr>
+<tr><th scope="row">WMT</th><td data-w='ms'>32.6%</td><td>10.3%</td><td>10.0%</td><td>0.0%</td></tr>
+<tr><th scope="row">NVDA</th><td data-w='ms'>15.2%</td><td>1.3%</td><td>10.0%</td><td>0.0%</td></tr></tbody>
 <tfoot id="ef-weight-stats"></tfoot>
-</table></div>
-
-<h3>Each stock on its own</h3>
-<div class="ef-scroll"><table>
+</table></div></div>
+<div class="panel"><h3>Each stock on its own</h3><div class="tw"><table class="t">
 <thead><tr><th>Ticker</th><th>Company</th><th>Ann. return</th><th>CAGR</th><th>Volatility</th><th>Sharpe</th></tr></thead>
-<tbody id="ef-assets"><tr><td>KO</td><td>Coca-Cola</td><td>13.8%</td><td>13.1%</td><td>16.7%</td><td>0.56</td></tr>
-<tr><td>PEP</td><td>PepsiCo</td><td>1.4%</td><td>-0.5%</td><td>19.4%</td><td>-0.16</td></tr>
-<tr><td>MNST</td><td>Monster Beverage</td><td>15.8%</td><td>13.5%</td><td>25.1%</td><td>0.45</td></tr>
-<tr><td>AAPL</td><td>Apple</td><td>17.4%</td><td>14.5%</td><td>27.9%</td><td>0.46</td></tr>
-<tr><td>MSFT</td><td>Microsoft</td><td>11.1%</td><td>7.3%</td><td>28.7%</td><td>0.23</td></tr>
-<tr><td>JPM</td><td>JPMorgan Chase</td><td>19.1%</td><td>17.4%</td><td>24.5%</td><td>0.60</td></tr>
-<tr><td>XOM</td><td>Exxon Mobil</td><td>26.1%</td><td>25.1%</td><td>26.7%</td><td>0.81</td></tr>
-<tr><td>PG</td><td>Procter & Gamble</td><td>6.0%</td><td>4.4%</td><td>18.5%</td><td>0.08</td></tr>
-<tr><td>WMT</td><td>Walmart</td><td>23.5%</td><td>23.1%</td><td>22.7%</td><td>0.84</td></tr>
-<tr><td>NVDA</td><td>NVIDIA</td><td>45.1%</td><td>35.8%</td><td>54.1%</td><td>0.75</td></tr></tbody>
+<tbody id="ef-assets"><tr><th scope="row">KO</th><td class="l">Coca-Cola</td><td>13.8%</td><td>13.1%</td><td>16.7%</td><td>0.56</td></tr>
+<tr><th scope="row">PEP</th><td class="l">PepsiCo</td><td>1.4%</td><td>-0.5%</td><td>19.4%</td><td>-0.16</td></tr>
+<tr><th scope="row">MNST</th><td class="l">Monster Beverage</td><td>15.8%</td><td>13.5%</td><td>25.1%</td><td>0.45</td></tr>
+<tr><th scope="row">AAPL</th><td class="l">Apple</td><td>17.4%</td><td>14.5%</td><td>27.9%</td><td>0.46</td></tr>
+<tr><th scope="row">MSFT</th><td class="l">Microsoft</td><td>11.1%</td><td>7.3%</td><td>28.7%</td><td>0.23</td></tr>
+<tr><th scope="row">JPM</th><td class="l">JPMorgan Chase</td><td>19.1%</td><td>17.4%</td><td>24.5%</td><td>0.60</td></tr>
+<tr><th scope="row">XOM</th><td class="l">Exxon Mobil</td><td>26.1%</td><td>25.1%</td><td>26.7%</td><td>0.81</td></tr>
+<tr><th scope="row">PG</th><td class="l">Procter & Gamble</td><td>6.0%</td><td>4.4%</td><td>18.5%</td><td>0.08</td></tr>
+<tr><th scope="row">WMT</th><td class="l">Walmart</td><td>23.5%</td><td>23.1%</td><td>22.7%</td><td>0.84</td></tr>
+<tr><th scope="row">NVDA</th><td class="l">NVIDIA</td><td>45.1%</td><td>35.8%</td><td>54.1%</td><td>0.75</td></tr></tbody>
 </table></div>
-<p class="ef-note">Annualised return is the arithmetic mean of daily returns × 252 (the input the
+<p class="note" style="margin-top:12px">Annualised return is the arithmetic mean of daily returns × 252 (the input the
 optimiser uses); CAGR is the compounded growth actually delivered. The gap between them is
-volatility drag, largest for NVIDIA.</p>
-
-<h3>Method, sources and limits</h3>
-<p class="ef-note">Prices: Yahoo Finance chart API, dividend- and split-adjusted daily closes, downloaded 2026-12-27; full series 2020-10-14 to 2026-12-24 for every ticker, no missing values on common trading days. (Stooq's CSV endpoint was tried first and returned a browser-verification page instead of data.) Split adjustment was checked explicitly: Monster split 2-for-1 on 2026-08-11 and its adjusted series shows no −50% jump that month (daily moves between −4.0% and +4.1%); Walmart (3-for-1, Feb 2024) and NVIDIA (10-for-1, Jun 2024) are likewise adjusted, and dividends are included, so returns are total returns. Returns are daily simple returns; annualised mean = daily mean × 252, volatility = daily standard deviation × √252, covariance × 252. Portfolios are long-only, fully invested, rebalanced frictionlessly; no transaction costs, taxes or slippage. Sharpe ratios use a 4.5% risk-free rate unless you change it above — the max-Sharpe weights and headline stats recompute in your browser from the embedded means and covariance matrix. Limits: ten large caps chosen today (survivorship/selection bias — these are companies that already won); historical means are noisy estimates of future returns, which is exactly what the frontier is most sensitive to; correlations estimated over a mostly rising market can spike in a crisis; everything is in-sample, so the max-Sharpe Sharpe of 1.31 overstates what the same weights should be expected to earn next.</p>
-<p class="ef-note">Educational project, not investment advice. Past returns do not predict future returns.</p>
-
+volatility drag, largest for NVIDIA.</p></div>
+<div class="verdict"><b>Method, sources and limits.</b> Prices: Yahoo Finance chart API, dividend- and split-adjusted daily closes, downloaded 2026-12-27; full series 2020-10-14 to 2026-12-24 for every ticker, no missing values on common trading days. (Stooq's CSV endpoint was tried first and returned a browser-verification page instead of data.) Split adjustment was checked explicitly: Monster split 2-for-1 on 2026-08-11 and its adjusted series shows no −50% jump that month (daily moves between −4.0% and +4.1%); Walmart (3-for-1, Feb 2024) and NVIDIA (10-for-1, Jun 2024) are likewise adjusted, and dividends are included, so returns are total returns. Returns are daily simple returns; annualised mean = daily mean × 252, volatility = daily standard deviation × √252, covariance × 252. Portfolios are long-only, fully invested, rebalanced frictionlessly; no transaction costs, taxes or slippage. Sharpe ratios use a 4.5% risk-free rate unless you change it above — the max-Sharpe weights and headline stats recompute in your browser from the embedded means and covariance matrix. Limits: ten large caps chosen today (survivorship/selection bias — these are companies that already won); historical means are noisy estimates of future returns, which is exactly what the frontier is most sensitive to; correlations estimated over a mostly rising market can spike in a crisis; everything is in-sample, so the max-Sharpe Sharpe of 1.31 overstates what the same weights should be expected to earn next.
+<p>Educational project, not investment advice. Past returns do not predict future returns.</p></div>
 <script>
 (function(){
 "use strict";
@@ -356,40 +314,43 @@ function pc(x,dp){ return (100*x).toFixed(dp===undefined?1:dp)+"%"; }
 function weightsArray(p){ return DATA.tickers.map(function(t){return p.weights[t];}); }
 
 function drawChart(L,msW,rf){
-  var W=640,H=420,ml=56,mr=14,mt=14,mb=46;
+  var box=$("ef-chart");
+  var W=Math.max(320,box.clientWidth||640),H=(W<560?300:340),ml=48,mr=12,mt=14,mb=42;
   var x0=0.08,x1=0.32,y0=0,y1=0.32;
   function X(v){return ml+(v-x0)/(x1-x0)*(W-ml-mr);}
   function Y(r){return H-mb-(r-y0)/(y1-y0)*(H-mt-mb);}
-  var s='<svg viewBox="0 0 '+W+' '+H+'" font-family="Helvetica,Arial,sans-serif" font-size="12">';
+  var s='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" font-family="\'IBM Plex Sans\',system-ui,sans-serif" font-size="12">';
   var v,r;
-  for(v=0.08;v<=0.321;v+=0.04){ s+='<line x1="'+X(v)+'" y1="'+mt+'" x2="'+X(v)+'" y2="'+(H-mb)+'" stroke="rgba(128,128,128,.25)"/>'
-    +'<text x="'+X(v)+'" y="'+(H-mb+18)+'" text-anchor="middle" fill="currentColor" opacity=".65">'+pc(v,0)+'</text>'; }
-  for(r=0;r<=0.321;r+=0.05){ s+='<line x1="'+ml+'" y1="'+Y(r)+'" x2="'+(W-mr)+'" y2="'+Y(r)+'" stroke="rgba(128,128,128,.25)"/>'
-    +'<text x="'+(ml-6)+'" y="'+(Y(r)+4)+'" text-anchor="end" fill="currentColor" opacity=".65">'+pc(r,0)+'</text>'; }
-  s+='<text x="'+((ml+W-mr)/2)+'" y="'+(H-6)+'" text-anchor="middle" fill="currentColor" opacity=".78">Annualised volatility</text>';
-  s+='<text x="14" y="'+(H/2)+'" text-anchor="middle" fill="currentColor" opacity=".78" transform="rotate(-90 14 '+(H/2)+')">Annualised return</text>';
+  for(r=0;r<=0.321;r+=0.05){ s+='<line x1="'+ml+'" y1="'+Y(r)+'" x2="'+(W-mr)+'" y2="'+Y(r)+'" style="stroke:var(--rule)"/>'
+    +'<text x="'+(ml-6)+'" y="'+(Y(r)+4)+'" text-anchor="end" style="fill:var(--muted)">'+pc(r,0)+'</text>'; }
+  for(v=0.08;v<=0.321;v+=0.04){
+    s+='<text x="'+X(v)+'" y="'+(H-mb+18)+'" text-anchor="middle" style="fill:var(--muted)">'+pc(v,0)+'</text>'; }
+  s+='<line x1="'+ml+'" y1="'+(H-mb)+'" x2="'+(W-mr)+'" y2="'+(H-mb)+'" style="stroke:var(--rule-strong)"/>';
+  s+='<text x="'+((ml+W-mr)/2)+'" y="'+(H-6)+'" text-anchor="middle" style="fill:var(--muted)">Annualised volatility</text>';
+  s+='<text x="14" y="'+(H/2)+'" text-anchor="middle" style="fill:var(--muted)" transform="rotate(-90 14 '+(H/2)+')">Annualised return</text>';
   var pts=L.frontier.filter(function(p){return p.vol<=x1&&p["return"]<=y1;})
     .map(function(p){return X(p.vol).toFixed(1)+","+Y(p["return"]).toFixed(1);}).join(" ");
-  s+='<polyline points="'+pts+'" fill="none" stroke="#2563eb" stroke-width="2.5"/>';
+  s+='<polyline points="'+pts+'" fill="none" style="stroke:var(--accent)" stroke-width="2.5"/>';
   DATA.tickers.forEach(function(t,i){
     var vol=Math.sqrt(L.cov[i][i]), ret=L.mu[i];
     if(vol>x1||ret>y1) return;
-    s+='<circle cx="'+X(vol)+'" cy="'+Y(ret)+'" r="4" fill="#9ca3af"/>'
-      +'<text x="'+(X(vol)+7)+'" y="'+(Y(ret)+4)+'" fill="currentColor" opacity=".7">'+t+'</text>';
+    s+='<circle cx="'+X(vol)+'" cy="'+Y(ret)+'" r="4" style="fill:var(--rule-strong)"/>'
+      +'<text x="'+(X(vol)+7)+'" y="'+(Y(ret)+4)+'" style="fill:var(--muted)">'+t+'</text>';
   });
   function marker(w,rfv,color,label,dy){
     var st=efStats(w,L.mu,L.cov,rfv);
     if(st.vol>x1||st.ret>y1) return "";
-    return '<circle cx="'+X(st.vol)+'" cy="'+Y(st.ret)+'" r="6" fill="'+color+'" stroke="#fff" stroke-width="1.5"/>'
-      +'<text x="'+(X(st.vol)+9)+'" y="'+(Y(st.ret)+dy)+'" fill="'+color+'" font-weight="bold">'+label+'</text>';
+    return '<circle cx="'+X(st.vol)+'" cy="'+Y(st.ret)+'" r="6" style="fill:'+color+';stroke:var(--panel)" stroke-width="1.5"/>'
+      +'<text x="'+(X(st.vol)+9)+'" y="'+(Y(st.ret)+dy)+'" style="fill:'+color+'" font-weight="600">'+label+'</text>';
   }
-  s+=marker(weightsArray(L.beverage),rf,"#b45309","Beverage-only",14);
-  s+=marker(weightsArray(L.equal),rf,"#059669","Equal-weight",-8);
-  s+=marker(weightsArray(L.minVol),rf,"#7c3aed","Min-vol",14);
-  s+=marker(msW,rf,"#dc2626","Max-Sharpe",-8);
+  s+=marker(weightsArray(L.beverage),rf,"var(--c-pep)","Beverage-only",14);
+  s+=marker(weightsArray(L.equal),rf,"var(--ink)","Equal-weight",-8);
+  s+=marker(weightsArray(L.minVol),rf,"var(--pos)","Min-vol",14);
+  s+=marker(msW,rf,"var(--neg)","Max-Sharpe",-8);
   s+='</svg>';
-  $("ef-chart").innerHTML=s;
+  box.innerHTML=s;
 }
+
 
 function render(){
   var years=$("ef-lookback").value;
@@ -412,7 +373,7 @@ function render(){
   $("ef-avg-vol").textContent=pc(L.avgSingleVol)+" vol";
 
   $("ef-weights").innerHTML=DATA.tickers.map(function(t,i){
-    return "<tr><td>"+t+"</td><td>"+pc(msW[i])+"</td><td>"+pc(L.minVol.weights[t])
+    return "<tr><th scope=\"row\">"+t+"</th><td>"+pc(msW[i])+"</td><td>"+pc(L.minVol.weights[t])
       +"</td><td>"+pc(L.equal.weights[t])+"</td><td>"+pc(L.beverage.weights[t])+"</td></tr>";
   }).join("");
   function statRow(label,f){ return "<tr><th>"+label+"</th><td>"+f(ms)+"</td><td>"+f(mv)
@@ -424,7 +385,7 @@ function render(){
 
   $("ef-assets").innerHTML=DATA.tickers.map(function(t,i){
     var vol=Math.sqrt(L.cov[i][i]);
-    return "<tr><td>"+t+"</td><td>"+DATA.names[t]+"</td><td>"+pc(L.mu[i])+"</td><td>"
+    return "<tr><th scope=\"row\">"+t+"</th><td class=\"l\">"+DATA.names[t]+"</td><td>"+pc(L.mu[i])+"</td><td>"
       +pc(L.cagr[i])+"</td><td>"+pc(vol)+"</td><td>"+((L.mu[i]-rf)/vol).toFixed(2)+"</td></tr>";
   }).join("");
 
@@ -432,59 +393,26 @@ function render(){
 }
 $("ef-lookback").addEventListener("change",render);
 $("ef-rf").addEventListener("input",render);
+var efResize;window.addEventListener("resize",function(){clearTimeout(efResize);efResize=setTimeout(render,150);});
 render();
 })();
 </script>
-</section>
 </div></section>
 
-<section id="p4"><div class="wrap"><!-- Project 4 section: credit-card fraud detection. Self-contained: no external requests. -->
-<section class="fd" id="project-fraud-detection">
+<section id="p4"><div class="wrap"><!-- Project 4 section: credit-card fraud detection. build.py inserts this file into index.html. Markup uses the site design system (build.py CSS); only readout/chart tweaks are scoped under .fd. -->
 <style>
-.fd{line-height:1.55;max-width:760px}
-.fd *{box-sizing:border-box}
-.fd .fd-eyebrow{letter-spacing:.12em;font-size:.78rem;text-transform:uppercase;opacity:.65;margin:0 0 .3rem}
-.fd h2{margin:.1rem 0 .6rem;font-size:1.55rem;line-height:1.25}
-.fd h3{margin:1.4rem 0 .4rem;font-size:1.05rem}
-.fd h4{margin:1.1rem 0 .3rem;font-size:.95rem}
-.fd p{margin:.45rem 0}
-.fd ul{margin:.4rem 0 .4rem 1.1rem;padding:0}
-.fd li{margin:.25rem 0}
-.fd .fd-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin:1rem 0}
-@media(min-width:640px){.fd .fd-stats{grid-template-columns:repeat(4,1fr)}}
-.fd .fd-stat{border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7rem .8rem}
-.fd .fd-stat b{display:block;font-size:1.35rem;line-height:1.15}
-.fd .fd-stat span{font-size:.82rem;opacity:.75}
-.fd table{border-collapse:collapse;width:100%;margin:.6rem 0;font-size:.92rem}
-.fd th,.fd td{border-bottom:1px solid rgba(128,128,128,.3);padding:.4rem .5rem;text-align:right}
-.fd th:first-child,.fd td:first-child{text-align:left}
-.fd .fd-note{font-size:.86rem;opacity:.78}
-.fd .fd-panel{border:1px solid rgba(128,128,128,.35);border-radius:12px;padding:1rem;margin:1rem 0}
-.fd input[type=range]{width:100%;margin:.6rem 0}
-.fd .fd-readout{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem .9rem;font-size:.95rem;margin-top:.6rem}
-@media(min-width:640px){.fd .fd-readout{grid-template-columns:repeat(3,1fr)}}
-.fd .fd-readout b{display:block;font-size:1.15rem}
-.fd .fd-readout span{font-size:.8rem;opacity:.75}
-.fd svg{width:100%;height:auto;display:block}
-.fd .fd-axis{font-size:10px;fill:currentColor;opacity:.7}
+.fd-readout{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.fd svg{display:block;width:100%;height:auto}
+@media(max-width:820px){.fd-readout{grid-template-columns:1fr 1fr}}
 </style>
-
-<p class="fd-eyebrow">Project 4 · Fraud detection</p>
+<div class="num">PROJECT 4</div>
 <h2>Catching card fraud when 99.83% accuracy means catching nothing</h2>
-<p>Two days of real European card transactions: 284,807 payments, of which 492 (0.17%) were fraud.
+<p class="sub">Two days of real European card transactions: 284,807 payments, of which 492 (0.17%) were fraud.
 A model that calls everything legitimate is 99.83% accurate and useless. This project builds a
 classifier that actually catches fraud, then chooses where to set the alarm by what each kind of
 mistake costs.</p>
-
-<div class="fd-stats">
-  <div class="fd-stat"><b>84 of 98</b><span>frauds caught on held-out data (85.7% recall)</span></div>
-  <div class="fd-stat"><b>13</b><span>false alarms in 56,962 transactions (2.3 per 10,000)</span></div>
-  <div class="fd-stat"><b>86.6%</b><span>precision — most alarms were real fraud</span></div>
-  <div class="fd-stat"><b>80.5%</b><span>lower modelled fraud cost vs flagging nothing</span></div>
-</div>
-
-<h4>What I analyzed</h4>
-<p>The ULB credit-card fraud dataset (OpenML 1597): transactions by European cardholders over two
+<div class="brief">
+<div class="card"><h4>What I analyzed</h4><p>The ULB credit-card fraud dataset (OpenML 1597): transactions by European cardholders over two
 days in September 2013, collected with Worldline. Features V1–V28 are PCA components — anonymised
 for confidentiality — plus transaction amount; the elapsed-time column was dropped because it is an
 index over two days, not a clock feature a live system could use. I split the data 80/20, stratified
@@ -492,10 +420,8 @@ so both parts keep the 0.17% fraud rate: 227,845 transactions (394 frauds) to tr
 (98 frauds, worth 10,644.93 in total) held out for testing. Two class-weighted models were compared —
 logistic regression and gradient boosting — and scored by precision, recall and PR-AUC, not accuracy.
 The alarm threshold was picked on training data alone, by cost: a missed fraud loses its transaction
-amount, a false alarm costs an assumed 10 to review.</p>
-
-<h4>What I found</h4>
-<ul>
+amount, a false alarm costs an assumed 10 to review.</p></div>
+<div class="card"><h4>What I found</h4><ul>
   <li>Gradient boosting ranks fraud far better than logistic regression: PR-AUC 0.877 against 0.708,
   where random ranking scores 0.0017. ROC-AUC (0.980 vs 0.971) flatters both and hides the gap —
   with fraud this rare, it is the wrong headline.</li>
@@ -510,63 +436,67 @@ amount, a false alarm costs an assumed 10 to review.</p>
   <li>The chosen threshold barely moves if the review cost is anywhere from 5 to 25. At a review
   cost of 1, pure cost minimisation says flag almost everything suspicious — 1,644 reviews to catch
   7 more frauds — which is where review capacity, not unit cost, becomes the real constraint.</li>
-</ul>
-
-<h4>So what</h4>
-<p>Modelled cost on the test set falls from 10,644.93 (flag nothing) to 2,071.10 — 1,941.10 of
+</ul></div>
+<div class="card"><h4>So what</h4><p>Modelled cost on the test set falls from 10,644.93 (flag nothing) to 2,071.10 — 1,941.10 of
 missed fraud plus 130 of review time. The lesson generalises beyond cards: when the event you care
 about is 0.17% of the data, accuracy is a vanity metric, and the operating threshold is a business
-decision about the price of the two errors, not a default of 0.5.</p>
-
-<div class="fd-panel">
-  <h3 style="margin-top:0">Move the alarm threshold</h3>
-  <p class="fd-note">Each position shows what that threshold would have done on the 56,962 held-out
+decision about the price of the two errors, not a default of 0.5.</p></div>
+</div>
+<div class="kpis">
+<div class="kpi"><small>Frauds caught (held-out)</small><b>84 of 98</b><span class="note">85.7% recall</span></div>
+<div class="kpi"><small>False alarms</small><b>13</b><span class="note">in 56,962 transactions (2.3 per 10,000)</span></div>
+<div class="kpi"><small>Precision</small><b>86.6%</b><span class="note">most alarms were real fraud</span></div>
+<div class="kpi"><small>Modelled fraud cost</small><b>80.5% lower</b><span class="note">vs flagging nothing</span></div>
+</div>
+<div class="panel"><h3>Move the alarm threshold</h3>
+<p class="note">Each position shows what that threshold would have done on the 56,962 held-out
   transactions (98 frauds). The starting position, 0.27, is the threshold chosen on training data by
   cost — it was not tuned on this test set. Cost assumes a missed fraud loses its amount and a false
   alarm costs 10 to review.</p>
-  <label for="fd-threshold">Flag transactions scoring at least <b id="fd-threshold-label">0.27</b></label>
-  <input type="range" id="fd-threshold" min="0" step="1" aria-label="Alarm threshold">
-  <svg id="fd-pr" viewBox="0 0 340 250" role="img" aria-label="Precision-recall curve on held-out data">
-    <line x1="38" y1="12" x2="38" y2="218" stroke="currentColor" opacity="0.35"/>
-    <line x1="38" y1="218" x2="330" y2="218" stroke="currentColor" opacity="0.35"/>
-    <path id="fd-pr-path" fill="none" stroke="currentColor" stroke-width="2"/>
-    <circle id="fd-pr-dot" r="5" fill="currentColor"/>
-    <text class="fd-axis" x="38" y="234">0</text>
-    <text class="fd-axis" x="176" y="234">recall</text>
-    <text class="fd-axis" x="318" y="234">1</text>
-    <text class="fd-axis" x="4" y="20">precision</text>
-    <text class="fd-axis" x="18" y="222">0</text>
-  </svg>
-  <div class="fd-readout">
-    <div><b id="fd-precision">–</b><span>precision</span></div>
-    <div><b id="fd-recall">–</b><span>recall</span></div>
-    <div><b id="fd-caught">–</b><span>frauds caught of 98</span></div>
-    <div><b id="fd-false">–</b><span>false alarms (per 10,000 in brackets)</span></div>
-    <div><b id="fd-value">–</b><span>share of fraud value caught</span></div>
-    <div><b id="fd-cost">–</b><span>modelled cost (flag nothing: 10,644.93)</span></div>
-  </div>
+<div class="ctl" style="grid-template-columns:1fr">
+<div><label for="fd-threshold">Flag transactions scoring at least <span id="fd-threshold-label">0.27</span></label><input type="range" id="fd-threshold" min="0" step="1" aria-label="Alarm threshold"></div>
 </div>
-
-<h3>Model comparison (held-out test set)</h3>
-<table>
-  <tr><th>Model</th><th>PR-AUC</th><th>ROC-AUC</th></tr>
-  <tr><td>Random ranking</td><td>0.0017</td><td>0.500</td></tr>
-  <tr><td>Logistic regression (class-weighted)</td><td>0.708</td><td>0.971</td></tr>
-  <tr><td>Gradient boosting (class-weighted)</td><td>0.877</td><td>0.980</td></tr>
-  <tr><td>“Never fraud” rule</td><td>—</td><td>99.83% accurate, 0 caught</td></tr>
-</table>
-
-<h3>At the chosen threshold (test set)</h3>
-<table>
-  <tr><th></th><th>Flagged</th><th>Passed</th></tr>
-  <tr><td>Fraud (98)</td><td>84 caught</td><td>14 missed</td></tr>
-  <tr><td>Legitimate (56,864)</td><td>13 false alarms</td><td>56,851 passed</td></tr>
-  <tr><td>Cost</td><td>130.00 review</td><td>1,941.10 missed fraud</td></tr>
-</table>
-<p class="fd-note">Total modelled cost 2,071.10, against 10,644.93 if nothing is flagged.</p>
-
-<h3>Method, sources and limits</h3>
-<p><strong>Sources.</strong> ULB credit-card fraud dataset via OpenML dataset 1597
+<svg id="fd-pr" viewBox="0 0 640 340" role="img" aria-label="Precision-recall curve on held-out data" font-family="'IBM Plex Sans',system-ui,sans-serif" font-size="12">
+<line x1="48" y1="14" x2="624" y2="14" style="stroke:var(--rule)"/>
+<line x1="48" y1="156" x2="624" y2="156" style="stroke:var(--rule)"/>
+<line x1="48" y1="298" x2="624" y2="298" style="stroke:var(--rule-strong)"/>
+<line x1="48" y1="14" x2="48" y2="298" style="stroke:var(--rule-strong)"/>
+<path id="fd-pr-path" fill="none" style="stroke:var(--accent)" stroke-width="2.5"/>
+<circle id="fd-pr-dot" r="5" style="fill:var(--neg);stroke:var(--panel)" stroke-width="1.5"/>
+<text x="48" y="316" style="fill:var(--muted)">0</text>
+<text x="336" y="316" text-anchor="middle" style="fill:var(--muted)">recall</text>
+<text x="624" y="316" text-anchor="end" style="fill:var(--muted)">1</text>
+<text x="42" y="18" text-anchor="end" style="fill:var(--muted)">1</text>
+<text x="42" y="160" text-anchor="end" style="fill:var(--muted)">0.5</text>
+<text x="42" y="302" text-anchor="end" style="fill:var(--muted)">0</text>
+<text x="48" y="336" style="fill:var(--muted)">precision</text>
+</svg>
+<div class="fd-readout">
+<div class="kpi"><small>Precision</small><b id="fd-precision">–</b></div>
+<div class="kpi"><small>Recall</small><b id="fd-recall">–</b></div>
+<div class="kpi"><small>Frauds caught</small><b id="fd-caught">–</b><span class="note">of 98</span></div>
+<div class="kpi"><small>False alarms</small><b id="fd-false">–</b><span class="note">per 10,000 in brackets</span></div>
+<div class="kpi"><small>Fraud value caught</small><b id="fd-value">–</b><span class="note">share of total</span></div>
+<div class="kpi"><small>Modelled cost</small><b id="fd-cost">–</b><span class="note">flag nothing: 10,644.93</span></div>
+</div>
+</div>
+<div class="grid2">
+<div class="panel"><h3>Model comparison (held-out test set)</h3><div class="tw"><table class="t">
+  <thead><tr><th>Model</th><th>PR-AUC</th><th>ROC-AUC</th></tr></thead><tbody>
+  <tr><th scope="row">Random ranking</th><td>0.0017</td><td>0.500</td></tr>
+  <tr><th scope="row">Logistic regression (class-weighted)</th><td>0.708</td><td>0.971</td></tr>
+  <tr><th scope="row">Gradient boosting (class-weighted)</th><td>0.877</td><td>0.980</td></tr>
+  <tr><th scope="row">“Never fraud” rule</th><td>—</td><td>99.83% accurate, 0 caught</td></tr>
+</tbody></table></div></div>
+<div class="panel"><h3>At the chosen threshold (test set)</h3><div class="tw"><table class="t">
+  <thead><tr><th></th><th>Flagged</th><th>Passed</th></tr></thead><tbody>
+  <tr><th scope="row">Fraud (98)</th><td>84 caught</td><td>14 missed</td></tr>
+  <tr><th scope="row">Legitimate (56,864)</th><td>13 false alarms</td><td>56,851 passed</td></tr>
+  <tr><th scope="row">Cost</th><td>130.00 review</td><td>1,941.10 missed fraud</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:12px">Total modelled cost 2,071.10, against 10,644.93 if nothing is flagged.</p></div>
+</div>
+<div class="verdict"><b>Method, sources and limits.</b> <strong>Sources.</strong> ULB credit-card fraud dataset via OpenML dataset 1597
 (openml.org/d/1597), downloaded 27 Dec 2026; file checksum verified against OpenML's published MD5.
 284,807 rows, 492 frauds (0.1727%), no missing values; 1,081 exact duplicate rows kept. Citation:
 Dal Pozzolo, Caelen, Johnson &amp; Bontempi (2015), “Calibrating Probability with Undersampling for
@@ -582,8 +512,7 @@ one European portfolio in 2013 will not match today's fraud rate, amounts or pat
 threshold would need re-choosing. With only 98 test frauds, each one is about a point of recall, so
 the operating-point counts carry wide uncertainty. A caught fraud is assumed to save its full amount;
 chargeback fees and customer friction are excluded. Educational project on public research data —
-not a production system and not financial advice.</p>
-
+not a production system and not financial advice.</div>
 <script>
 (function(){
   var TABLE = [{"t":0.0005,"p":0.1956,"r":0.898,"tp":88,"fp":362,"fp10k":63.55,"v":0.8288,"c":5442.71},{"t":0.000524,"p":0.1978,"r":0.898,"tp":88,"fp":357,"fp10k":62.67,"v":0.8288,"c":5392.71},{"t":0.00055,"p":0.2023,"r":0.898,"tp":88,"fp":347,"fp10k":60.92,"v":0.8288,"c":5292.71},{"t":0.000577,"p":0.2066,"r":0.898,"tp":88,"fp":338,"fp10k":59.34,"v":0.8288,"c":5202.71},{"t":0.000605,"p":0.2115,"r":0.898,"tp":88,"fp":328,"fp10k":57.58,"v":0.8288,"c":5102.71},{"t":0.000635,"p":0.2184,"r":0.898,"tp":88,"fp":315,"fp10k":55.3,"v":0.8288,"c":4972.71},{"t":0.000666,"p":0.2239,"r":0.898,"tp":88,"fp":305,"fp10k":53.54,"v":0.8288,"c":4872.71},{"t":0.000699,"p":0.2298,"r":0.898,"tp":88,"fp":295,"fp10k":51.79,"v":0.8288,"c":4772.71},{"t":0.000733,"p":0.2322,"r":0.898,"tp":88,"fp":291,"fp10k":51.09,"v":0.8288,"c":4732.71},{"t":0.000769,"p":0.2411,"r":0.898,"tp":88,"fp":277,"fp10k":48.63,"v":0.8288,"c":4592.71},{"t":0.000806,"p":0.2458,"r":0.898,"tp":88,"fp":270,"fp10k":47.4,"v":0.8288,"c":4522.71},{"t":0.000846,"p":0.2507,"r":0.898,"tp":88,"fp":263,"fp10k":46.17,"v":0.8288,"c":4452.71},{"t":0.000887,"p":0.2551,"r":0.898,"tp":88,"fp":257,"fp10k":45.12,"v":0.8288,"c":4392.71},{"t":0.000931,"p":0.2619,"r":0.898,"tp":88,"fp":248,"fp10k":43.54,"v":0.8288,"c":4302.71},{"t":0.000976,"p":0.2733,"r":0.898,"tp":88,"fp":234,"fp10k":41.08,"v":0.8288,"c":4162.71},{"t":0.001024,"p":0.2803,"r":0.898,"tp":88,"fp":226,"fp10k":39.68,"v":0.8288,"c":4082.71},{"t":0.001074,"p":0.283,"r":0.898,"tp":88,"fp":223,"fp10k":39.15,"v":0.8288,"c":4052.71},{"t":0.001127,"p":0.289,"r":0.8878,"tp":87,"fp":214,"fp10k":37.57,"v":0.8194,"c":4062.7},{"t":0.001182,"p":0.2959,"r":0.8878,"tp":87,"fp":207,"fp10k":36.34,"v":0.8194,"c":3992.7},{"t":0.00124,"p":0.3042,"r":0.8878,"tp":87,"fp":199,"fp10k":34.94,"v":0.8194,"c":3912.7},{"t":0.001301,"p":0.3063,"r":0.8878,"tp":87,"fp":197,"fp10k":34.58,"v":0.8194,"c":3892.7},{"t":0.001364,"p":0.3152,"r":0.8878,"tp":87,"fp":189,"fp10k":33.18,"v":0.8194,"c":3812.7},{"t":0.001431,"p":0.3199,"r":0.8878,"tp":87,"fp":185,"fp10k":32.48,"v":0.8194,"c":3772.7},{"t":0.001501,"p":0.3295,"r":0.8878,"tp":87,"fp":177,"fp10k":31.07,"v":0.8194,"c":3692.7},{"t":0.001575,"p":0.3346,"r":0.8878,"tp":87,"fp":173,"fp10k":30.37,"v":0.8194,"c":3652.7},{"t":0.001652,"p":0.3425,"r":0.8878,"tp":87,"fp":167,"fp10k":29.32,"v":0.8194,"c":3592.7},{"t":0.001733,"p":0.3522,"r":0.8878,"tp":87,"fp":160,"fp10k":28.09,"v":0.8194,"c":3522.7},{"t":0.001817,"p":0.361,"r":0.8878,"tp":87,"fp":154,"fp10k":27.04,"v":0.8194,"c":3462.7},{"t":0.001906,"p":0.375,"r":0.8878,"tp":87,"fp":145,"fp10k":25.46,"v":0.8194,"c":3372.7},{"t":0.002,"p":0.3799,"r":0.8878,"tp":87,"fp":142,"fp10k":24.93,"v":0.8194,"c":3342.7},{"t":0.002098,"p":0.3884,"r":0.8878,"tp":87,"fp":137,"fp10k":24.05,"v":0.8194,"c":3292.7},{"t":0.0022,"p":0.3937,"r":0.8878,"tp":87,"fp":134,"fp10k":23.52,"v":0.8194,"c":3262.7},{"t":0.002308,"p":0.4085,"r":0.8878,"tp":87,"fp":126,"fp10k":22.12,"v":0.8194,"c":3182.7},{"t":0.002421,"p":0.4163,"r":0.8878,"tp":87,"fp":122,"fp10k":21.42,"v":0.8194,"c":3142.7},{"t":0.00254,"p":0.4265,"r":0.8878,"tp":87,"fp":117,"fp10k":20.54,"v":0.8194,"c":3092.7},{"t":0.002664,"p":0.435,"r":0.8878,"tp":87,"fp":113,"fp10k":19.84,"v":0.8194,"c":3052.7},{"t":0.002794,"p":0.4416,"r":0.8878,"tp":87,"fp":110,"fp10k":19.31,"v":0.8194,"c":3022.7},{"t":0.002931,"p":0.4531,"r":0.8878,"tp":87,"fp":105,"fp10k":18.43,"v":0.8194,"c":2972.7},{"t":0.003075,"p":0.4579,"r":0.8878,"tp":87,"fp":103,"fp10k":18.08,"v":0.8194,"c":2952.7},{"t":0.003225,"p":0.4728,"r":0.8878,"tp":87,"fp":97,"fp10k":17.03,"v":0.8194,"c":2892.7},{"t":0.003383,"p":0.4831,"r":0.8776,"tp":86,"fp":92,"fp10k":16.15,"v":0.819,"c":2846.49},{"t":0.003549,"p":0.4943,"r":0.8776,"tp":86,"fp":88,"fp10k":15.45,"v":0.819,"c":2806.49},{"t":0.003722,"p":0.5029,"r":0.8776,"tp":86,"fp":85,"fp10k":14.92,"v":0.819,"c":2776.49},{"t":0.003905,"p":0.515,"r":0.8776,"tp":86,"fp":81,"fp10k":14.22,"v":0.819,"c":2736.49},{"t":0.004096,"p":0.5212,"r":0.8776,"tp":86,"fp":79,"fp10k":13.87,"v":0.819,"c":2716.49},{"t":0.004296,"p":0.5309,"r":0.8776,"tp":86,"fp":76,"fp10k":13.34,"v":0.819,"c":2686.49},{"t":0.004507,"p":0.5342,"r":0.8776,"tp":86,"fp":75,"fp10k":13.17,"v":0.819,"c":2676.49},{"t":0.004727,"p":0.5375,"r":0.8776,"tp":86,"fp":74,"fp10k":12.99,"v":0.819,"c":2666.49},{"t":0.004959,"p":0.5478,"r":0.8776,"tp":86,"fp":71,"fp10k":12.46,"v":0.819,"c":2636.49},{"t":0.005202,"p":0.5513,"r":0.8776,"tp":86,"fp":70,"fp10k":12.29,"v":0.819,"c":2626.49},{"t":0.005456,"p":0.5513,"r":0.8776,"tp":86,"fp":70,"fp10k":12.29,"v":0.819,"c":2626.49},{"t":0.005723,"p":0.5621,"r":0.8776,"tp":86,"fp":67,"fp10k":11.76,"v":0.819,"c":2596.49},{"t":0.006004,"p":0.5695,"r":0.8776,"tp":86,"fp":65,"fp10k":11.41,"v":0.819,"c":2576.49},{"t":0.006298,"p":0.5811,"r":0.8776,"tp":86,"fp":62,"fp10k":10.88,"v":0.819,"c":2546.49},{"t":0.006606,"p":0.589,"r":0.8776,"tp":86,"fp":60,"fp10k":10.53,"v":0.819,"c":2526.49},{"t":0.006929,"p":0.6014,"r":0.8776,"tp":86,"fp":57,"fp10k":10.01,"v":0.819,"c":2496.49},{"t":0.007268,"p":0.6143,"r":0.8776,"tp":86,"fp":54,"fp10k":9.48,"v":0.819,"c":2466.49},{"t":0.007624,"p":0.6187,"r":0.8776,"tp":86,"fp":53,"fp10k":9.3,"v":0.819,"c":2456.49},{"t":0.007998,"p":0.6187,"r":0.8776,"tp":86,"fp":53,"fp10k":9.3,"v":0.819,"c":2456.49},{"t":0.008389,"p":0.6232,"r":0.8776,"tp":86,"fp":52,"fp10k":9.13,"v":0.819,"c":2446.49},{"t":0.0088,"p":0.6324,"r":0.8776,"tp":86,"fp":50,"fp10k":8.78,"v":0.819,"c":2426.49},{"t":0.009231,"p":0.637,"r":0.8776,"tp":86,"fp":49,"fp10k":8.6,"v":0.819,"c":2416.49},{"t":0.009683,"p":0.6418,"r":0.8776,"tp":86,"fp":48,"fp10k":8.43,"v":0.819,"c":2406.49},{"t":0.01,"p":0.6418,"r":0.8776,"tp":86,"fp":48,"fp10k":8.43,"v":0.819,"c":2406.49},{"t":0.010157,"p":0.6418,"r":0.8776,"tp":86,"fp":48,"fp10k":8.43,"v":0.819,"c":2406.49},{"t":0.010654,"p":0.6418,"r":0.8776,"tp":86,"fp":48,"fp10k":8.43,"v":0.819,"c":2406.49},{"t":0.011176,"p":0.6418,"r":0.8776,"tp":86,"fp":48,"fp10k":8.43,"v":0.819,"c":2406.49},{"t":0.011723,"p":0.6466,"r":0.8776,"tp":86,"fp":47,"fp10k":8.25,"v":0.819,"c":2396.49},{"t":0.012297,"p":0.6466,"r":0.8776,"tp":86,"fp":47,"fp10k":8.25,"v":0.819,"c":2396.49},{"t":0.012899,"p":0.6515,"r":0.8776,"tp":86,"fp":46,"fp10k":8.08,"v":0.819,"c":2386.49},{"t":0.01353,"p":0.6515,"r":0.8776,"tp":86,"fp":46,"fp10k":8.08,"v":0.819,"c":2386.49},{"t":0.014193,"p":0.6565,"r":0.8776,"tp":86,"fp":45,"fp10k":7.9,"v":0.819,"c":2376.49},{"t":0.014887,"p":0.6667,"r":0.8776,"tp":86,"fp":43,"fp10k":7.55,"v":0.819,"c":2356.49},{"t":0.015616,"p":0.6667,"r":0.8776,"tp":86,"fp":43,"fp10k":7.55,"v":0.819,"c":2356.49},{"t":0.016381,"p":0.6719,"r":0.8776,"tp":86,"fp":42,"fp10k":7.37,"v":0.819,"c":2346.49},{"t":0.017183,"p":0.6825,"r":0.8776,"tp":86,"fp":40,"fp10k":7.02,"v":0.819,"c":2326.49},{"t":0.018024,"p":0.7049,"r":0.8776,"tp":86,"fp":36,"fp10k":6.32,"v":0.819,"c":2286.49},{"t":0.018907,"p":0.7049,"r":0.8776,"tp":86,"fp":36,"fp10k":6.32,"v":0.819,"c":2286.49},{"t":0.019832,"p":0.7107,"r":0.8776,"tp":86,"fp":35,"fp10k":6.14,"v":0.819,"c":2276.49},{"t":0.02,"p":0.7107,"r":0.8776,"tp":86,"fp":35,"fp10k":6.14,"v":0.819,"c":2276.49},{"t":0.020803,"p":0.7167,"r":0.8776,"tp":86,"fp":34,"fp10k":5.97,"v":0.819,"c":2266.49},{"t":0.021822,"p":0.735,"r":0.8776,"tp":86,"fp":31,"fp10k":5.44,"v":0.819,"c":2236.49},{"t":0.02289,"p":0.7414,"r":0.8776,"tp":86,"fp":30,"fp10k":5.27,"v":0.819,"c":2226.49},{"t":0.024011,"p":0.7414,"r":0.8776,"tp":86,"fp":30,"fp10k":5.27,"v":0.819,"c":2226.49},{"t":0.025186,"p":0.7544,"r":0.8776,"tp":86,"fp":28,"fp10k":4.92,"v":0.819,"c":2206.49},{"t":0.026419,"p":0.7611,"r":0.8776,"tp":86,"fp":27,"fp10k":4.74,"v":0.819,"c":2196.49},{"t":0.027713,"p":0.7748,"r":0.8776,"tp":86,"fp":25,"fp10k":4.39,"v":0.819,"c":2176.49},{"t":0.02907,"p":0.7818,"r":0.8776,"tp":86,"fp":24,"fp10k":4.21,"v":0.819,"c":2166.49},{"t":0.03,"p":0.789,"r":0.8776,"tp":86,"fp":23,"fp10k":4.04,"v":0.819,"c":2156.49},{"t":0.030493,"p":0.789,"r":0.8776,"tp":86,"fp":23,"fp10k":4.04,"v":0.819,"c":2156.49},{"t":0.031986,"p":0.789,"r":0.8776,"tp":86,"fp":23,"fp10k":4.04,"v":0.819,"c":2156.49},{"t":0.033552,"p":0.789,"r":0.8776,"tp":86,"fp":23,"fp10k":4.04,"v":0.819,"c":2156.49},{"t":0.035194,"p":0.789,"r":0.8776,"tp":86,"fp":23,"fp10k":4.04,"v":0.819,"c":2156.49},{"t":0.036917,"p":0.789,"r":0.8776,"tp":86,"fp":23,"fp10k":4.04,"v":0.819,"c":2156.49},{"t":0.038725,"p":0.789,"r":0.8776,"tp":86,"fp":23,"fp10k":4.04,"v":0.819,"c":2156.49},{"t":0.04,"p":0.789,"r":0.8776,"tp":86,"fp":23,"fp10k":4.04,"v":0.819,"c":2156.49},{"t":0.040621,"p":0.789,"r":0.8776,"tp":86,"fp":23,"fp10k":4.04,"v":0.819,"c":2156.49},{"t":0.04261,"p":0.7963,"r":0.8776,"tp":86,"fp":22,"fp10k":3.86,"v":0.819,"c":2146.49},{"t":0.044696,"p":0.7963,"r":0.8776,"tp":86,"fp":22,"fp10k":3.86,"v":0.819,"c":2146.49},{"t":0.046884,"p":0.7944,"r":0.8673,"tp":85,"fp":22,"fp10k":3.86,"v":0.8187,"c":2149.71},{"t":0.049179,"p":0.8019,"r":0.8673,"tp":85,"fp":21,"fp10k":3.69,"v":0.8187,"c":2139.71},{"t":0.05,"p":0.8019,"r":0.8673,"tp":85,"fp":21,"fp10k":3.69,"v":0.8187,"c":2139.71},{"t":0.051587,"p":0.8077,"r":0.8571,"tp":84,"fp":20,"fp10k":3.51,"v":0.8177,"c":2141.1},{"t":0.054113,"p":0.8235,"r":0.8571,"tp":84,"fp":18,"fp10k":3.16,"v":0.8177,"c":2121.1},{"t":0.056762,"p":0.8235,"r":0.8571,"tp":84,"fp":18,"fp10k":3.16,"v":0.8177,"c":2121.1},{"t":0.059541,"p":0.8235,"r":0.8571,"tp":84,"fp":18,"fp10k":3.16,"v":0.8177,"c":2121.1},{"t":0.06,"p":0.8235,"r":0.8571,"tp":84,"fp":18,"fp10k":3.16,"v":0.8177,"c":2121.1},{"t":0.062456,"p":0.8235,"r":0.8571,"tp":84,"fp":18,"fp10k":3.16,"v":0.8177,"c":2121.1},{"t":0.065514,"p":0.8235,"r":0.8571,"tp":84,"fp":18,"fp10k":3.16,"v":0.8177,"c":2121.1},{"t":0.068721,"p":0.8235,"r":0.8571,"tp":84,"fp":18,"fp10k":3.16,"v":0.8177,"c":2121.1},{"t":0.07,"p":0.8235,"r":0.8571,"tp":84,"fp":18,"fp10k":3.16,"v":0.8177,"c":2121.1},{"t":0.072086,"p":0.8235,"r":0.8571,"tp":84,"fp":18,"fp10k":3.16,"v":0.8177,"c":2121.1},{"t":0.075615,"p":0.8235,"r":0.8571,"tp":84,"fp":18,"fp10k":3.16,"v":0.8177,"c":2121.1},{"t":0.079317,"p":0.8235,"r":0.8571,"tp":84,"fp":18,"fp10k":3.16,"v":0.8177,"c":2121.1},{"t":0.08,"p":0.8235,"r":0.8571,"tp":84,"fp":18,"fp10k":3.16,"v":0.8177,"c":2121.1},{"t":0.0832,"p":0.8235,"r":0.8571,"tp":84,"fp":18,"fp10k":3.16,"v":0.8177,"c":2121.1},{"t":0.087274,"p":0.8235,"r":0.8571,"tp":84,"fp":18,"fp10k":3.16,"v":0.8177,"c":2121.1},{"t":0.09,"p":0.8317,"r":0.8571,"tp":84,"fp":17,"fp10k":2.98,"v":0.8177,"c":2111.1},{"t":0.091547,"p":0.8317,"r":0.8571,"tp":84,"fp":17,"fp10k":2.98,"v":0.8177,"c":2111.1},{"t":0.096029,"p":0.8317,"r":0.8571,"tp":84,"fp":17,"fp10k":2.98,"v":0.8177,"c":2111.1},{"t":0.1,"p":0.8317,"r":0.8571,"tp":84,"fp":17,"fp10k":2.98,"v":0.8177,"c":2111.1},{"t":0.10073,"p":0.8317,"r":0.8571,"tp":84,"fp":17,"fp10k":2.98,"v":0.8177,"c":2111.1},{"t":0.105662,"p":0.8317,"r":0.8571,"tp":84,"fp":17,"fp10k":2.98,"v":0.8177,"c":2111.1},{"t":0.11,"p":0.8317,"r":0.8571,"tp":84,"fp":17,"fp10k":2.98,"v":0.8177,"c":2111.1},{"t":0.110835,"p":0.8317,"r":0.8571,"tp":84,"fp":17,"fp10k":2.98,"v":0.8177,"c":2111.1},{"t":0.116261,"p":0.8317,"r":0.8571,"tp":84,"fp":17,"fp10k":2.98,"v":0.8177,"c":2111.1},{"t":0.12,"p":0.8317,"r":0.8571,"tp":84,"fp":17,"fp10k":2.98,"v":0.8177,"c":2111.1},{"t":0.121953,"p":0.84,"r":0.8571,"tp":84,"fp":16,"fp10k":2.81,"v":0.8177,"c":2101.1},{"t":0.127924,"p":0.84,"r":0.8571,"tp":84,"fp":16,"fp10k":2.81,"v":0.8177,"c":2101.1},{"t":0.13,"p":0.84,"r":0.8571,"tp":84,"fp":16,"fp10k":2.81,"v":0.8177,"c":2101.1},{"t":0.134187,"p":0.8485,"r":0.8571,"tp":84,"fp":15,"fp10k":2.63,"v":0.8177,"c":2091.1},{"t":0.14,"p":0.8485,"r":0.8571,"tp":84,"fp":15,"fp10k":2.63,"v":0.8177,"c":2091.1},{"t":0.140757,"p":0.8485,"r":0.8571,"tp":84,"fp":15,"fp10k":2.63,"v":0.8177,"c":2091.1},{"t":0.147648,"p":0.8485,"r":0.8571,"tp":84,"fp":15,"fp10k":2.63,"v":0.8177,"c":2091.1},{"t":0.15,"p":0.8485,"r":0.8571,"tp":84,"fp":15,"fp10k":2.63,"v":0.8177,"c":2091.1},{"t":0.154876,"p":0.8485,"r":0.8571,"tp":84,"fp":15,"fp10k":2.63,"v":0.8177,"c":2091.1},{"t":0.16,"p":0.8571,"r":0.8571,"tp":84,"fp":14,"fp10k":2.46,"v":0.8177,"c":2081.1},{"t":0.162459,"p":0.8571,"r":0.8571,"tp":84,"fp":14,"fp10k":2.46,"v":0.8177,"c":2081.1},{"t":0.17,"p":0.8571,"r":0.8571,"tp":84,"fp":14,"fp10k":2.46,"v":0.8177,"c":2081.1},{"t":0.170413,"p":0.8571,"r":0.8571,"tp":84,"fp":14,"fp10k":2.46,"v":0.8177,"c":2081.1},{"t":0.178756,"p":0.8571,"r":0.8571,"tp":84,"fp":14,"fp10k":2.46,"v":0.8177,"c":2081.1},{"t":0.18,"p":0.8571,"r":0.8571,"tp":84,"fp":14,"fp10k":2.46,"v":0.8177,"c":2081.1},{"t":0.187508,"p":0.8571,"r":0.8571,"tp":84,"fp":14,"fp10k":2.46,"v":0.8177,"c":2081.1},{"t":0.19,"p":0.8571,"r":0.8571,"tp":84,"fp":14,"fp10k":2.46,"v":0.8177,"c":2081.1},{"t":0.196688,"p":0.8571,"r":0.8571,"tp":84,"fp":14,"fp10k":2.46,"v":0.8177,"c":2081.1},{"t":0.2,"p":0.8571,"r":0.8571,"tp":84,"fp":14,"fp10k":2.46,"v":0.8177,"c":2081.1},{"t":0.206318,"p":0.8571,"r":0.8571,"tp":84,"fp":14,"fp10k":2.46,"v":0.8177,"c":2081.1},{"t":0.21,"p":0.8571,"r":0.8571,"tp":84,"fp":14,"fp10k":2.46,"v":0.8177,"c":2081.1},{"t":0.216419,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.22,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.227014,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.23,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.238129,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.24,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.249787,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.25,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.26,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.262016,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.269091,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.27,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.274844,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.28,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.288301,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.29,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.3,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.302415,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.31,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.317221,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.32,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.33,"p":0.8646,"r":0.8469,"tp":83,"fp":13,"fp10k":2.28,"v":0.8153,"c":2096.0},{"t":0.332752,"p":0.8646,"r":0.8469,"tp":83,"fp":13,"fp10k":2.28,"v":0.8153,"c":2096.0},{"t":0.34,"p":0.8646,"r":0.8469,"tp":83,"fp":13,"fp10k":2.28,"v":0.8153,"c":2096.0},{"t":0.349043,"p":0.8646,"r":0.8469,"tp":83,"fp":13,"fp10k":2.28,"v":0.8153,"c":2096.0},{"t":0.35,"p":0.8646,"r":0.8469,"tp":83,"fp":13,"fp10k":2.28,"v":0.8153,"c":2096.0},{"t":0.36,"p":0.8737,"r":0.8469,"tp":83,"fp":12,"fp10k":2.11,"v":0.8153,"c":2086.0},{"t":0.366132,"p":0.8737,"r":0.8469,"tp":83,"fp":12,"fp10k":2.11,"v":0.8153,"c":2086.0},{"t":0.37,"p":0.8737,"r":0.8469,"tp":83,"fp":12,"fp10k":2.11,"v":0.8153,"c":2086.0},{"t":0.38,"p":0.8737,"r":0.8469,"tp":83,"fp":12,"fp10k":2.11,"v":0.8153,"c":2086.0},{"t":0.384057,"p":0.8737,"r":0.8469,"tp":83,"fp":12,"fp10k":2.11,"v":0.8153,"c":2086.0},{"t":0.39,"p":0.8737,"r":0.8469,"tp":83,"fp":12,"fp10k":2.11,"v":0.8153,"c":2086.0},{"t":0.4,"p":0.883,"r":0.8469,"tp":83,"fp":11,"fp10k":1.93,"v":0.8153,"c":2076.0},{"t":0.402861,"p":0.883,"r":0.8469,"tp":83,"fp":11,"fp10k":1.93,"v":0.8153,"c":2076.0},{"t":0.41,"p":0.883,"r":0.8469,"tp":83,"fp":11,"fp10k":1.93,"v":0.8153,"c":2076.0},{"t":0.42,"p":0.883,"r":0.8469,"tp":83,"fp":11,"fp10k":1.93,"v":0.8153,"c":2076.0},{"t":0.422584,"p":0.883,"r":0.8469,"tp":83,"fp":11,"fp10k":1.93,"v":0.8153,"c":2076.0},{"t":0.43,"p":0.883,"r":0.8469,"tp":83,"fp":11,"fp10k":1.93,"v":0.8153,"c":2076.0},{"t":0.44,"p":0.883,"r":0.8469,"tp":83,"fp":11,"fp10k":1.93,"v":0.8153,"c":2076.0},{"t":0.443273,"p":0.883,"r":0.8469,"tp":83,"fp":11,"fp10k":1.93,"v":0.8153,"c":2076.0},{"t":0.45,"p":0.883,"r":0.8469,"tp":83,"fp":11,"fp10k":1.93,"v":0.8153,"c":2076.0},{"t":0.46,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.464976,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.47,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.48,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.48774,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.49,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.5,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.51,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.511619,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.52,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.53,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.536668,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.54,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.55,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.56,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.562942,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.57,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.58,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.59,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.590503,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.6,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.61,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.619414,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.62,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.63,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.64,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.64974,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.65,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.66,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.67,"p":0.9022,"r":0.8469,"tp":83,"fp":9,"fp10k":1.58,"v":0.8153,"c":2056.0},{"t":0.68,"p":0.9022,"r":0.8469,"tp":83,"fp":9,"fp10k":1.58,"v":0.8153,"c":2056.0},{"t":0.68155,"p":0.9022,"r":0.8469,"tp":83,"fp":9,"fp10k":1.58,"v":0.8153,"c":2056.0},{"t":0.69,"p":0.9022,"r":0.8469,"tp":83,"fp":9,"fp10k":1.58,"v":0.8153,"c":2056.0},{"t":0.7,"p":0.9022,"r":0.8469,"tp":83,"fp":9,"fp10k":1.58,"v":0.8153,"c":2056.0},{"t":0.71,"p":0.9121,"r":0.8469,"tp":83,"fp":8,"fp10k":1.4,"v":0.8153,"c":2046.0},{"t":0.714918,"p":0.9121,"r":0.8469,"tp":83,"fp":8,"fp10k":1.4,"v":0.8153,"c":2046.0},{"t":0.72,"p":0.9121,"r":0.8469,"tp":83,"fp":8,"fp10k":1.4,"v":0.8153,"c":2046.0},{"t":0.73,"p":0.9121,"r":0.8469,"tp":83,"fp":8,"fp10k":1.4,"v":0.8153,"c":2046.0},{"t":0.74,"p":0.9121,"r":0.8469,"tp":83,"fp":8,"fp10k":1.4,"v":0.8153,"c":2046.0},{"t":0.74992,"p":0.9121,"r":0.8469,"tp":83,"fp":8,"fp10k":1.4,"v":0.8153,"c":2046.0},{"t":0.75,"p":0.9121,"r":0.8469,"tp":83,"fp":8,"fp10k":1.4,"v":0.8153,"c":2046.0},{"t":0.76,"p":0.9121,"r":0.8469,"tp":83,"fp":8,"fp10k":1.4,"v":0.8153,"c":2046.0},{"t":0.77,"p":0.9222,"r":0.8469,"tp":83,"fp":7,"fp10k":1.23,"v":0.8153,"c":2036.0},{"t":0.78,"p":0.9222,"r":0.8469,"tp":83,"fp":7,"fp10k":1.23,"v":0.8153,"c":2036.0},{"t":0.786635,"p":0.9222,"r":0.8469,"tp":83,"fp":7,"fp10k":1.23,"v":0.8153,"c":2036.0},{"t":0.79,"p":0.9222,"r":0.8469,"tp":83,"fp":7,"fp10k":1.23,"v":0.8153,"c":2036.0},{"t":0.8,"p":0.9222,"r":0.8469,"tp":83,"fp":7,"fp10k":1.23,"v":0.8153,"c":2036.0},{"t":0.81,"p":0.9222,"r":0.8469,"tp":83,"fp":7,"fp10k":1.23,"v":0.8153,"c":2036.0},{"t":0.82,"p":0.9222,"r":0.8469,"tp":83,"fp":7,"fp10k":1.23,"v":0.8153,"c":2036.0},{"t":0.825148,"p":0.9222,"r":0.8469,"tp":83,"fp":7,"fp10k":1.23,"v":0.8153,"c":2036.0},{"t":0.83,"p":0.9222,"r":0.8469,"tp":83,"fp":7,"fp10k":1.23,"v":0.8153,"c":2036.0},{"t":0.84,"p":0.9222,"r":0.8469,"tp":83,"fp":7,"fp10k":1.23,"v":0.8153,"c":2036.0},{"t":0.85,"p":0.9222,"r":0.8469,"tp":83,"fp":7,"fp10k":1.23,"v":0.8153,"c":2036.0},{"t":0.86,"p":0.9222,"r":0.8469,"tp":83,"fp":7,"fp10k":1.23,"v":0.8153,"c":2036.0},{"t":0.865546,"p":0.9222,"r":0.8469,"tp":83,"fp":7,"fp10k":1.23,"v":0.8153,"c":2036.0},{"t":0.87,"p":0.9222,"r":0.8469,"tp":83,"fp":7,"fp10k":1.23,"v":0.8153,"c":2036.0},{"t":0.88,"p":0.9432,"r":0.8469,"tp":83,"fp":5,"fp10k":0.88,"v":0.8153,"c":2016.0},{"t":0.89,"p":0.9425,"r":0.8367,"tp":82,"fp":5,"fp10k":0.88,"v":0.8152,"c":2017.0},{"t":0.9,"p":0.9425,"r":0.8367,"tp":82,"fp":5,"fp10k":0.88,"v":0.8152,"c":2017.0},{"t":0.907922,"p":0.9425,"r":0.8367,"tp":82,"fp":5,"fp10k":0.88,"v":0.8152,"c":2017.0},{"t":0.91,"p":0.9425,"r":0.8367,"tp":82,"fp":5,"fp10k":0.88,"v":0.8152,"c":2017.0},{"t":0.92,"p":0.9425,"r":0.8367,"tp":82,"fp":5,"fp10k":0.88,"v":0.8152,"c":2017.0},{"t":0.93,"p":0.9419,"r":0.8265,"tp":81,"fp":5,"fp10k":0.88,"v":0.8151,"c":2018.0},{"t":0.94,"p":0.9412,"r":0.8163,"tp":80,"fp":5,"fp10k":0.88,"v":0.6451,"c":3827.68},{"t":0.95,"p":0.9412,"r":0.8163,"tp":80,"fp":5,"fp10k":0.88,"v":0.6451,"c":3827.68},{"t":0.952373,"p":0.9412,"r":0.8163,"tp":80,"fp":5,"fp10k":0.88,"v":0.6451,"c":3827.68},{"t":0.96,"p":0.9524,"r":0.8163,"tp":80,"fp":4,"fp10k":0.7,"v":0.6451,"c":3817.68},{"t":0.97,"p":0.9634,"r":0.8061,"tp":79,"fp":3,"fp10k":0.53,"v":0.645,"c":3808.68},{"t":0.98,"p":0.963,"r":0.7959,"tp":78,"fp":3,"fp10k":0.53,"v":0.6281,"c":3988.34},{"t":0.99,"p":0.9747,"r":0.7857,"tp":77,"fp":2,"fp10k":0.35,"v":0.6281,"c":3979.34},{"t":0.999,"p":0.973,"r":0.7347,"tp":72,"fp":2,"fp10k":0.35,"v":0.525,"c":5076.03}];
@@ -594,8 +523,8 @@ not a production system and not financial advice.</p>
   slider.value = DEFAULT_INDEX;
   var path = document.getElementById('fd-pr-path');
   var dot = document.getElementById('fd-pr-dot');
-  function x(recall){ return 38 + recall * 292; }
-  function y(precision){ return 218 - precision * 206; }
+  function x(recall){ return 48 + recall * 576; }
+  function y(precision){ return 298 - precision * 284; }
   path.setAttribute('d', PR.map(function(p,i){
     return (i===0?'M':'L') + x(p[0]).toFixed(1) + ' ' + y(p[1]).toFixed(1);
   }).join(' '));
@@ -616,7 +545,6 @@ not a production system and not financial advice.</p>
   render();
 })();
 </script>
-</section>
 </div></section>
 
 <section id="method"><div class="wrap">
@@ -628,6 +556,23 @@ not a production system and not financial advice.</p>
 <li>Computed P/E ratios for Monster (40.9x) and Coca-Cola (27.6x) match the quote pages' own trailing P/E (40.9x and 27.6x), which validates the TTM EPS build and the split adjustment.</li>
 <li>Units differ by filing (Monster in thousands, PepsiCo's FY2023 income statement in dollars) and Coca-Cola and PepsiCo use 52/53-week fiscal years; all are normalised to $ millions.</li></ul>
 <p class="note">Limits: five-year DCF with a single terminal growth rate; no segment or geographic build. This is an educational project, not investment advice.</p></div></div>
+<div class="grid2"><div class="panel"><h3>Market prices used (Project 3)</h3><ul class="src">
+<li><b>Yahoo Finance chart API</b><span>Dividend- and split-adjusted daily closes for KO, PEP, MNST, AAPL, MSFT, JPM, XOM, PG, WMT and NVDA; downloaded 2026-12-27; 1,557 trading days each, 2020-10-14 to 2026-12-24</span></li>
+<li><b>Analysis windows</b><span>5-year: 2021-12-27 to 2026-12-24 (1,254 daily returns); 3-year: 2023-12-26 to 2026-12-24 (752 daily returns)</span></li></ul>
+<h3 style="margin-top:20px">How I checked the prices</h3><ul>
+<li>All ten series share the same 1,557 trading days with no missing adjusted closes on common days.</li>
+<li>Split adjustment checked explicitly: Monster split 2-for-1 on 2026-08-11 and its adjusted series shows no −50% jump that month (daily returns −4.0% to +4.1%); Walmart (3-for-1, 2024-02-26) and NVIDIA (10-for-1, 2024-06-10) are likewise adjusted, and dividends are included, so returns are total returns.</li>
+<li>Largest absolute daily move per ticker sanity-checked; no split-like −50%, −67% or −90% artefacts.</li>
+<li>Stooq was tried first and returned a browser-verification page instead of data, so no Stooq data was used.</li></ul>
+<p class="note">Limits: ten large caps chosen today (selection bias); historical average returns are noisy, which is what the frontier is most sensitive to; in-sample Sharpe overstates what the same weights should earn next; no transaction costs or taxes. Educational project, not investment advice.</p></div>
+<div class="panel"><h3>Fraud dataset used (Project 4)</h3><ul class="src">
+<li><b>ULB credit-card fraud dataset, via OpenML 1597</b><span>284,807 transactions by European cardholders over two days in September 2013, collected with Worldline; downloaded 2026-12-27</span></li>
+<li><b>Citation</b><span>Dal Pozzolo, Caelen, Johnson &amp; Bontempi (2015), “Calibrating Probability with Undersampling for Unbalanced Classification”</span></li></ul>
+<h3 style="margin-top:20px">How I checked the dataset</h3><ul>
+<li>File MD5 178bcf9bb1f31a3dfe12d0e577884add matches OpenML's published checksum for dataset 1597.</li>
+<li>Verified counts: 284,807 rows; 492 frauds (0.1727%); 284,315 legitimate; 0 missing values; 1,081 exact duplicate rows kept and disclosed.</li>
+<li>Stratified 80/20 split (seed 42): 227,845 transactions (394 frauds) train, 56,962 (98 frauds) test. Scaling fit on training data only; the alarm threshold was chosen on training out-of-fold predictions and applied once to the test set.</li></ul>
+<p class="note">Limits: features V1–V28 are PCA-anonymised, so the model ranks transactions but cannot explain fraud in business terms; two days from one European portfolio in 2013 will not match today's fraud patterns; with only 98 test frauds the operating-point counts carry wide uncertainty; amounts are in dataset units, currency not stated. Educational project on public research data, not a production system.</p></div></div>
 </div></section>
 
 <section id="contact"><div class="wrap"><div class="num">CONTACT</div><h2>Let's talk</h2>

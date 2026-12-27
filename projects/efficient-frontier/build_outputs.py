@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 """Generate section.html and RESULTS.md from results.json (written by analysis.py).
 Keeping generation mechanical guarantees the page quotes the analysis exactly.
+
+NOTE (2026-12-27): section.html was restyled by hand to the portfolio site's
+design system (site classes/tokens from build.py). This generator's template
+still emits the old standalone styling, so rerunning it would revert the
+restyle. Sync the template below with the current section.html before
+regenerating; numbers and text are unchanged by the restyle.
 """
 import json
 from pathlib import Path
