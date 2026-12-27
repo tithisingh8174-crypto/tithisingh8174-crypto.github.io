@@ -6,17 +6,15 @@
 </style>
 <div class="num">PROJECT 3</div>
 <h2>Ten large-cap stocks: what diversification actually buys you</h2>
-<p class="sub" id="ef-headline">Over five years the average one of these ten stocks had 26.4% annualised volatility. The minimum-volatility mix of the same ten had 12.8% — 52% lower — and even a plain equal-weight portfolio had 14.9%. Diversification did most of that work; optimisation added a smaller, less reliable slice on top.</p>
+<p class="sub" id="ef-headline">Five years, ten large-cap stocks: average volatility was 26.4%; the minimum-volatility mix had 12.8% (52% lower), equal-weight 14.9%. Diversification did most of the work; optimisation added a smaller, less reliable slice.</p>
 <div class="brief">
-<div class="card"><h4>What I analyzed</h4><p>Daily dividend- and split-adjusted closing prices for ten large-cap US stocks — the three beverage companies from Projects 1–2 (KO, PEP, MNST) plus AAPL, MSFT, JPM, XOM, PG, WMT and NVDA — from 2021-12-27 to 2026-12-24 (1,254 daily returns; a 3-year window is in the controls above). From those returns I computed each stock's annualised return and volatility and the full covariance matrix, then traced the long-only efficient frontier (weights between 0 and 1, summing to 1) and solved for the maximum-Sharpe portfolio at a 4.5% risk-free rate and the minimum-volatility portfolio. Two benchmarks keep the optimiser honest: equal-weight across all ten, and equal-weight across just the three beverage stocks.</p></div>
+<div class="card"><h4>What I analyzed</h4><p>Daily dividend- and split-adjusted closes for KO, PEP, MNST, AAPL, MSFT, JPM, XOM, PG, WMT and NVDA, 2021-12-27 to 2026-12-24 (1,254 returns; 3-year control included). I estimated returns, volatilities and covariance, traced the long-only frontier, and compared max-Sharpe (4.5% risk-free), minimum-volatility, equal-weight and beverage-only portfolios.</p></div>
 <div class="card"><h4>What I found</h4><ul>
-<li><strong>Diversification is the big effect.</strong> Average pairwise correlation was only 0.25, so combining stocks cut volatility from 26.4% (average single stock) to 14.9% equal-weighted and 12.8% at the minimum-volatility point — with no return assumption needed for the equal-weight result.</li>
-<li><strong>The optimiser concentrates.</strong> The max-Sharpe portfolio (25.6% return, 16.0% vol, Sharpe 1.31 in-sample) holds only 6 of the ten stocks — KO 17.0%, MNST 3.2%, JPM 1.5%, XOM 30.5%, WMT 32.6%, NVDA 15.2% — with WMT and XOM alone at 63% combined, and zero in PEP, AAPL, MSFT, PG. It is mostly a bet that the recent past repeats.</li>
-<li><strong>Single-stock Sharpe ratios are dominated by the window.</strong> Best was WMT (0.84); worst was PEP (-0.16, 1.4% annualised return). NVIDIA returned 45.1% a year arithmetic (35.8% compounded) at 54.1% volatility — the frontier's top end is basically NVIDIA.</li>
-<li><strong>The beverage trio diversifies poorly.</strong> KO–PEP correlation was 0.67 (the highest pair was KO–PEP at 0.67; the lowest KO–NVDA at -0.06). Equal-weight KO/PEP/MNST returned 10.3% at 16.8% vol (Sharpe 0.35) — worse on both axes than the ten-stock equal-weight portfolio. Three stocks in one industry is not a portfolio.</li>
-<li><strong>The "optimal" weights are unstable.</strong> Switch the lookback to 3 years above: the max-Sharpe portfolio becomes KO 34.7%, MNST 1.6%, JPM 10.4%, XOM 14.6%, WMT 25.6%, NVDA 13.2% (Sharpe 1.81 in that window). KO alone jumps from 17.0% to 34.7%. Nothing about the companies changed that much — the historical means the optimiser feeds on are just noisy.</li>
+<li><strong>Diversification is the big effect.</strong> Average correlation was 0.25; volatility fell from 26.4% (average stock) to 14.9% equal-weighted and 12.8% minimum-volatility.</li>
+<li><strong>The optimiser concentrates and shifts.</strong> Max-Sharpe (25.6% return, 16.0% vol, Sharpe 1.31) holds 6 stocks; at 3 years KO jumps 17.0% to 34.7%, Sharpe 1.81.</li>
+<li><strong>The beverage trio diversifies poorly.</strong> KO–PEP correlation was 0.67; KO/PEP/MNST returned 10.3% at 16.8% vol (Sharpe 0.35), worse on both axes.</li>
 </ul></div>
-<div class="card"><h4>So what</h4><p>For an investor, the reliable takeaway is the boring one: spreading across genuinely different businesses cut volatility roughly in half here (26.4% to 12.8%), and equal-weighting captured most of that benefit (14.9% vol, Sharpe 0.90) without forecasting anything. The max-Sharpe weights, by contrast, are an in-sample artefact: a frontier built on historical average returns is estimation-error-sensitive, so it loads up on whatever already went up (WMT, XOM, NVDA) and zeroes out whatever lagged (PEP, AAPL, MSFT, PG). I would trust the shape of the frontier — diversification works, correlations are what matter — and not the precise "optimal" weights. Anyone using this seriously would shrink the return estimates toward a common value, cap single-name weights, and judge the result out-of-sample.</p></div>
+<div class="card"><h4>So what</h4><p>Trust the frontier’s shape, not its precise “optimal” weights. Equal-weighting captured most of the benefit (14.9% vol, Sharpe 0.90) without forecasting; max-Sharpe is an in-sample, estimation-sensitive bet on recent winners. Serious use would shrink return estimates, cap single-name weights and judge results out-of-sample.</p></div>
 </div>
 <div class="kpis">
 <div class="kpi"><small>Max-Sharpe portfolio</small><b id="ef-ms-sharpe">Sharpe 1.31</b><span class="note" id="ef-ms-stats">25.6% return · 16.0% vol</span></div>
@@ -34,10 +32,9 @@
 </div>
 <p class="note" id="ef-window" style="margin-top:14px"></p>
 <div class="ef-chart" id="ef-chart" role="img" aria-label="Efficient frontier chart: annualised return against annualised volatility"></div>
-<p class="note" style="margin-top:12px">Grey dots: individual stocks. Blue curve: long-only efficient frontier.
-Coloured markers: max-Sharpe (recomputed when you change the inputs), minimum-volatility,
-equal-weight, and the beverage-only portfolio from Projects 1–2. NVIDIA (54.1% vol, 45.1% return, 5-year) sits off the top-right of the chart and is omitted from the axes so the portfolio region is readable.</p>
+<p class="note" style="margin-top:12px">Grey dots are individual stocks; the blue curve is the long-only frontier. Correlations ranged from KO–NVDA −0.06 to KO–PEP 0.67. NVIDIA (54.1% vol, 45.1% return) sits off-chart so the portfolio region stays readable.</p>
 </div>
+<div class="grid2">
 <div class="panel"><h3>Portfolio weights</h3><div class="tw"><table class="t">
 <thead><tr><th>Ticker</th><th>Max-Sharpe</th><th>Min-vol</th><th>Equal-weight</th><th>Beverage-only</th></tr></thead>
 <tbody id="ef-weights"><tr><th scope="row">KO</th><td data-w='ms'>17.0%</td><td>26.4%</td><td>10.0%</td><td>33.3%</td></tr>
@@ -51,7 +48,8 @@ equal-weight, and the beverage-only portfolio from Projects 1–2. NVIDIA (54.1%
 <tr><th scope="row">WMT</th><td data-w='ms'>32.6%</td><td>10.3%</td><td>10.0%</td><td>0.0%</td></tr>
 <tr><th scope="row">NVDA</th><td data-w='ms'>15.2%</td><td>1.3%</td><td>10.0%</td><td>0.0%</td></tr></tbody>
 <tfoot id="ef-weight-stats"></tfoot>
-</table></div></div>
+</table></div>
+<p class="note" style="margin-top:12px">Five-year max-Sharpe holds WMT 32.6% and XOM 30.5% (63% combined), with zero PEP, AAPL, MSFT and PG. At 3 years it becomes KO 34.7%, MNST 1.6%, JPM 10.4%, XOM 14.6%, WMT 25.6%, NVDA 13.2%.</p></div>
 <div class="panel"><h3>Each stock on its own</h3><div class="tw"><table class="t">
 <thead><tr><th>Ticker</th><th>Company</th><th>Ann. return</th><th>CAGR</th><th>Volatility</th><th>Sharpe</th></tr></thead>
 <tbody id="ef-assets"><tr><th scope="row">KO</th><td class="l">Coca-Cola</td><td>13.8%</td><td>13.1%</td><td>16.7%</td><td>0.56</td></tr>
@@ -65,11 +63,9 @@ equal-weight, and the beverage-only portfolio from Projects 1–2. NVIDIA (54.1%
 <tr><th scope="row">WMT</th><td class="l">Walmart</td><td>23.5%</td><td>23.1%</td><td>22.7%</td><td>0.84</td></tr>
 <tr><th scope="row">NVDA</th><td class="l">NVIDIA</td><td>45.1%</td><td>35.8%</td><td>54.1%</td><td>0.75</td></tr></tbody>
 </table></div>
-<p class="note" style="margin-top:12px">Annualised return is the arithmetic mean of daily returns × 252 (the input the
-optimiser uses); CAGR is the compounded growth actually delivered. The gap between them is
-volatility drag, largest for NVIDIA.</p></div>
-<div class="verdict"><b>Method, sources and limits.</b> Prices: Yahoo Finance chart API, dividend- and split-adjusted daily closes, downloaded 2026-12-27; full series 2020-10-14 to 2026-12-24 for every ticker, no missing values on common trading days. (Stooq's CSV endpoint was tried first and returned a browser-verification page instead of data.) Split adjustment was checked explicitly: Monster split 2-for-1 on 2026-08-11 and its adjusted series shows no −50% jump that month (daily moves between −4.0% and +4.1%); Walmart (3-for-1, Feb 2024) and NVIDIA (10-for-1, Jun 2024) are likewise adjusted, and dividends are included, so returns are total returns. Returns are daily simple returns; annualised mean = daily mean × 252, volatility = daily standard deviation × √252, covariance × 252. Portfolios are long-only, fully invested, rebalanced frictionlessly; no transaction costs, taxes or slippage. Sharpe ratios use a 4.5% risk-free rate unless you change it above — the max-Sharpe weights and headline stats recompute in your browser from the embedded means and covariance matrix. Limits: ten large caps chosen today (survivorship/selection bias — these are companies that already won); historical means are noisy estimates of future returns, which is exactly what the frontier is most sensitive to; correlations estimated over a mostly rising market can spike in a crisis; everything is in-sample, so the max-Sharpe Sharpe of 1.31 overstates what the same weights should be expected to earn next.
-<p>Educational project, not investment advice. Past returns do not predict future returns.</p></div>
+<p class="note" style="margin-top:12px">Annualised return (daily mean × 252) is the optimiser input; CAGR is compounded growth. Their gap is volatility drag, largest for NVIDIA (45.1% arithmetic, 35.8% CAGR). Single-stock Sharpe was best for WMT (0.84), worst for PEP (−0.16).</p></div>
+</div>
+<div class="verdict"><b>Method notes.</b> Yahoo dividend- and split-adjusted closes, downloaded 2026-12-27; full series 2020-10-14 to 2026-12-24, no missing common days. Split checks: MNST 2-for-1 on 2026-08-11 shows no −50% jump (daily moves −4.0% to +4.1%); WMT 3-for-1 (Feb 2024) and NVDA 10-for-1 (Jun 2024) are likewise adjusted; dividends included (total returns). Daily simple returns; mean × 252, volatility × √252, covariance × 252. Long-only (weights 0–1, summing to 1), fully invested, frictionless—no costs, taxes or slippage. Limits: ten of today’s winners (selection/survivorship bias), noisy historical means, crisis correlation spikes and in-sample results; Sharpe 1.31 overstates expected performance. Educational, not investment advice; past returns do not predict future returns.</div>
 <script>
 (function(){
 "use strict";
