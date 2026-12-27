@@ -1,0 +1,6 @@
+{
+  "ticker": "XOM",
+  "download_date": "2026-12-27",
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/XOM?period1=1602713493&period2=1798370613&interval=1d&events=div%2Csplit",
+  "splits_in_window": []
+}

@@ -47,11 +47,11 @@ fy=lambda t,k:p1[t][k][-1]
 def contact():
     out=[]
     if P['email']: out.append(f'<a href="mailto:{html.escape(P["email"])}">{html.escape(P["email"])}</a>')
-    if P['linkedin']: out.append(f'<a href="{html.escape(P["linkedin"])}" rel="noopener">LinkedIn</a>')
-    if P['github']: out.append(f'<a href="{html.escape(P["github"])}" rel="noopener">GitHub</a>')
+    if P['linkedin']: out.append(f'<a href="{html.escape(P["linkedin"])}" target="_blank" rel="noopener noreferrer">LinkedIn</a>')
+    if P['github']: out.append(f'<a href="{html.escape(P["github"])}" target="_blank" rel="noopener noreferrer">GitHub</a>')
     return out
 cl=contact()
-contact_html=(' · '.join(cl)) if cl else 'Contact details to be added.'
+contact_html=(' &nbsp;·&nbsp; '.join(cl)) if cl else 'Contact details to be added.'
 tab=lambda rows: ''.join(rows)
 def row(lbl,vals): return '<tr><th scope="row">'+lbl+'</th>'+''.join(f'<td>{v}</td>' for v in vals)+'</tr>'
 cmp_rows=[
@@ -82,9 +82,13 @@ src=[
 ]
 src_html=''.join(f'<li><b>{a_}</b><span>{b_}</span></li>' for a_,b_ in src)
 name=html.escape(P['name']); first=name.split()[0]
-page=f'''<title>{name} Finance Portfolio</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Finance analyst portfolio: peer financial-statement analysis of Coca-Cola, PepsiCo and Monster, and a DCF valuation of Monster Beverage, built from SEC filings.">
+# Project 3/4 sections live in projects/ so rebuilds keep them
+p3=open('projects/efficient-frontier/section.html').read()
+p4=open('projects/fraud-detection/section.html').read()
+page=f'''<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{name} Finance Portfolio</title>
+<meta name="description" content="Finance analyst portfolio: peer analysis of Coca-Cola, PepsiCo and Monster, a DCF valuation of Monster Beverage, an efficient-frontier portfolio optimisation, and credit-card fraud detection, built on real data.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -112,11 +116,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{{outline:3px solid var(
 h1{{font-size:clamp(40px,7vw,76px);line-height:1;margin:12px 0 18px;letter-spacing:-.025em;font-weight:700}}
 .lede{{font-size:clamp(18px,2.2vw,22px);max-width:760px;color:var(--muted);margin:0}}
 .strip{{background:var(--band);color:var(--band-ink);margin-top:28px}}
-.strip .wrap{{display:grid;grid-template-columns:repeat(3,1fr);gap:0}}
+.strip .wrap{{display:grid;grid-template-columns:repeat(5,1fr);gap:0}}
 .strip .cell{{padding:18px 20px;border-left:1px solid rgba(255,255,255,.14)}}.strip .cell:first-child{{border-left:0;padding-left:0}}
 .strip small{{display:block;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;opacity:.7}}
 .strip b{{font:600 26px 'IBM Plex Mono',monospace}}.strip span{{font-size:13px;opacity:.8;display:block}}
 section{{padding:56px 0;border-bottom:1px solid var(--rule)}}
+section section{{padding:0;border-bottom:0}}
 .num{{font-size:13px;color:var(--accent);font-weight:600;letter-spacing:.1em}}
 h2{{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:6px 0 10px;letter-spacing:-.02em}}
 h3{{font-size:19px;margin:0 0 6px;line-height:1.3}}
@@ -155,19 +160,21 @@ footer{{padding:36px 0 60px;font-size:13px;color:var(--muted)}}
 @media(max-width:820px){{.brief,.grid2,.skills{{grid-template-columns:minmax(0,1fr)}}.kpis{{grid-template-columns:1fr 1fr}}.ctl{{grid-template-columns:1fr}}
 nav{{display:none}}.strip .wrap{{grid-template-columns:1fr}}.strip .cell{{border-left:0;border-top:1px solid rgba(255,255,255,.14);padding-left:0}}.strip .cell:first-child{{border-top:0}}.cv{{height:300px}}}}
 @media(prefers-reduced-motion:reduce){{html{{scroll-behavior:auto}}}}
-</style>
+</style></head><body>
 <header class="top"><div class="wrap"><span class="brand">{name}</span>
-<nav aria-label="Sections"><a href="#p1">Project 1</a><a href="#p2">Project 2</a><a href="#method">Sources</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Sections"><a href="#p1">Project 1</a><a href="#p2">Project 2</a><a href="#p3">Project 3</a><a href="#p4">Project 4</a><a href="#method">Sources</a><a href="#contact">Contact</a></nav>
 <button id="theme" type="button" aria-pressed="false">Dark</button></div></header>
 <main>
 <div class="hero"><div class="wrap">
-<div class="eyebrow">Finance analyst portfolio · built on SEC filings</div>
+<div class="eyebrow">Finance analyst portfolio · real data, checked in code</div>
 <h1>{name}</h1>
-<p class="lede">Two projects that do what an equity or corporate finance analyst does every week: read the filings, benchmark companies against each other, and turn the numbers into a valuation view you can defend. Every figure comes from the companies' own 10-K and 10-Q filings.</p>
+<p class="lede">Four projects built on real data. Two do what an equity or corporate finance analyst does every week: read the filings, benchmark companies against each other, and turn the numbers into a valuation view you can defend. The other two optimise a ten-stock portfolio on five years of market prices and catch card fraud in 284,807 real transactions. Every figure traces to a primary source.</p>
 </div>
 <div class="strip"><div class="wrap">
 <div class="cell"><small>Project 1 · Peer analysis</small><b>3 companies</b><span>5 years of statements each, FY2021 to FY2025</span></div>
 <div class="cell"><small>Project 2 · Valuation</small><b>${ps:.2f} vs ${PR['MNST']:.2f}</b><span>DCF value per share against Monster's price</span></div>
+<div class="cell"><small>Project 3 · Optimisation</small><b>26.4% → 12.8%</b><span>Average single-stock volatility vs the minimum-volatility mix</span></div>
+<div class="cell"><small>Project 4 · Fraud detection</small><b>84 of 98</b><span>Frauds caught on held-out data, with 13 false alarms</span></div>
 <div class="cell"><small>Data</small><b>10 SEC filings</b><span>10-K, 10-Q and 8-K, cross-checked with accounting identities</span></div>
 </div></div></div>
 
@@ -176,6 +183,8 @@ nav{{display:none}}.strip .wrap{{grid-template-columns:1fr}}.strip .cell{{border
 <div class="skills">
 <div class="card"><h4>Analysis</h4><ul><li>Three-statement analysis and common-size margins</li><li>DuPont return on equity decomposition</li><li>Working capital, leverage and cash conversion</li></ul></div>
 <div class="card"><h4>Valuation</h4><ul><li>Discounted cash flow with CAPM discount rate</li><li>WACC and terminal growth sensitivity</li><li>Reverse DCF and trading comparables</li></ul></div>
+<div class="card"><h4>Quant</h4><ul><li>Markowitz mean-variance optimisation</li><li>Efficient frontier, max-Sharpe and minimum-volatility portfolios</li><li>Correlation and diversification analysis</li></ul></div>
+<div class="card"><h4>Machine learning</h4><ul><li>Gradient boosting and logistic regression</li><li>Precision, recall and PR-AUC under class imbalance</li><li>Cost-based decision thresholds, tested out of sample</li></ul></div>
 <div class="card"><h4>Rigor</h4><ul><li>Primary sources only, with accession numbers</li><li>Accounting identities checked in code</li><li>Stock split and fiscal calendar adjustments</li></ul></div>
 </div></div></section>
 
@@ -263,6 +272,10 @@ nav{{display:none}}.strip .wrap{{grid-template-columns:1fr}}.strip .cell{{border
 <div class="verdict"><b>Method notes.</b> CAPM: risk-free rate {pc(DC['rf'],1)} (10-year Treasury, mid-October 2026, quoted between 5.1% and 5.2% by different sources), equity risk premium {pc(DC['erp'],1)} (Damodaran implied, Oct 1, 2026), beta {DC['beta']} (Blume-adjusted from a 5-year monthly raw beta of {DC['beta_raw']}). A raw beta of {DC['beta_raw']} would give a WACC near 7.2%, which would raise the base value; the sensitivity table covers that range. Share prices were taken from public quote pages on Oct 14–15, 2026 and the PepsiCo quote carries no timestamp, so the price is editable.</div>
 </div></section>
 
+<section id="p3"><div class="wrap">{p3}</div></section>
+
+<section id="p4"><div class="wrap">{p4}</div></section>
+
 <section id="method"><div class="wrap">
 <div class="num">DATA AND METHOD</div><h2>Sources and integrity checks</h2>
 <div class="grid2"><div class="panel"><h3>SEC filings used</h3><ul class="src">{src_html}</ul></div>
@@ -275,12 +288,14 @@ nav{{display:none}}.strip .wrap{{grid-template-columns:1fr}}.strip .cell{{border
 </div></section>
 
 <section id="contact"><div class="wrap"><div class="num">CONTACT</div><h2>Let's talk</h2>
-<p class="sub">{first} is looking for a finance analyst role. {contact_html}</p></div></section>
+<p class="sub">I’m interested in opportunities in finance and would welcome the chance to connect.</p><p>{contact_html}</p></div></section>
 </main>
-<footer><div class="wrap">© {name}. Figures from company filings with the U.S. SEC; educational use only, not investment advice.</div></footer>
+<footer><div class="wrap">© {name}. Figures from company filings with the U.S. SEC, market price history and the ULB credit-card fraud dataset; educational use only, not investment advice.</div></footer>
 <script id="data" type="application/json">{json.dumps(dict(D,dcf=dict(assump=DC['base_assump'],coe=DC['coe'])),default=float)}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>{open('page.js').read()}</script>
+
+</body></html>
 '''
 page=page.replace("","")
 open('index.html','w').write(page)

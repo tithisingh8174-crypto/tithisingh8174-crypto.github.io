@@ -1,0 +1,15 @@
+{
+  "ticker": "NVDA",
+  "download_date": "2026-12-27",
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?period1=1602713496&period2=1798370616&interval=1d&events=div%2Csplit",
+  "splits_in_window": [
+    {
+      "date": "2021-07-20",
+      "ratio": "4.0:1.0"
+    },
+    {
+      "date": "2024-06-10",
+      "ratio": "10.0:1.0"
+    }
+  ]
+}

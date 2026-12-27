@@ -1,0 +1,11 @@
+{
+  "ticker": "WMT",
+  "download_date": "2026-12-27",
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/WMT?period1=1602713496&period2=1798370616&interval=1d&events=div%2Csplit",
+  "splits_in_window": [
+    {
+      "date": "2024-02-26",
+      "ratio": "3.0:1.0"
+    }
+  ]
+}

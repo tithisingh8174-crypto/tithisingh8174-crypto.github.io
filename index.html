@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tithi Singh Finance Portfolio</title>
-<meta name="description" content="Finance analyst portfolio: peer financial-statement analysis of Coca-Cola, PepsiCo and Monster, and a DCF valuation of Monster Beverage, built from SEC filings.">
+<meta name="description" content="Finance analyst portfolio: peer analysis of Coca-Cola, PepsiCo and Monster, a DCF valuation of Monster Beverage, an efficient-frontier portfolio optimisation, and credit-card fraud detection, built on real data.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -29,11 +29,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 h1{font-size:clamp(40px,7vw,76px);line-height:1;margin:12px 0 18px;letter-spacing:-.025em;font-weight:700}
 .lede{font-size:clamp(18px,2.2vw,22px);max-width:760px;color:var(--muted);margin:0}
 .strip{background:var(--band);color:var(--band-ink);margin-top:28px}
-.strip .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.strip .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
 .strip .cell{padding:18px 20px;border-left:1px solid rgba(255,255,255,.14)}.strip .cell:first-child{border-left:0;padding-left:0}
 .strip small{display:block;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
 .strip b{font:600 26px 'IBM Plex Mono',monospace}.strip span{font-size:13px;opacity:.8;display:block}
 section{padding:56px 0;border-bottom:1px solid var(--rule)}
+section section{padding:0;border-bottom:0}
 .num{font-size:13px;color:var(--accent);font-weight:600;letter-spacing:.1em}
 h2{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:6px 0 10px;letter-spacing:-.02em}
 h3{font-size:19px;margin:0 0 6px;line-height:1.3}
@@ -74,17 +75,19 @@ nav{display:none}.strip .wrap{grid-template-columns:1fr}.strip .cell{border-left
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <header class="top"><div class="wrap"><span class="brand">Tithi Singh</span>
-<nav aria-label="Sections"><a href="#p1">Project 1</a><a href="#p2">Project 2</a><a href="#method">Sources</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Sections"><a href="#p1">Project 1</a><a href="#p2">Project 2</a><a href="#p3">Project 3</a><a href="#p4">Project 4</a><a href="#method">Sources</a><a href="#contact">Contact</a></nav>
 <button id="theme" type="button" aria-pressed="false">Dark</button></div></header>
 <main>
 <div class="hero"><div class="wrap">
-<div class="eyebrow">Finance analyst portfolio · built on SEC filings</div>
+<div class="eyebrow">Finance analyst portfolio · real data, checked in code</div>
 <h1>Tithi Singh</h1>
-<p class="lede">Two projects that do what an equity or corporate finance analyst does every week: read the filings, benchmark companies against each other, and turn the numbers into a valuation view you can defend. Every figure comes from the companies' own 10-K and 10-Q filings.</p>
+<p class="lede">Four projects built on real data. Two do what an equity or corporate finance analyst does every week: read the filings, benchmark companies against each other, and turn the numbers into a valuation view you can defend. The other two optimise a ten-stock portfolio on five years of market prices and catch card fraud in 284,807 real transactions. Every figure traces to a primary source.</p>
 </div>
 <div class="strip"><div class="wrap">
 <div class="cell"><small>Project 1 · Peer analysis</small><b>3 companies</b><span>5 years of statements each, FY2021 to FY2025</span></div>
 <div class="cell"><small>Project 2 · Valuation</small><b>$30.89 vs $44.22</b><span>DCF value per share against Monster's price</span></div>
+<div class="cell"><small>Project 3 · Optimisation</small><b>26.4% → 12.8%</b><span>Average single-stock volatility vs the minimum-volatility mix</span></div>
+<div class="cell"><small>Project 4 · Fraud detection</small><b>84 of 98</b><span>Frauds caught on held-out data, with 13 false alarms</span></div>
 <div class="cell"><small>Data</small><b>10 SEC filings</b><span>10-K, 10-Q and 8-K, cross-checked with accounting identities</span></div>
 </div></div></div>
 
@@ -93,6 +96,8 @@ nav{display:none}.strip .wrap{grid-template-columns:1fr}.strip .cell{border-left
 <div class="skills">
 <div class="card"><h4>Analysis</h4><ul><li>Three-statement analysis and common-size margins</li><li>DuPont return on equity decomposition</li><li>Working capital, leverage and cash conversion</li></ul></div>
 <div class="card"><h4>Valuation</h4><ul><li>Discounted cash flow with CAPM discount rate</li><li>WACC and terminal growth sensitivity</li><li>Reverse DCF and trading comparables</li></ul></div>
+<div class="card"><h4>Quant</h4><ul><li>Markowitz mean-variance optimisation</li><li>Efficient frontier, max-Sharpe and minimum-volatility portfolios</li><li>Correlation and diversification analysis</li></ul></div>
+<div class="card"><h4>Machine learning</h4><ul><li>Gradient boosting and logistic regression</li><li>Precision, recall and PR-AUC under class imbalance</li><li>Cost-based decision thresholds, tested out of sample</li></ul></div>
 <div class="card"><h4>Rigor</h4><ul><li>Primary sources only, with accession numbers</li><li>Accounting identities checked in code</li><li>Stock split and fiscal calendar adjustments</li></ul></div>
 </div></div></section>
 
@@ -180,6 +185,440 @@ nav{display:none}.strip .wrap{grid-template-columns:1fr}.strip .cell{border-left
 <div class="verdict"><b>Method notes.</b> CAPM: risk-free rate 5.1% (10-year Treasury, mid-October 2026, quoted between 5.1% and 5.2% by different sources), equity risk premium 4.2% (Damodaran implied, Oct 1, 2026), beta 0.66 (Blume-adjusted from a 5-year monthly raw beta of 0.49). A raw beta of 0.49 would give a WACC near 7.2%, which would raise the base value; the sensitivity table covers that range. Share prices were taken from public quote pages on Oct 14–15, 2026 and the PepsiCo quote carries no timestamp, so the price is editable.</div>
 </div></section>
 
+<section id="p3"><div class="wrap"><!-- Project 3 section. build.py inserts this file into index.html. Styles scoped under .ef-; self-contained. -->
+<section class="ef-section" id="efficient-frontier">
+<style>
+.ef-section{max-width:760px;line-height:1.55}
+.ef-section h2{font-size:1.7rem;line-height:1.25;margin:.2em 0 .4em}
+.ef-section h3{font-size:1.05rem;margin:1.4em 0 .4em}
+.ef-kicker{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;opacity:.65}
+.ef-headline{font-size:1.12rem}
+.ef-cards{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.ef-card{flex:1 1 150px;border:1px solid rgba(128,128,128,.35);border-radius:8px;padding:12px}
+.ef-card .ef-big{font-size:1.35rem;font-weight:bold}
+.ef-card .ef-lab{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;opacity:.65}
+.ef-controls{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:14px 0;font-size:.9rem}
+.ef-controls label{display:flex;flex-direction:column;gap:4px}
+.ef-controls select,.ef-controls input{font-size:1rem;padding:6px 8px;background:transparent;color:inherit;border:1px solid rgba(128,128,128,.5);border-radius:6px;width:130px}
+.ef-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ef-section table{border-collapse:collapse;width:100%;font-size:.88rem;margin:8px 0 16px}
+.ef-section th,.ef-section td{border-bottom:1px solid rgba(128,128,128,.3);padding:6px 8px;text-align:right;white-space:nowrap}
+.ef-section th:first-child,.ef-section td:first-child,.ef-section td:nth-child(2){text-align:left}
+.ef-section svg{width:100%;height:auto;display:block}
+.ef-legend{font-size:.8rem;opacity:.78;margin:4px 0 12px}
+.ef-note{font-size:.9rem;opacity:.78}
+.ef-section ul{padding-left:1.2em}
+@media (max-width:520px){.ef-section h2{font-size:1.4rem}.ef-card{flex:1 1 42%}}
+</style>
+
+<p class="ef-kicker">Project 3 · Portfolio optimisation</p>
+<h2>Ten large-cap stocks: what diversification actually buys you</h2>
+<p class="ef-headline" id="ef-headline">Over five years the average one of these ten stocks had 26.4% annualised volatility. The minimum-volatility mix of the same ten had 12.8% — 52% lower — and even a plain equal-weight portfolio had 14.9%. Diversification did most of that work; optimisation added a smaller, less reliable slice on top.</p>
+
+<div class="ef-cards">
+  <div class="ef-card"><div class="ef-lab">Max-Sharpe portfolio</div>
+    <div class="ef-big" id="ef-ms-sharpe">Sharpe 1.31</div>
+    <div class="ef-note" id="ef-ms-stats">25.6% return · 16.0% vol</div></div>
+  <div class="ef-card"><div class="ef-lab">Minimum-volatility</div>
+    <div class="ef-big" id="ef-mv-vol">12.8% vol</div>
+    <div class="ef-note" id="ef-mv-stats">15.2% return · Sharpe 0.84</div></div>
+  <div class="ef-card"><div class="ef-lab">Equal-weight (10 stocks)</div>
+    <div class="ef-big" id="ef-eq-vol">14.9% vol</div>
+    <div class="ef-note" id="ef-eq-stats">17.9% return · Sharpe 0.90</div></div>
+  <div class="ef-card"><div class="ef-lab">Average single stock</div>
+    <div class="ef-big" id="ef-avg-vol">26.4% vol</div>
+    <div class="ef-note">volatility, same window</div></div>
+</div>
+
+<div class="ef-controls">
+  <label>Lookback
+    <select id="ef-lookback">
+      <option value="5" selected>5 years</option>
+      <option value="3">3 years</option>
+    </select></label>
+  <label>Risk-free rate (% / year)
+    <input id="ef-rf" type="number" min="0" max="10" step="0.1" value="4.5"></label>
+  <span class="ef-note" id="ef-window"></span>
+</div>
+
+<div id="ef-chart" role="img" aria-label="Efficient frontier chart: annualised return against annualised volatility"></div>
+<p class="ef-legend">Grey dots: individual stocks. Blue curve: long-only efficient frontier.
+Coloured markers: max-Sharpe (recomputed when you change the inputs), minimum-volatility,
+equal-weight, and the beverage-only portfolio from Projects 1–2. NVIDIA (54.1% vol, 45.1% return, 5-year) sits off the top-right of the chart and is omitted from the axes so the portfolio region is readable.</p>
+
+<h3>What I analyzed</h3>
+<p>Daily dividend- and split-adjusted closing prices for ten large-cap US stocks — the three beverage companies from Projects 1–2 (KO, PEP, MNST) plus AAPL, MSFT, JPM, XOM, PG, WMT and NVDA — from 2021-12-27 to 2026-12-24 (1,254 daily returns; a 3-year window is in the controls above). From those returns I computed each stock's annualised return and volatility and the full covariance matrix, then traced the long-only efficient frontier (weights between 0 and 1, summing to 1) and solved for the maximum-Sharpe portfolio at a 4.5% risk-free rate and the minimum-volatility portfolio. Two benchmarks keep the optimiser honest: equal-weight across all ten, and equal-weight across just the three beverage stocks.</p>
+
+<h3>What I found</h3>
+<ul>
+<li><strong>Diversification is the big effect.</strong> Average pairwise correlation was only 0.25, so combining stocks cut volatility from 26.4% (average single stock) to 14.9% equal-weighted and 12.8% at the minimum-volatility point — with no return assumption needed for the equal-weight result.</li>
+<li><strong>The optimiser concentrates.</strong> The max-Sharpe portfolio (25.6% return, 16.0% vol, Sharpe 1.31 in-sample) holds only 6 of the ten stocks — KO 17.0%, MNST 3.2%, JPM 1.5%, XOM 30.5%, WMT 32.6%, NVDA 15.2% — with WMT and XOM alone at 63% combined, and zero in PEP, AAPL, MSFT, PG. It is mostly a bet that the recent past repeats.</li>
+<li><strong>Single-stock Sharpe ratios are dominated by the window.</strong> Best was WMT (0.84); worst was PEP (-0.16, 1.4% annualised return). NVIDIA returned 45.1% a year arithmetic (35.8% compounded) at 54.1% volatility — the frontier's top end is basically NVIDIA.</li>
+<li><strong>The beverage trio diversifies poorly.</strong> KO–PEP correlation was 0.67 (the highest pair was KO–PEP at 0.67; the lowest KO–NVDA at -0.06). Equal-weight KO/PEP/MNST returned 10.3% at 16.8% vol (Sharpe 0.35) — worse on both axes than the ten-stock equal-weight portfolio. Three stocks in one industry is not a portfolio.</li>
+<li><strong>The "optimal" weights are unstable.</strong> Switch the lookback to 3 years above: the max-Sharpe portfolio becomes KO 34.7%, MNST 1.6%, JPM 10.4%, XOM 14.6%, WMT 25.6%, NVDA 13.2% (Sharpe 1.81 in that window). KO alone jumps from 17.0% to 34.7%. Nothing about the companies changed that much — the historical means the optimiser feeds on are just noisy.</li>
+</ul>
+
+<h3>So what</h3>
+<p>For an investor, the reliable takeaway is the boring one: spreading across genuinely different businesses cut volatility roughly in half here (26.4% to 12.8%), and equal-weighting captured most of that benefit (14.9% vol, Sharpe 0.90) without forecasting anything. The max-Sharpe weights, by contrast, are an in-sample artefact: a frontier built on historical average returns is estimation-error-sensitive, so it loads up on whatever already went up (WMT, XOM, NVDA) and zeroes out whatever lagged (PEP, AAPL, MSFT, PG). I would trust the shape of the frontier — diversification works, correlations are what matter — and not the precise "optimal" weights. Anyone using this seriously would shrink the return estimates toward a common value, cap single-name weights, and judge the result out-of-sample.</p>
+
+<h3>Portfolio weights</h3>
+<div class="ef-scroll"><table>
+<thead><tr><th>Ticker</th><th>Max-Sharpe</th><th>Min-vol</th><th>Equal-weight</th><th>Beverage-only</th></tr></thead>
+<tbody id="ef-weights"><tr><td>KO</td><td data-w='ms'>17.0%</td><td>26.4%</td><td>10.0%</td><td>33.3%</td></tr>
+<tr><td>PEP</td><td data-w='ms'>0.0%</td><td>6.4%</td><td>10.0%</td><td>33.3%</td></tr>
+<tr><td>MNST</td><td data-w='ms'>3.2%</td><td>2.5%</td><td>10.0%</td><td>33.3%</td></tr>
+<tr><td>AAPL</td><td data-w='ms'>0.0%</td><td>0.0%</td><td>10.0%</td><td>0.0%</td></tr>
+<tr><td>MSFT</td><td data-w='ms'>0.0%</td><td>9.9%</td><td>10.0%</td><td>0.0%</td></tr>
+<tr><td>JPM</td><td data-w='ms'>1.5%</td><td>9.7%</td><td>10.0%</td><td>0.0%</td></tr>
+<tr><td>XOM</td><td data-w='ms'>30.5%</td><td>15.5%</td><td>10.0%</td><td>0.0%</td></tr>
+<tr><td>PG</td><td data-w='ms'>0.0%</td><td>17.8%</td><td>10.0%</td><td>0.0%</td></tr>
+<tr><td>WMT</td><td data-w='ms'>32.6%</td><td>10.3%</td><td>10.0%</td><td>0.0%</td></tr>
+<tr><td>NVDA</td><td data-w='ms'>15.2%</td><td>1.3%</td><td>10.0%</td><td>0.0%</td></tr></tbody>
+<tfoot id="ef-weight-stats"></tfoot>
+</table></div>
+
+<h3>Each stock on its own</h3>
+<div class="ef-scroll"><table>
+<thead><tr><th>Ticker</th><th>Company</th><th>Ann. return</th><th>CAGR</th><th>Volatility</th><th>Sharpe</th></tr></thead>
+<tbody id="ef-assets"><tr><td>KO</td><td>Coca-Cola</td><td>13.8%</td><td>13.1%</td><td>16.7%</td><td>0.56</td></tr>
+<tr><td>PEP</td><td>PepsiCo</td><td>1.4%</td><td>-0.5%</td><td>19.4%</td><td>-0.16</td></tr>
+<tr><td>MNST</td><td>Monster Beverage</td><td>15.8%</td><td>13.5%</td><td>25.1%</td><td>0.45</td></tr>
+<tr><td>AAPL</td><td>Apple</td><td>17.4%</td><td>14.5%</td><td>27.9%</td><td>0.46</td></tr>
+<tr><td>MSFT</td><td>Microsoft</td><td>11.1%</td><td>7.3%</td><td>28.7%</td><td>0.23</td></tr>
+<tr><td>JPM</td><td>JPMorgan Chase</td><td>19.1%</td><td>17.4%</td><td>24.5%</td><td>0.60</td></tr>
+<tr><td>XOM</td><td>Exxon Mobil</td><td>26.1%</td><td>25.1%</td><td>26.7%</td><td>0.81</td></tr>
+<tr><td>PG</td><td>Procter & Gamble</td><td>6.0%</td><td>4.4%</td><td>18.5%</td><td>0.08</td></tr>
+<tr><td>WMT</td><td>Walmart</td><td>23.5%</td><td>23.1%</td><td>22.7%</td><td>0.84</td></tr>
+<tr><td>NVDA</td><td>NVIDIA</td><td>45.1%</td><td>35.8%</td><td>54.1%</td><td>0.75</td></tr></tbody>
+</table></div>
+<p class="ef-note">Annualised return is the arithmetic mean of daily returns × 252 (the input the
+optimiser uses); CAGR is the compounded growth actually delivered. The gap between them is
+volatility drag, largest for NVIDIA.</p>
+
+<h3>Method, sources and limits</h3>
+<p class="ef-note">Prices: Yahoo Finance chart API, dividend- and split-adjusted daily closes, downloaded 2026-12-27; full series 2020-10-14 to 2026-12-24 for every ticker, no missing values on common trading days. (Stooq's CSV endpoint was tried first and returned a browser-verification page instead of data.) Split adjustment was checked explicitly: Monster split 2-for-1 on 2026-08-11 and its adjusted series shows no −50% jump that month (daily moves between −4.0% and +4.1%); Walmart (3-for-1, Feb 2024) and NVIDIA (10-for-1, Jun 2024) are likewise adjusted, and dividends are included, so returns are total returns. Returns are daily simple returns; annualised mean = daily mean × 252, volatility = daily standard deviation × √252, covariance × 252. Portfolios are long-only, fully invested, rebalanced frictionlessly; no transaction costs, taxes or slippage. Sharpe ratios use a 4.5% risk-free rate unless you change it above — the max-Sharpe weights and headline stats recompute in your browser from the embedded means and covariance matrix. Limits: ten large caps chosen today (survivorship/selection bias — these are companies that already won); historical means are noisy estimates of future returns, which is exactly what the frontier is most sensitive to; correlations estimated over a mostly rising market can spike in a crisis; everything is in-sample, so the max-Sharpe Sharpe of 1.31 overstates what the same weights should be expected to earn next.</p>
+<p class="ef-note">Educational project, not investment advice. Past returns do not predict future returns.</p>
+
+<script>
+(function(){
+"use strict";
+var DATA = {"tickers": ["KO", "PEP", "MNST", "AAPL", "MSFT", "JPM", "XOM", "PG", "WMT", "NVDA"], "names": {"KO": "Coca-Cola", "PEP": "PepsiCo", "MNST": "Monster Beverage", "AAPL": "Apple", "MSFT": "Microsoft", "JPM": "JPMorgan Chase", "XOM": "Exxon Mobil", "PG": "Procter & Gamble", "WMT": "Walmart", "NVDA": "NVIDIA"}, "riskFree": 0.045, "lookbacks": {"5": {"windowStart": "2021-12-27", "windowEnd": "2026-12-24", "tradingDays": 1254, "mu": [0.13790685652798762, 0.014163399513520608, 0.15815715440081904, 0.17447863672699174, 0.11124248183667233, 0.19119356932324183, 0.2606808696123682, 0.0602113259219996, 0.2345740772140288, 0.45097101577761833], "cov": [[0.027954615991008746, 0.02183587193944736, 0.01906804475937796, 0.011989607468206806, 0.005279178988498724, 0.007196791114476387, 0.006959677540003808, 0.01931750901428044, 0.013898579625771748, -0.0052017538526818435], [0.02183587193944736, 0.037618792425219934, 0.021808340961892655, 0.014366970306044977, 0.005877679491241583, 0.007053490720701829, 0.006750791296327551, 0.021546842325997843, 0.01504184093231804, -0.00511212741144687], [0.01906804475937796, 0.021808340961892655, 0.06302468664163224, 0.023090006968696345, 0.017943110078520005, 0.014182504710821317, 0.002880971609810596, 0.01693240532741055, 0.014303545208251911, 0.018442082793577296], [0.011989607468206806, 0.014366970306044977, 0.023090006968696345, 0.07800603554139228, 0.04213866865417637, 0.025686207522137745, 0.012327661968345517, 0.013501539944175342, 0.017032596156653233, 0.06698630882100189], [0.005279178988498724, 0.005877679491241583, 0.017943110078520005, 0.04213866865417637, 0.08211202346514443, 0.022395437939810577, 0.0031124845493079633, 0.006782908295010465, 0.010237529075161974, 0.08277099720542717], [0.007196791114476387, 0.007053490720701829, 0.014182504710821317, 0.025686207522137745, 0.022395437939810577, 0.0600994242850541, 0.01572914075158397, 0.008004983348726446, 0.011276361342487107, 0.044933150598620485], [0.006959677540003808, 0.006750791296327551, 0.002880971609810596, 0.012327661968345517, 0.0031124845493079633, 0.01572914075158397, 0.07127799771769258, 0.002293883610458341, 0.006601391423896028, 0.006025584490677553], [0.01931750901428044, 0.021546842325997843, 0.01693240532741055, 0.013501539944175342, 0.006782908295010465, 0.008004983348726446, 0.002293883610458341, 0.0340761957419609, 0.01577298577623034, -0.0035537926598443884], [0.013898579625771748, 0.01504184093231804, 0.014303545208251911, 0.017032596156653233, 0.010237529075161974, 0.011276361342487107, 0.006601391423896028, 0.01577298577623034, 0.051491348858615865, 0.008963239555619132], [-0.0052017538526818435, -0.00511212741144687, 0.018442082793577296, 0.06698630882100189, 0.08277099720542717, 0.044933150598620485, 0.006025584490677553, -0.0035537926598443884, 0.008963239555619132, 0.29303543698307466]], "cagr": [0.131496824098704, -0.004599919355698812, 0.13464234444792322, 0.14479726522563174, 0.07277511230234901, 0.17428401878419475, 0.25132777140423124, 0.04396034127141335, 0.23119198079390246, 0.35825717325951056], "frontier": [{"return": 0.1521935900149953, "vol": 0.12802254574223745}, {"return": 0.15966302565907423, "vol": 0.12813621485789506}, {"return": 0.16713246130314105, "vol": 0.1284766190756327}, {"return": 0.17460189694719436, "vol": 0.12904812676560992}, {"return": 0.18207133259126929, "vol": 0.12993454035470298}, {"return": 0.18954076823532834, "vol": 0.13115739017167036}, {"return": 0.19701020387939566, "vol": 0.13270737613349606}, {"return": 0.20447963952345966, "vol": 0.13457319505712745}, {"return": 0.21194907516752276, "vol": 0.13674191910169062}, {"return": 0.21941851081159483, "vol": 0.139251489092363}, {"return": 0.22688794645566093, "vol": 0.1424103463657092}, {"return": 0.23435738209972248, "vol": 0.14623310456474253}, {"return": 0.24182681774378206, "vol": 0.15066923896526085}, {"return": 0.24929625338785405, "vol": 0.155666318936292}, {"return": 0.2567656890319168, "vol": 0.16117217723000252}, {"return": 0.26423512467593346, "vol": 0.16713663629202313}, {"return": 0.2717045603200519, "vol": 0.17354444299580302}, {"return": 0.2791739959641013, "vol": 0.18037314230166737}, {"return": 0.28664343160814937, "vol": 0.18757677227788183}, {"return": 0.2941128672521736, "vol": 0.19537810915961823}, {"return": 0.3015823028961273, "vol": 0.2046831041794228}, {"return": 0.30905173854037643, "vol": 0.2153969439248314}, {"return": 0.31652117418397263, "vol": 0.22732051487944946}, {"return": 0.32399060982850714, "vol": 0.2402737859950534}, {"return": 0.33146004547257246, "vol": 0.254099332358637}, {"return": 0.33892948111663773, "vol": 0.2686625241665443}, {"return": 0.346398916760703, "vol": 0.2838498472708743}, {"return": 0.35386835240476844, "vol": 0.2995663906675515}, {"return": 0.3613377880488339, "vol": 0.31573313376520223}, {"return": 0.36880722369289903, "vol": 0.33228437190835736}, {"return": 0.37627665933665755, "vol": 0.3491654315494381}, {"return": 0.3837460949810299, "vol": 0.36634929135923755}, {"return": 0.3912155306250953, "vol": 0.38407913375870417}, {"return": 0.39868496626916067, "vol": 0.4023770394465641}, {"return": 0.406154401913226, "vol": 0.42116897551250276}, {"return": 0.41362383755729143, "vol": 0.44039170424775803}, {"return": 0.42109327320135675, "vol": 0.45999122120075553}, {"return": 0.4285627088454221, "vol": 0.47992136560982984}, {"return": 0.43603214448948746, "vol": 0.5001426135927333}, {"return": 0.4435015801335527, "vol": 0.5206210463182024}, {"return": 0.45097101577761795, "vol": 0.541327476656297}], "minVol": {"weights": {"KO": 0.26407571360617516, "PEP": 0.06435353179143334, "MNST": 0.02547442510887568, "AAPL": 1.164670302474663e-21, "MSFT": 0.09937161109581295, "JPM": 0.09708733259559438, "XOM": 0.15485514247084986, "PG": 0.17842616534786362, "WMT": 0.10335532112366291, "NVDA": 0.013000756859732194}, "return": 0.15219359001500388, "vol": 0.1280225457422638, "sharpe": 0.8373024407029604}, "equal": {"weights": {"KO": 0.1, "PEP": 0.1, "MNST": 0.1, "AAPL": 0.1, "MSFT": 0.1, "JPM": 0.1, "XOM": 0.1, "PG": 0.1, "WMT": 0.1, "NVDA": 0.1}, "return": 0.17935793868552483, "vol": 0.1492527727791084, "sharpe": 0.9002039706449696}, "beverage": {"weights": {"KO": 0.3333333333333333, "PEP": 0.3333333333333333, "MNST": 0.3333333333333333, "AAPL": 0.0, "MSFT": 0.0, "JPM": 0.0, "XOM": 0.0, "PG": 0.0, "WMT": 0.0, "NVDA": 0.0}, "return": 0.10340913681410908, "vol": 0.16800218595776822, "sharpe": 0.34766890966997155}, "avgSingleVol": 0.2643019879875358, "avgCorr": 0.24770408560009155}, "3": {"windowStart": "2023-12-26", "windowEnd": "2026-12-24", "tradingDays": 752, "mu": [0.2007942294461602, 0.00033699994876802485, 0.18123311938612421, 0.2361884639889371, 0.11798610089571569, 0.2555978851106992, 0.21135369111855948, 0.10695111808692623, 0.3292932678772103, 0.49082708907351236], "cov": [[0.027656974726202845, 0.020539789931270664, 0.016619452020191508, 0.005877672516885341, -0.0032756033082798636, 0.0011012575227624974, 0.0058890605598385295, 0.017331454753892663, 0.012862393989849095, -0.02243819389065216], [0.020539789931270664, 0.042646914240976455, 0.018988970436021928, 0.009630969091313734, -0.003315558198731129, 0.0023679751903939476, 0.006801884027005071, 0.020639524410164145, 0.013722958218007938, -0.022577035064209914], [0.016619452020191508, 0.018988970436021928, 0.06123094255643091, 0.014227275344712215, 0.00433518763327625, 0.0070340960304383126, 0.001975940917258654, 0.013577748661462278, 0.01240204276429594, -0.008988304439985339], [0.005877672516885341, 0.009630969091313734, 0.014227275344712215, 0.07371357573011199, 0.02632637535114901, 0.01909381075596661, 0.007186470289668193, 0.00853657694527473, 0.01583330452701923, 0.038947516941571475], [-0.0032756033082798636, -0.003315558198731129, 0.00433518763327625, 0.02632637535114901, 0.0742089675809585, 0.01701831546705014, -0.0017127675699461417, -0.002253895832614536, 0.005490838752786775, 0.05698153328183893], [0.0011012575227624974, 0.0023679751903939476, 0.0070340960304383126, 0.01909381075596661, 0.01701831546705014, 0.056175608464086514, 0.010221335339586368, 0.0031758022541832492, 0.01117423489508468, 0.033198363745786795], [0.0058890605598385295, 0.006801884027005071, 0.001975940917258654, 0.007186470289668193, -0.0017127675699461417, 0.010221335339586368, 0.05675278394767019, 0.0018827683883823468, 0.003711973316537776, -0.0033849661488559108], [0.017331454753892663, 0.020639524410164145, 0.013577748661462278, 0.00853657694527473, -0.002253895832614536, 0.0031758022541832492, 0.0018827683883823468, 0.03337464993835848, 0.015255951568551484, -0.018586418759289527], [0.012862393989849095, 0.013722958218007938, 0.01240204276429594, 0.01583330452701923, 0.005490838752786775, 0.01117423489508468, 0.003711973316537776, 0.015255951568551484, 0.053865064374463555, 0.0015681722770679598], [-0.02243819389065216, -0.022577035064209914, -0.008988304439985339, 0.038947516941571475, 0.05698153328183893, 0.033198363745786795, -0.0033849661488559108, -0.018586418759289527, 0.0015681722770679598, 0.27553235020048994]], "cagr": [0.2047506170538158, -0.020611032423436315, 0.1620065336468428, 0.21992374601943077, 0.08435627662364498, 0.2543387111376334, 0.19979106216320552, 0.09409391025776714, 0.35136552323711223, 0.42538251820135686], "frontier": [{"return": 0.19156212817119986, "vol": 0.11032184013529313}, {"return": 0.1990437521937617, "vol": 0.11041469050200003}, {"return": 0.206525376216307, "vol": 0.1106927765058342}, {"return": 0.21400700023886915, "vol": 0.11122223037173899}, {"return": 0.22148862426143126, "vol": 0.11207254642590898}, {"return": 0.22897024828398896, "vol": 0.11323653001183011}, {"return": 0.23645187230654804, "vol": 0.11470463255267214}, {"return": 0.24393349632910732, "vol": 0.11646535391341582}, {"return": 0.25141512035166425, "vol": 0.1185054176309909}, {"return": 0.2588967443742211, "vol": 0.12081159557935878}, {"return": 0.2663783683967734, "vol": 0.12347439156063207}, {"return": 0.2738599924193341, "vol": 0.12671819279655291}, {"return": 0.2813416164418993, "vol": 0.1307238740755994}, {"return": 0.28882324046444613, "vol": 0.13542694402718766}, {"return": 0.2963048644870013, "vol": 0.14080505024032205}, {"return": 0.3037864885095665, "vol": 0.14681010890418483}, {"return": 0.3112681125321246, "vol": 0.1533684937605126}, {"return": 0.3187497365546646, "vol": 0.16041235170305798}, {"return": 0.3262313605772354, "vol": 0.16788058606668071}, {"return": 0.3337129845993465, "vol": 0.17571909593364685}, {"return": 0.3411946086217832, "vol": 0.18388053478311836}, {"return": 0.3486762326446705, "vol": 0.19232379563470328}, {"return": 0.3561578566674729, "vol": 0.20101336911053738}, {"return": 0.3636394806900168, "vol": 0.20992254355500176}, {"return": 0.37112110471192494, "vol": 0.21910295467428315}, {"return": 0.37860272873466017, "vol": 0.22875549630031541}, {"return": 0.386084352757704, "vol": 0.23962443090210842}, {"return": 0.3935659767802617, "vol": 0.2527859860780569}, {"return": 0.4010476008028193, "vol": 0.26792055273147797}, {"return": 0.4085292248253771, "vol": 0.2847136655319069}, {"return": 0.4160108488479348, "vol": 0.3028895855777766}, {"return": 0.4234924728704925, "vol": 0.3222143878049656}, {"return": 0.43097409689286376, "vol": 0.3424936544104369}, {"return": 0.4384557209156079, "vol": 0.36356770464550114}, {"return": 0.4459373449381657, "vol": 0.3853061501673915}, {"return": 0.4534189689607234, "vol": 0.40760270337501814}, {"return": 0.4609005929832812, "vol": 0.43037063002326115}, {"return": 0.4683822170058388, "vol": 0.45353894598016925}, {"return": 0.4758638410283966, "vol": 0.4770493190448722}, {"return": 0.48334546505095444, "vol": 0.5008535824247825}, {"return": 0.49082708907341877, "vol": 0.5249117546789865}], "minVol": {"weights": {"KO": 0.2620855194286515, "PEP": 0.03904076285224743, "MNST": 0.04881883873025044, "AAPL": 0.0, "MSFT": 0.12286868791978302, "JPM": 0.08894233291653035, "XOM": 0.1623448103684804, "PG": 0.1802722640301182, "WMT": 0.04756192522692912, "NVDA": 0.04806485852700964}, "return": 0.19156212817120277, "vol": 0.11032184013533204, "sharpe": 1.328496043860533}, "equal": {"weights": {"KO": 0.1, "PEP": 0.1, "MNST": 0.1, "AAPL": 0.1, "MSFT": 0.1, "JPM": 0.1, "XOM": 0.1, "PG": 0.1, "WMT": 0.1, "NVDA": 0.1}, "return": 0.2130561964932613, "vol": 0.12430407642421522, "sharpe": 1.3519765507909192}, "beverage": {"weights": {"KO": 0.3333333333333333, "PEP": 0.3333333333333333, "MNST": 0.3333333333333333, "AAPL": 0.0, "MSFT": 0.0, "JPM": 0.0, "XOM": 0.0, "PG": 0.0, "WMT": 0.0, "NVDA": 0.0}, "return": 0.12745478292701748, "vol": 0.16459757534955718, "sharpe": 0.5009477372428336}, "avgSingleVol": 0.25791096045598644, "avgCorr": 0.15955795260623948}}};
+/*OPT-START*/
+function efProjectSimplex(v){
+  var u=v.slice().sort(function(a,b){return b-a;}), css=0, rho=0;
+  for(var i=0;i<u.length;i++){ css+=u[i]; if(u[i]-(css-1)/(i+1)>0) rho=i; }
+  var theta=(u.slice(0,rho+1).reduce(function(s,x){return s+x;},0)-1)/(rho+1);
+  return v.map(function(x){return Math.max(x-theta,0);});
+}
+function efStats(w,mu,cov,rf){
+  var ret=0,varr=0,i,j;
+  for(i=0;i<w.length;i++){ ret+=w[i]*mu[i];
+    for(j=0;j<w.length;j++) varr+=w[i]*w[j]*cov[i][j]; }
+  var vol=Math.sqrt(Math.max(varr,0));
+  return {ret:ret,vol:vol,sharpe:vol>0?(ret-rf)/vol:0};
+}
+function efMaxSharpe(mu,cov,rf,extraStarts){
+  var n=mu.length, e=mu.map(function(m){return m-rf;});
+  function grad(w){
+    var num=0,varr=0,cw=[],i,j;
+    for(i=0;i<n;i++){ num+=w[i]*e[i]; cw[i]=0;
+      for(j=0;j<n;j++){ cw[i]+=cov[i][j]*w[j]; } varr+=w[i]*cw[i]; }
+    var vol=Math.sqrt(Math.max(varr,1e-18));
+    return e.map(function(ei,i){ return ei/vol - num*cw[i]/(vol*vol*vol); });
+  }
+  function run(w){
+    var f=efStats(w,mu,cov,rf).sharpe;
+    for(var iter=0;iter<800;iter++){
+      var g=grad(w), step=1.0, improved=false;
+      while(step>1e-10){
+        var cand=efProjectSimplex(w.map(function(wi,i){return wi+step*g[i];}));
+        var fc=efStats(cand,mu,cov,rf).sharpe;
+        if(fc>f+1e-12){ w=cand; f=fc; improved=true; break; }
+        step/=2;
+      }
+      if(!improved) break;
+    }
+    return {w:w,f:f};
+  }
+  var starts=[mu.map(function(){return 1/n;})];
+  for(var i=0;i<n;i++){ var s=mu.map(function(){return 0;}); s[i]=1; starts.push(s); }
+  (extraStarts||[]).forEach(function(s){ starts.push(s.slice()); });
+  var best=null;
+  starts.forEach(function(s){ var r=run(s); if(!best||r.f>best.f) best=r; });
+  var w=best.w.map(function(x){return x<1e-6?0:x;});
+  var sum=w.reduce(function(a,b){return a+b;},0);
+  return w.map(function(x){return x/sum;});
+}
+/*OPT-END*/
+
+var $=function(id){return document.getElementById(id);};
+function pc(x,dp){ return (100*x).toFixed(dp===undefined?1:dp)+"%"; }
+function weightsArray(p){ return DATA.tickers.map(function(t){return p.weights[t];}); }
+
+function drawChart(L,msW,rf){
+  var W=640,H=420,ml=56,mr=14,mt=14,mb=46;
+  var x0=0.08,x1=0.32,y0=0,y1=0.32;
+  function X(v){return ml+(v-x0)/(x1-x0)*(W-ml-mr);}
+  function Y(r){return H-mb-(r-y0)/(y1-y0)*(H-mt-mb);}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" font-family="Helvetica,Arial,sans-serif" font-size="12">';
+  var v,r;
+  for(v=0.08;v<=0.321;v+=0.04){ s+='<line x1="'+X(v)+'" y1="'+mt+'" x2="'+X(v)+'" y2="'+(H-mb)+'" stroke="rgba(128,128,128,.25)"/>'
+    +'<text x="'+X(v)+'" y="'+(H-mb+18)+'" text-anchor="middle" fill="currentColor" opacity=".65">'+pc(v,0)+'</text>'; }
+  for(r=0;r<=0.321;r+=0.05){ s+='<line x1="'+ml+'" y1="'+Y(r)+'" x2="'+(W-mr)+'" y2="'+Y(r)+'" stroke="rgba(128,128,128,.25)"/>'
+    +'<text x="'+(ml-6)+'" y="'+(Y(r)+4)+'" text-anchor="end" fill="currentColor" opacity=".65">'+pc(r,0)+'</text>'; }
+  s+='<text x="'+((ml+W-mr)/2)+'" y="'+(H-6)+'" text-anchor="middle" fill="currentColor" opacity=".78">Annualised volatility</text>';
+  s+='<text x="14" y="'+(H/2)+'" text-anchor="middle" fill="currentColor" opacity=".78" transform="rotate(-90 14 '+(H/2)+')">Annualised return</text>';
+  var pts=L.frontier.filter(function(p){return p.vol<=x1&&p["return"]<=y1;})
+    .map(function(p){return X(p.vol).toFixed(1)+","+Y(p["return"]).toFixed(1);}).join(" ");
+  s+='<polyline points="'+pts+'" fill="none" stroke="#2563eb" stroke-width="2.5"/>';
+  DATA.tickers.forEach(function(t,i){
+    var vol=Math.sqrt(L.cov[i][i]), ret=L.mu[i];
+    if(vol>x1||ret>y1) return;
+    s+='<circle cx="'+X(vol)+'" cy="'+Y(ret)+'" r="4" fill="#9ca3af"/>'
+      +'<text x="'+(X(vol)+7)+'" y="'+(Y(ret)+4)+'" fill="currentColor" opacity=".7">'+t+'</text>';
+  });
+  function marker(w,rfv,color,label,dy){
+    var st=efStats(w,L.mu,L.cov,rfv);
+    if(st.vol>x1||st.ret>y1) return "";
+    return '<circle cx="'+X(st.vol)+'" cy="'+Y(st.ret)+'" r="6" fill="'+color+'" stroke="#fff" stroke-width="1.5"/>'
+      +'<text x="'+(X(st.vol)+9)+'" y="'+(Y(st.ret)+dy)+'" fill="'+color+'" font-weight="bold">'+label+'</text>';
+  }
+  s+=marker(weightsArray(L.beverage),rf,"#b45309","Beverage-only",14);
+  s+=marker(weightsArray(L.equal),rf,"#059669","Equal-weight",-8);
+  s+=marker(weightsArray(L.minVol),rf,"#7c3aed","Min-vol",14);
+  s+=marker(msW,rf,"#dc2626","Max-Sharpe",-8);
+  s+='</svg>';
+  $("ef-chart").innerHTML=s;
+}
+
+function render(){
+  var years=$("ef-lookback").value;
+  var rf=parseFloat($("ef-rf").value)/100;
+  if(!isFinite(rf)) rf=DATA.riskFree;
+  var L=DATA.lookbacks[years];
+  var msW=efMaxSharpe(L.mu,L.cov,rf,[weightsArray(L.minVol),weightsArray(L.equal)]);
+  var ms=efStats(msW,L.mu,L.cov,rf);
+  var mv=efStats(weightsArray(L.minVol),L.mu,L.cov,rf);
+  var eq=efStats(weightsArray(L.equal),L.mu,L.cov,rf);
+  var bev=efStats(weightsArray(L.beverage),L.mu,L.cov,rf);
+
+  $("ef-window").textContent=L.windowStart+" to "+L.windowEnd+" · "+L.tradingDays+" daily returns";
+  $("ef-ms-sharpe").textContent="Sharpe "+ms.sharpe.toFixed(2);
+  $("ef-ms-stats").textContent=pc(ms.ret)+" return · "+pc(ms.vol)+" vol";
+  $("ef-mv-vol").textContent=pc(mv.vol)+" vol";
+  $("ef-mv-stats").textContent=pc(mv.ret)+" return · Sharpe "+mv.sharpe.toFixed(2);
+  $("ef-eq-vol").textContent=pc(eq.vol)+" vol";
+  $("ef-eq-stats").textContent=pc(eq.ret)+" return · Sharpe "+eq.sharpe.toFixed(2);
+  $("ef-avg-vol").textContent=pc(L.avgSingleVol)+" vol";
+
+  $("ef-weights").innerHTML=DATA.tickers.map(function(t,i){
+    return "<tr><td>"+t+"</td><td>"+pc(msW[i])+"</td><td>"+pc(L.minVol.weights[t])
+      +"</td><td>"+pc(L.equal.weights[t])+"</td><td>"+pc(L.beverage.weights[t])+"</td></tr>";
+  }).join("");
+  function statRow(label,f){ return "<tr><th>"+label+"</th><td>"+f(ms)+"</td><td>"+f(mv)
+    +"</td><td>"+f(eq)+"</td><td>"+f(bev)+"</td></tr>"; }
+  $("ef-weight-stats").innerHTML=
+    statRow("Return",function(s){return pc(s.ret);})
+    +statRow("Volatility",function(s){return pc(s.vol);})
+    +statRow("Sharpe",function(s){return s.sharpe.toFixed(2);});
+
+  $("ef-assets").innerHTML=DATA.tickers.map(function(t,i){
+    var vol=Math.sqrt(L.cov[i][i]);
+    return "<tr><td>"+t+"</td><td>"+DATA.names[t]+"</td><td>"+pc(L.mu[i])+"</td><td>"
+      +pc(L.cagr[i])+"</td><td>"+pc(vol)+"</td><td>"+((L.mu[i]-rf)/vol).toFixed(2)+"</td></tr>";
+  }).join("");
+
+  drawChart(L,msW,rf);
+}
+$("ef-lookback").addEventListener("change",render);
+$("ef-rf").addEventListener("input",render);
+render();
+})();
+</script>
+</section>
+</div></section>
+
+<section id="p4"><div class="wrap"><!-- Project 4 section: credit-card fraud detection. Self-contained: no external requests. -->
+<section class="fd" id="project-fraud-detection">
+<style>
+.fd{line-height:1.55;max-width:760px}
+.fd *{box-sizing:border-box}
+.fd .fd-eyebrow{letter-spacing:.12em;font-size:.78rem;text-transform:uppercase;opacity:.65;margin:0 0 .3rem}
+.fd h2{margin:.1rem 0 .6rem;font-size:1.55rem;line-height:1.25}
+.fd h3{margin:1.4rem 0 .4rem;font-size:1.05rem}
+.fd h4{margin:1.1rem 0 .3rem;font-size:.95rem}
+.fd p{margin:.45rem 0}
+.fd ul{margin:.4rem 0 .4rem 1.1rem;padding:0}
+.fd li{margin:.25rem 0}
+.fd .fd-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin:1rem 0}
+@media(min-width:640px){.fd .fd-stats{grid-template-columns:repeat(4,1fr)}}
+.fd .fd-stat{border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:.7rem .8rem}
+.fd .fd-stat b{display:block;font-size:1.35rem;line-height:1.15}
+.fd .fd-stat span{font-size:.82rem;opacity:.75}
+.fd table{border-collapse:collapse;width:100%;margin:.6rem 0;font-size:.92rem}
+.fd th,.fd td{border-bottom:1px solid rgba(128,128,128,.3);padding:.4rem .5rem;text-align:right}
+.fd th:first-child,.fd td:first-child{text-align:left}
+.fd .fd-note{font-size:.86rem;opacity:.78}
+.fd .fd-panel{border:1px solid rgba(128,128,128,.35);border-radius:12px;padding:1rem;margin:1rem 0}
+.fd input[type=range]{width:100%;margin:.6rem 0}
+.fd .fd-readout{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem .9rem;font-size:.95rem;margin-top:.6rem}
+@media(min-width:640px){.fd .fd-readout{grid-template-columns:repeat(3,1fr)}}
+.fd .fd-readout b{display:block;font-size:1.15rem}
+.fd .fd-readout span{font-size:.8rem;opacity:.75}
+.fd svg{width:100%;height:auto;display:block}
+.fd .fd-axis{font-size:10px;fill:currentColor;opacity:.7}
+</style>
+
+<p class="fd-eyebrow">Project 4 · Fraud detection</p>
+<h2>Catching card fraud when 99.83% accuracy means catching nothing</h2>
+<p>Two days of real European card transactions: 284,807 payments, of which 492 (0.17%) were fraud.
+A model that calls everything legitimate is 99.83% accurate and useless. This project builds a
+classifier that actually catches fraud, then chooses where to set the alarm by what each kind of
+mistake costs.</p>
+
+<div class="fd-stats">
+  <div class="fd-stat"><b>84 of 98</b><span>frauds caught on held-out data (85.7% recall)</span></div>
+  <div class="fd-stat"><b>13</b><span>false alarms in 56,962 transactions (2.3 per 10,000)</span></div>
+  <div class="fd-stat"><b>86.6%</b><span>precision — most alarms were real fraud</span></div>
+  <div class="fd-stat"><b>80.5%</b><span>lower modelled fraud cost vs flagging nothing</span></div>
+</div>
+
+<h4>What I analyzed</h4>
+<p>The ULB credit-card fraud dataset (OpenML 1597): transactions by European cardholders over two
+days in September 2013, collected with Worldline. Features V1–V28 are PCA components — anonymised
+for confidentiality — plus transaction amount; the elapsed-time column was dropped because it is an
+index over two days, not a clock feature a live system could use. I split the data 80/20, stratified
+so both parts keep the 0.17% fraud rate: 227,845 transactions (394 frauds) to train on, 56,962
+(98 frauds, worth 10,644.93 in total) held out for testing. Two class-weighted models were compared —
+logistic regression and gradient boosting — and scored by precision, recall and PR-AUC, not accuracy.
+The alarm threshold was picked on training data alone, by cost: a missed fraud loses its transaction
+amount, a false alarm costs an assumed 10 to review.</p>
+
+<h4>What I found</h4>
+<ul>
+  <li>Gradient boosting ranks fraud far better than logistic regression: PR-AUC 0.877 against 0.708,
+  where random ranking scores 0.0017. ROC-AUC (0.980 vs 0.971) flatters both and hides the gap —
+  with fraud this rare, it is the wrong headline.</li>
+  <li>At the cost-chosen threshold (score ≥ 0.27), the model caught 84 of the 98 test frauds and
+  raised 13 false alarms. Of every 10,000 transactions, about 2.3 would be sent for review
+  unnecessarily.</li>
+  <li>It caught 8,703.83 of the 10,644.93 fraud value (81.8%) — a smaller share than the 85.7% of
+  frauds caught, because some missed frauds were larger than average. Counting frauds and counting
+  money give different answers.</li>
+  <li>Frauds skew small: median fraud amount 9.25 against 22.00 for legitimate payments, though a
+  long tail lifts the fraud mean to 122.21. Amount alone does not separate them.</li>
+  <li>The chosen threshold barely moves if the review cost is anywhere from 5 to 25. At a review
+  cost of 1, pure cost minimisation says flag almost everything suspicious — 1,644 reviews to catch
+  7 more frauds — which is where review capacity, not unit cost, becomes the real constraint.</li>
+</ul>
+
+<h4>So what</h4>
+<p>Modelled cost on the test set falls from 10,644.93 (flag nothing) to 2,071.10 — 1,941.10 of
+missed fraud plus 130 of review time. The lesson generalises beyond cards: when the event you care
+about is 0.17% of the data, accuracy is a vanity metric, and the operating threshold is a business
+decision about the price of the two errors, not a default of 0.5.</p>
+
+<div class="fd-panel">
+  <h3 style="margin-top:0">Move the alarm threshold</h3>
+  <p class="fd-note">Each position shows what that threshold would have done on the 56,962 held-out
+  transactions (98 frauds). The starting position, 0.27, is the threshold chosen on training data by
+  cost — it was not tuned on this test set. Cost assumes a missed fraud loses its amount and a false
+  alarm costs 10 to review.</p>
+  <label for="fd-threshold">Flag transactions scoring at least <b id="fd-threshold-label">0.27</b></label>
+  <input type="range" id="fd-threshold" min="0" step="1" aria-label="Alarm threshold">
+  <svg id="fd-pr" viewBox="0 0 340 250" role="img" aria-label="Precision-recall curve on held-out data">
+    <line x1="38" y1="12" x2="38" y2="218" stroke="currentColor" opacity="0.35"/>
+    <line x1="38" y1="218" x2="330" y2="218" stroke="currentColor" opacity="0.35"/>
+    <path id="fd-pr-path" fill="none" stroke="currentColor" stroke-width="2"/>
+    <circle id="fd-pr-dot" r="5" fill="currentColor"/>
+    <text class="fd-axis" x="38" y="234">0</text>
+    <text class="fd-axis" x="176" y="234">recall</text>
+    <text class="fd-axis" x="318" y="234">1</text>
+    <text class="fd-axis" x="4" y="20">precision</text>
+    <text class="fd-axis" x="18" y="222">0</text>
+  </svg>
+  <div class="fd-readout">
+    <div><b id="fd-precision">–</b><span>precision</span></div>
+    <div><b id="fd-recall">–</b><span>recall</span></div>
+    <div><b id="fd-caught">–</b><span>frauds caught of 98</span></div>
+    <div><b id="fd-false">–</b><span>false alarms (per 10,000 in brackets)</span></div>
+    <div><b id="fd-value">–</b><span>share of fraud value caught</span></div>
+    <div><b id="fd-cost">–</b><span>modelled cost (flag nothing: 10,644.93)</span></div>
+  </div>
+</div>
+
+<h3>Model comparison (held-out test set)</h3>
+<table>
+  <tr><th>Model</th><th>PR-AUC</th><th>ROC-AUC</th></tr>
+  <tr><td>Random ranking</td><td>0.0017</td><td>0.500</td></tr>
+  <tr><td>Logistic regression (class-weighted)</td><td>0.708</td><td>0.971</td></tr>
+  <tr><td>Gradient boosting (class-weighted)</td><td>0.877</td><td>0.980</td></tr>
+  <tr><td>“Never fraud” rule</td><td>—</td><td>99.83% accurate, 0 caught</td></tr>
+</table>
+
+<h3>At the chosen threshold (test set)</h3>
+<table>
+  <tr><th></th><th>Flagged</th><th>Passed</th></tr>
+  <tr><td>Fraud (98)</td><td>84 caught</td><td>14 missed</td></tr>
+  <tr><td>Legitimate (56,864)</td><td>13 false alarms</td><td>56,851 passed</td></tr>
+  <tr><td>Cost</td><td>130.00 review</td><td>1,941.10 missed fraud</td></tr>
+</table>
+<p class="fd-note">Total modelled cost 2,071.10, against 10,644.93 if nothing is flagged.</p>
+
+<h3>Method, sources and limits</h3>
+<p><strong>Sources.</strong> ULB credit-card fraud dataset via OpenML dataset 1597
+(openml.org/d/1597), downloaded 27 Dec 2026; file checksum verified against OpenML's published MD5.
+284,807 rows, 492 frauds (0.1727%), no missing values; 1,081 exact duplicate rows kept. Citation:
+Dal Pozzolo, Caelen, Johnson &amp; Bontempi (2015), “Calibrating Probability with Undersampling for
+Unbalanced Classification.” Amounts are in dataset units; the source does not state a currency.</p>
+<p><strong>Method.</strong> Features V1–V28 plus log amount. Stratified 80/20 split (seed 42);
+scaling for logistic regression fit on training data only. Gradient boosting: 300 trees, learning
+rate 0.06, class-weighted. Threshold chosen by minimising modelled cost on 5-fold out-of-fold
+predictions within the training set, then applied once to the test set. Full reproducible script and
+numbers accompany this project.</p>
+<p><strong>Limits.</strong> The PCA features are anonymised, so the model can rank transactions but
+cannot explain fraud in business terms — no merchant, channel or behaviour is visible. Two days from
+one European portfolio in 2013 will not match today's fraud rate, amounts or patterns, and the
+threshold would need re-choosing. With only 98 test frauds, each one is about a point of recall, so
+the operating-point counts carry wide uncertainty. A caught fraud is assumed to save its full amount;
+chargeback fees and customer friction are excluded. Educational project on public research data —
+not a production system and not financial advice.</p>
+
+<script>
+(function(){
+  var TABLE = [{"t":0.0005,"p":0.1956,"r":0.898,"tp":88,"fp":362,"fp10k":63.55,"v":0.8288,"c":5442.71},{"t":0.000524,"p":0.1978,"r":0.898,"tp":88,"fp":357,"fp10k":62.67,"v":0.8288,"c":5392.71},{"t":0.00055,"p":0.2023,"r":0.898,"tp":88,"fp":347,"fp10k":60.92,"v":0.8288,"c":5292.71},{"t":0.000577,"p":0.2066,"r":0.898,"tp":88,"fp":338,"fp10k":59.34,"v":0.8288,"c":5202.71},{"t":0.000605,"p":0.2115,"r":0.898,"tp":88,"fp":328,"fp10k":57.58,"v":0.8288,"c":5102.71},{"t":0.000635,"p":0.2184,"r":0.898,"tp":88,"fp":315,"fp10k":55.3,"v":0.8288,"c":4972.71},{"t":0.000666,"p":0.2239,"r":0.898,"tp":88,"fp":305,"fp10k":53.54,"v":0.8288,"c":4872.71},{"t":0.000699,"p":0.2298,"r":0.898,"tp":88,"fp":295,"fp10k":51.79,"v":0.8288,"c":4772.71},{"t":0.000733,"p":0.2322,"r":0.898,"tp":88,"fp":291,"fp10k":51.09,"v":0.8288,"c":4732.71},{"t":0.000769,"p":0.2411,"r":0.898,"tp":88,"fp":277,"fp10k":48.63,"v":0.8288,"c":4592.71},{"t":0.000806,"p":0.2458,"r":0.898,"tp":88,"fp":270,"fp10k":47.4,"v":0.8288,"c":4522.71},{"t":0.000846,"p":0.2507,"r":0.898,"tp":88,"fp":263,"fp10k":46.17,"v":0.8288,"c":4452.71},{"t":0.000887,"p":0.2551,"r":0.898,"tp":88,"fp":257,"fp10k":45.12,"v":0.8288,"c":4392.71},{"t":0.000931,"p":0.2619,"r":0.898,"tp":88,"fp":248,"fp10k":43.54,"v":0.8288,"c":4302.71},{"t":0.000976,"p":0.2733,"r":0.898,"tp":88,"fp":234,"fp10k":41.08,"v":0.8288,"c":4162.71},{"t":0.001024,"p":0.2803,"r":0.898,"tp":88,"fp":226,"fp10k":39.68,"v":0.8288,"c":4082.71},{"t":0.001074,"p":0.283,"r":0.898,"tp":88,"fp":223,"fp10k":39.15,"v":0.8288,"c":4052.71},{"t":0.001127,"p":0.289,"r":0.8878,"tp":87,"fp":214,"fp10k":37.57,"v":0.8194,"c":4062.7},{"t":0.001182,"p":0.2959,"r":0.8878,"tp":87,"fp":207,"fp10k":36.34,"v":0.8194,"c":3992.7},{"t":0.00124,"p":0.3042,"r":0.8878,"tp":87,"fp":199,"fp10k":34.94,"v":0.8194,"c":3912.7},{"t":0.001301,"p":0.3063,"r":0.8878,"tp":87,"fp":197,"fp10k":34.58,"v":0.8194,"c":3892.7},{"t":0.001364,"p":0.3152,"r":0.8878,"tp":87,"fp":189,"fp10k":33.18,"v":0.8194,"c":3812.7},{"t":0.001431,"p":0.3199,"r":0.8878,"tp":87,"fp":185,"fp10k":32.48,"v":0.8194,"c":3772.7},{"t":0.001501,"p":0.3295,"r":0.8878,"tp":87,"fp":177,"fp10k":31.07,"v":0.8194,"c":3692.7},{"t":0.001575,"p":0.3346,"r":0.8878,"tp":87,"fp":173,"fp10k":30.37,"v":0.8194,"c":3652.7},{"t":0.001652,"p":0.3425,"r":0.8878,"tp":87,"fp":167,"fp10k":29.32,"v":0.8194,"c":3592.7},{"t":0.001733,"p":0.3522,"r":0.8878,"tp":87,"fp":160,"fp10k":28.09,"v":0.8194,"c":3522.7},{"t":0.001817,"p":0.361,"r":0.8878,"tp":87,"fp":154,"fp10k":27.04,"v":0.8194,"c":3462.7},{"t":0.001906,"p":0.375,"r":0.8878,"tp":87,"fp":145,"fp10k":25.46,"v":0.8194,"c":3372.7},{"t":0.002,"p":0.3799,"r":0.8878,"tp":87,"fp":142,"fp10k":24.93,"v":0.8194,"c":3342.7},{"t":0.002098,"p":0.3884,"r":0.8878,"tp":87,"fp":137,"fp10k":24.05,"v":0.8194,"c":3292.7},{"t":0.0022,"p":0.3937,"r":0.8878,"tp":87,"fp":134,"fp10k":23.52,"v":0.8194,"c":3262.7},{"t":0.002308,"p":0.4085,"r":0.8878,"tp":87,"fp":126,"fp10k":22.12,"v":0.8194,"c":3182.7},{"t":0.002421,"p":0.4163,"r":0.8878,"tp":87,"fp":122,"fp10k":21.42,"v":0.8194,"c":3142.7},{"t":0.00254,"p":0.4265,"r":0.8878,"tp":87,"fp":117,"fp10k":20.54,"v":0.8194,"c":3092.7},{"t":0.002664,"p":0.435,"r":0.8878,"tp":87,"fp":113,"fp10k":19.84,"v":0.8194,"c":3052.7},{"t":0.002794,"p":0.4416,"r":0.8878,"tp":87,"fp":110,"fp10k":19.31,"v":0.8194,"c":3022.7},{"t":0.002931,"p":0.4531,"r":0.8878,"tp":87,"fp":105,"fp10k":18.43,"v":0.8194,"c":2972.7},{"t":0.003075,"p":0.4579,"r":0.8878,"tp":87,"fp":103,"fp10k":18.08,"v":0.8194,"c":2952.7},{"t":0.003225,"p":0.4728,"r":0.8878,"tp":87,"fp":97,"fp10k":17.03,"v":0.8194,"c":2892.7},{"t":0.003383,"p":0.4831,"r":0.8776,"tp":86,"fp":92,"fp10k":16.15,"v":0.819,"c":2846.49},{"t":0.003549,"p":0.4943,"r":0.8776,"tp":86,"fp":88,"fp10k":15.45,"v":0.819,"c":2806.49},{"t":0.003722,"p":0.5029,"r":0.8776,"tp":86,"fp":85,"fp10k":14.92,"v":0.819,"c":2776.49},{"t":0.003905,"p":0.515,"r":0.8776,"tp":86,"fp":81,"fp10k":14.22,"v":0.819,"c":2736.49},{"t":0.004096,"p":0.5212,"r":0.8776,"tp":86,"fp":79,"fp10k":13.87,"v":0.819,"c":2716.49},{"t":0.004296,"p":0.5309,"r":0.8776,"tp":86,"fp":76,"fp10k":13.34,"v":0.819,"c":2686.49},{"t":0.004507,"p":0.5342,"r":0.8776,"tp":86,"fp":75,"fp10k":13.17,"v":0.819,"c":2676.49},{"t":0.004727,"p":0.5375,"r":0.8776,"tp":86,"fp":74,"fp10k":12.99,"v":0.819,"c":2666.49},{"t":0.004959,"p":0.5478,"r":0.8776,"tp":86,"fp":71,"fp10k":12.46,"v":0.819,"c":2636.49},{"t":0.005202,"p":0.5513,"r":0.8776,"tp":86,"fp":70,"fp10k":12.29,"v":0.819,"c":2626.49},{"t":0.005456,"p":0.5513,"r":0.8776,"tp":86,"fp":70,"fp10k":12.29,"v":0.819,"c":2626.49},{"t":0.005723,"p":0.5621,"r":0.8776,"tp":86,"fp":67,"fp10k":11.76,"v":0.819,"c":2596.49},{"t":0.006004,"p":0.5695,"r":0.8776,"tp":86,"fp":65,"fp10k":11.41,"v":0.819,"c":2576.49},{"t":0.006298,"p":0.5811,"r":0.8776,"tp":86,"fp":62,"fp10k":10.88,"v":0.819,"c":2546.49},{"t":0.006606,"p":0.589,"r":0.8776,"tp":86,"fp":60,"fp10k":10.53,"v":0.819,"c":2526.49},{"t":0.006929,"p":0.6014,"r":0.8776,"tp":86,"fp":57,"fp10k":10.01,"v":0.819,"c":2496.49},{"t":0.007268,"p":0.6143,"r":0.8776,"tp":86,"fp":54,"fp10k":9.48,"v":0.819,"c":2466.49},{"t":0.007624,"p":0.6187,"r":0.8776,"tp":86,"fp":53,"fp10k":9.3,"v":0.819,"c":2456.49},{"t":0.007998,"p":0.6187,"r":0.8776,"tp":86,"fp":53,"fp10k":9.3,"v":0.819,"c":2456.49},{"t":0.008389,"p":0.6232,"r":0.8776,"tp":86,"fp":52,"fp10k":9.13,"v":0.819,"c":2446.49},{"t":0.0088,"p":0.6324,"r":0.8776,"tp":86,"fp":50,"fp10k":8.78,"v":0.819,"c":2426.49},{"t":0.009231,"p":0.637,"r":0.8776,"tp":86,"fp":49,"fp10k":8.6,"v":0.819,"c":2416.49},{"t":0.009683,"p":0.6418,"r":0.8776,"tp":86,"fp":48,"fp10k":8.43,"v":0.819,"c":2406.49},{"t":0.01,"p":0.6418,"r":0.8776,"tp":86,"fp":48,"fp10k":8.43,"v":0.819,"c":2406.49},{"t":0.010157,"p":0.6418,"r":0.8776,"tp":86,"fp":48,"fp10k":8.43,"v":0.819,"c":2406.49},{"t":0.010654,"p":0.6418,"r":0.8776,"tp":86,"fp":48,"fp10k":8.43,"v":0.819,"c":2406.49},{"t":0.011176,"p":0.6418,"r":0.8776,"tp":86,"fp":48,"fp10k":8.43,"v":0.819,"c":2406.49},{"t":0.011723,"p":0.6466,"r":0.8776,"tp":86,"fp":47,"fp10k":8.25,"v":0.819,"c":2396.49},{"t":0.012297,"p":0.6466,"r":0.8776,"tp":86,"fp":47,"fp10k":8.25,"v":0.819,"c":2396.49},{"t":0.012899,"p":0.6515,"r":0.8776,"tp":86,"fp":46,"fp10k":8.08,"v":0.819,"c":2386.49},{"t":0.01353,"p":0.6515,"r":0.8776,"tp":86,"fp":46,"fp10k":8.08,"v":0.819,"c":2386.49},{"t":0.014193,"p":0.6565,"r":0.8776,"tp":86,"fp":45,"fp10k":7.9,"v":0.819,"c":2376.49},{"t":0.014887,"p":0.6667,"r":0.8776,"tp":86,"fp":43,"fp10k":7.55,"v":0.819,"c":2356.49},{"t":0.015616,"p":0.6667,"r":0.8776,"tp":86,"fp":43,"fp10k":7.55,"v":0.819,"c":2356.49},{"t":0.016381,"p":0.6719,"r":0.8776,"tp":86,"fp":42,"fp10k":7.37,"v":0.819,"c":2346.49},{"t":0.017183,"p":0.6825,"r":0.8776,"tp":86,"fp":40,"fp10k":7.02,"v":0.819,"c":2326.49},{"t":0.018024,"p":0.7049,"r":0.8776,"tp":86,"fp":36,"fp10k":6.32,"v":0.819,"c":2286.49},{"t":0.018907,"p":0.7049,"r":0.8776,"tp":86,"fp":36,"fp10k":6.32,"v":0.819,"c":2286.49},{"t":0.019832,"p":0.7107,"r":0.8776,"tp":86,"fp":35,"fp10k":6.14,"v":0.819,"c":2276.49},{"t":0.02,"p":0.7107,"r":0.8776,"tp":86,"fp":35,"fp10k":6.14,"v":0.819,"c":2276.49},{"t":0.020803,"p":0.7167,"r":0.8776,"tp":86,"fp":34,"fp10k":5.97,"v":0.819,"c":2266.49},{"t":0.021822,"p":0.735,"r":0.8776,"tp":86,"fp":31,"fp10k":5.44,"v":0.819,"c":2236.49},{"t":0.02289,"p":0.7414,"r":0.8776,"tp":86,"fp":30,"fp10k":5.27,"v":0.819,"c":2226.49},{"t":0.024011,"p":0.7414,"r":0.8776,"tp":86,"fp":30,"fp10k":5.27,"v":0.819,"c":2226.49},{"t":0.025186,"p":0.7544,"r":0.8776,"tp":86,"fp":28,"fp10k":4.92,"v":0.819,"c":2206.49},{"t":0.026419,"p":0.7611,"r":0.8776,"tp":86,"fp":27,"fp10k":4.74,"v":0.819,"c":2196.49},{"t":0.027713,"p":0.7748,"r":0.8776,"tp":86,"fp":25,"fp10k":4.39,"v":0.819,"c":2176.49},{"t":0.02907,"p":0.7818,"r":0.8776,"tp":86,"fp":24,"fp10k":4.21,"v":0.819,"c":2166.49},{"t":0.03,"p":0.789,"r":0.8776,"tp":86,"fp":23,"fp10k":4.04,"v":0.819,"c":2156.49},{"t":0.030493,"p":0.789,"r":0.8776,"tp":86,"fp":23,"fp10k":4.04,"v":0.819,"c":2156.49},{"t":0.031986,"p":0.789,"r":0.8776,"tp":86,"fp":23,"fp10k":4.04,"v":0.819,"c":2156.49},{"t":0.033552,"p":0.789,"r":0.8776,"tp":86,"fp":23,"fp10k":4.04,"v":0.819,"c":2156.49},{"t":0.035194,"p":0.789,"r":0.8776,"tp":86,"fp":23,"fp10k":4.04,"v":0.819,"c":2156.49},{"t":0.036917,"p":0.789,"r":0.8776,"tp":86,"fp":23,"fp10k":4.04,"v":0.819,"c":2156.49},{"t":0.038725,"p":0.789,"r":0.8776,"tp":86,"fp":23,"fp10k":4.04,"v":0.819,"c":2156.49},{"t":0.04,"p":0.789,"r":0.8776,"tp":86,"fp":23,"fp10k":4.04,"v":0.819,"c":2156.49},{"t":0.040621,"p":0.789,"r":0.8776,"tp":86,"fp":23,"fp10k":4.04,"v":0.819,"c":2156.49},{"t":0.04261,"p":0.7963,"r":0.8776,"tp":86,"fp":22,"fp10k":3.86,"v":0.819,"c":2146.49},{"t":0.044696,"p":0.7963,"r":0.8776,"tp":86,"fp":22,"fp10k":3.86,"v":0.819,"c":2146.49},{"t":0.046884,"p":0.7944,"r":0.8673,"tp":85,"fp":22,"fp10k":3.86,"v":0.8187,"c":2149.71},{"t":0.049179,"p":0.8019,"r":0.8673,"tp":85,"fp":21,"fp10k":3.69,"v":0.8187,"c":2139.71},{"t":0.05,"p":0.8019,"r":0.8673,"tp":85,"fp":21,"fp10k":3.69,"v":0.8187,"c":2139.71},{"t":0.051587,"p":0.8077,"r":0.8571,"tp":84,"fp":20,"fp10k":3.51,"v":0.8177,"c":2141.1},{"t":0.054113,"p":0.8235,"r":0.8571,"tp":84,"fp":18,"fp10k":3.16,"v":0.8177,"c":2121.1},{"t":0.056762,"p":0.8235,"r":0.8571,"tp":84,"fp":18,"fp10k":3.16,"v":0.8177,"c":2121.1},{"t":0.059541,"p":0.8235,"r":0.8571,"tp":84,"fp":18,"fp10k":3.16,"v":0.8177,"c":2121.1},{"t":0.06,"p":0.8235,"r":0.8571,"tp":84,"fp":18,"fp10k":3.16,"v":0.8177,"c":2121.1},{"t":0.062456,"p":0.8235,"r":0.8571,"tp":84,"fp":18,"fp10k":3.16,"v":0.8177,"c":2121.1},{"t":0.065514,"p":0.8235,"r":0.8571,"tp":84,"fp":18,"fp10k":3.16,"v":0.8177,"c":2121.1},{"t":0.068721,"p":0.8235,"r":0.8571,"tp":84,"fp":18,"fp10k":3.16,"v":0.8177,"c":2121.1},{"t":0.07,"p":0.8235,"r":0.8571,"tp":84,"fp":18,"fp10k":3.16,"v":0.8177,"c":2121.1},{"t":0.072086,"p":0.8235,"r":0.8571,"tp":84,"fp":18,"fp10k":3.16,"v":0.8177,"c":2121.1},{"t":0.075615,"p":0.8235,"r":0.8571,"tp":84,"fp":18,"fp10k":3.16,"v":0.8177,"c":2121.1},{"t":0.079317,"p":0.8235,"r":0.8571,"tp":84,"fp":18,"fp10k":3.16,"v":0.8177,"c":2121.1},{"t":0.08,"p":0.8235,"r":0.8571,"tp":84,"fp":18,"fp10k":3.16,"v":0.8177,"c":2121.1},{"t":0.0832,"p":0.8235,"r":0.8571,"tp":84,"fp":18,"fp10k":3.16,"v":0.8177,"c":2121.1},{"t":0.087274,"p":0.8235,"r":0.8571,"tp":84,"fp":18,"fp10k":3.16,"v":0.8177,"c":2121.1},{"t":0.09,"p":0.8317,"r":0.8571,"tp":84,"fp":17,"fp10k":2.98,"v":0.8177,"c":2111.1},{"t":0.091547,"p":0.8317,"r":0.8571,"tp":84,"fp":17,"fp10k":2.98,"v":0.8177,"c":2111.1},{"t":0.096029,"p":0.8317,"r":0.8571,"tp":84,"fp":17,"fp10k":2.98,"v":0.8177,"c":2111.1},{"t":0.1,"p":0.8317,"r":0.8571,"tp":84,"fp":17,"fp10k":2.98,"v":0.8177,"c":2111.1},{"t":0.10073,"p":0.8317,"r":0.8571,"tp":84,"fp":17,"fp10k":2.98,"v":0.8177,"c":2111.1},{"t":0.105662,"p":0.8317,"r":0.8571,"tp":84,"fp":17,"fp10k":2.98,"v":0.8177,"c":2111.1},{"t":0.11,"p":0.8317,"r":0.8571,"tp":84,"fp":17,"fp10k":2.98,"v":0.8177,"c":2111.1},{"t":0.110835,"p":0.8317,"r":0.8571,"tp":84,"fp":17,"fp10k":2.98,"v":0.8177,"c":2111.1},{"t":0.116261,"p":0.8317,"r":0.8571,"tp":84,"fp":17,"fp10k":2.98,"v":0.8177,"c":2111.1},{"t":0.12,"p":0.8317,"r":0.8571,"tp":84,"fp":17,"fp10k":2.98,"v":0.8177,"c":2111.1},{"t":0.121953,"p":0.84,"r":0.8571,"tp":84,"fp":16,"fp10k":2.81,"v":0.8177,"c":2101.1},{"t":0.127924,"p":0.84,"r":0.8571,"tp":84,"fp":16,"fp10k":2.81,"v":0.8177,"c":2101.1},{"t":0.13,"p":0.84,"r":0.8571,"tp":84,"fp":16,"fp10k":2.81,"v":0.8177,"c":2101.1},{"t":0.134187,"p":0.8485,"r":0.8571,"tp":84,"fp":15,"fp10k":2.63,"v":0.8177,"c":2091.1},{"t":0.14,"p":0.8485,"r":0.8571,"tp":84,"fp":15,"fp10k":2.63,"v":0.8177,"c":2091.1},{"t":0.140757,"p":0.8485,"r":0.8571,"tp":84,"fp":15,"fp10k":2.63,"v":0.8177,"c":2091.1},{"t":0.147648,"p":0.8485,"r":0.8571,"tp":84,"fp":15,"fp10k":2.63,"v":0.8177,"c":2091.1},{"t":0.15,"p":0.8485,"r":0.8571,"tp":84,"fp":15,"fp10k":2.63,"v":0.8177,"c":2091.1},{"t":0.154876,"p":0.8485,"r":0.8571,"tp":84,"fp":15,"fp10k":2.63,"v":0.8177,"c":2091.1},{"t":0.16,"p":0.8571,"r":0.8571,"tp":84,"fp":14,"fp10k":2.46,"v":0.8177,"c":2081.1},{"t":0.162459,"p":0.8571,"r":0.8571,"tp":84,"fp":14,"fp10k":2.46,"v":0.8177,"c":2081.1},{"t":0.17,"p":0.8571,"r":0.8571,"tp":84,"fp":14,"fp10k":2.46,"v":0.8177,"c":2081.1},{"t":0.170413,"p":0.8571,"r":0.8571,"tp":84,"fp":14,"fp10k":2.46,"v":0.8177,"c":2081.1},{"t":0.178756,"p":0.8571,"r":0.8571,"tp":84,"fp":14,"fp10k":2.46,"v":0.8177,"c":2081.1},{"t":0.18,"p":0.8571,"r":0.8571,"tp":84,"fp":14,"fp10k":2.46,"v":0.8177,"c":2081.1},{"t":0.187508,"p":0.8571,"r":0.8571,"tp":84,"fp":14,"fp10k":2.46,"v":0.8177,"c":2081.1},{"t":0.19,"p":0.8571,"r":0.8571,"tp":84,"fp":14,"fp10k":2.46,"v":0.8177,"c":2081.1},{"t":0.196688,"p":0.8571,"r":0.8571,"tp":84,"fp":14,"fp10k":2.46,"v":0.8177,"c":2081.1},{"t":0.2,"p":0.8571,"r":0.8571,"tp":84,"fp":14,"fp10k":2.46,"v":0.8177,"c":2081.1},{"t":0.206318,"p":0.8571,"r":0.8571,"tp":84,"fp":14,"fp10k":2.46,"v":0.8177,"c":2081.1},{"t":0.21,"p":0.8571,"r":0.8571,"tp":84,"fp":14,"fp10k":2.46,"v":0.8177,"c":2081.1},{"t":0.216419,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.22,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.227014,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.23,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.238129,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.24,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.249787,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.25,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.26,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.262016,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.269091,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.27,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.274844,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.28,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.288301,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.29,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.3,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.302415,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.31,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.317221,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.32,"p":0.866,"r":0.8571,"tp":84,"fp":13,"fp10k":2.28,"v":0.8177,"c":2071.1},{"t":0.33,"p":0.8646,"r":0.8469,"tp":83,"fp":13,"fp10k":2.28,"v":0.8153,"c":2096.0},{"t":0.332752,"p":0.8646,"r":0.8469,"tp":83,"fp":13,"fp10k":2.28,"v":0.8153,"c":2096.0},{"t":0.34,"p":0.8646,"r":0.8469,"tp":83,"fp":13,"fp10k":2.28,"v":0.8153,"c":2096.0},{"t":0.349043,"p":0.8646,"r":0.8469,"tp":83,"fp":13,"fp10k":2.28,"v":0.8153,"c":2096.0},{"t":0.35,"p":0.8646,"r":0.8469,"tp":83,"fp":13,"fp10k":2.28,"v":0.8153,"c":2096.0},{"t":0.36,"p":0.8737,"r":0.8469,"tp":83,"fp":12,"fp10k":2.11,"v":0.8153,"c":2086.0},{"t":0.366132,"p":0.8737,"r":0.8469,"tp":83,"fp":12,"fp10k":2.11,"v":0.8153,"c":2086.0},{"t":0.37,"p":0.8737,"r":0.8469,"tp":83,"fp":12,"fp10k":2.11,"v":0.8153,"c":2086.0},{"t":0.38,"p":0.8737,"r":0.8469,"tp":83,"fp":12,"fp10k":2.11,"v":0.8153,"c":2086.0},{"t":0.384057,"p":0.8737,"r":0.8469,"tp":83,"fp":12,"fp10k":2.11,"v":0.8153,"c":2086.0},{"t":0.39,"p":0.8737,"r":0.8469,"tp":83,"fp":12,"fp10k":2.11,"v":0.8153,"c":2086.0},{"t":0.4,"p":0.883,"r":0.8469,"tp":83,"fp":11,"fp10k":1.93,"v":0.8153,"c":2076.0},{"t":0.402861,"p":0.883,"r":0.8469,"tp":83,"fp":11,"fp10k":1.93,"v":0.8153,"c":2076.0},{"t":0.41,"p":0.883,"r":0.8469,"tp":83,"fp":11,"fp10k":1.93,"v":0.8153,"c":2076.0},{"t":0.42,"p":0.883,"r":0.8469,"tp":83,"fp":11,"fp10k":1.93,"v":0.8153,"c":2076.0},{"t":0.422584,"p":0.883,"r":0.8469,"tp":83,"fp":11,"fp10k":1.93,"v":0.8153,"c":2076.0},{"t":0.43,"p":0.883,"r":0.8469,"tp":83,"fp":11,"fp10k":1.93,"v":0.8153,"c":2076.0},{"t":0.44,"p":0.883,"r":0.8469,"tp":83,"fp":11,"fp10k":1.93,"v":0.8153,"c":2076.0},{"t":0.443273,"p":0.883,"r":0.8469,"tp":83,"fp":11,"fp10k":1.93,"v":0.8153,"c":2076.0},{"t":0.45,"p":0.883,"r":0.8469,"tp":83,"fp":11,"fp10k":1.93,"v":0.8153,"c":2076.0},{"t":0.46,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.464976,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.47,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.48,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.48774,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.49,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.5,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.51,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.511619,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.52,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.53,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.536668,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.54,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.55,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.56,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.562942,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.57,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.58,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.59,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.590503,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.6,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.61,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.619414,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.62,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.63,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.64,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.64974,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.65,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.66,"p":0.8925,"r":0.8469,"tp":83,"fp":10,"fp10k":1.76,"v":0.8153,"c":2066.0},{"t":0.67,"p":0.9022,"r":0.8469,"tp":83,"fp":9,"fp10k":1.58,"v":0.8153,"c":2056.0},{"t":0.68,"p":0.9022,"r":0.8469,"tp":83,"fp":9,"fp10k":1.58,"v":0.8153,"c":2056.0},{"t":0.68155,"p":0.9022,"r":0.8469,"tp":83,"fp":9,"fp10k":1.58,"v":0.8153,"c":2056.0},{"t":0.69,"p":0.9022,"r":0.8469,"tp":83,"fp":9,"fp10k":1.58,"v":0.8153,"c":2056.0},{"t":0.7,"p":0.9022,"r":0.8469,"tp":83,"fp":9,"fp10k":1.58,"v":0.8153,"c":2056.0},{"t":0.71,"p":0.9121,"r":0.8469,"tp":83,"fp":8,"fp10k":1.4,"v":0.8153,"c":2046.0},{"t":0.714918,"p":0.9121,"r":0.8469,"tp":83,"fp":8,"fp10k":1.4,"v":0.8153,"c":2046.0},{"t":0.72,"p":0.9121,"r":0.8469,"tp":83,"fp":8,"fp10k":1.4,"v":0.8153,"c":2046.0},{"t":0.73,"p":0.9121,"r":0.8469,"tp":83,"fp":8,"fp10k":1.4,"v":0.8153,"c":2046.0},{"t":0.74,"p":0.9121,"r":0.8469,"tp":83,"fp":8,"fp10k":1.4,"v":0.8153,"c":2046.0},{"t":0.74992,"p":0.9121,"r":0.8469,"tp":83,"fp":8,"fp10k":1.4,"v":0.8153,"c":2046.0},{"t":0.75,"p":0.9121,"r":0.8469,"tp":83,"fp":8,"fp10k":1.4,"v":0.8153,"c":2046.0},{"t":0.76,"p":0.9121,"r":0.8469,"tp":83,"fp":8,"fp10k":1.4,"v":0.8153,"c":2046.0},{"t":0.77,"p":0.9222,"r":0.8469,"tp":83,"fp":7,"fp10k":1.23,"v":0.8153,"c":2036.0},{"t":0.78,"p":0.9222,"r":0.8469,"tp":83,"fp":7,"fp10k":1.23,"v":0.8153,"c":2036.0},{"t":0.786635,"p":0.9222,"r":0.8469,"tp":83,"fp":7,"fp10k":1.23,"v":0.8153,"c":2036.0},{"t":0.79,"p":0.9222,"r":0.8469,"tp":83,"fp":7,"fp10k":1.23,"v":0.8153,"c":2036.0},{"t":0.8,"p":0.9222,"r":0.8469,"tp":83,"fp":7,"fp10k":1.23,"v":0.8153,"c":2036.0},{"t":0.81,"p":0.9222,"r":0.8469,"tp":83,"fp":7,"fp10k":1.23,"v":0.8153,"c":2036.0},{"t":0.82,"p":0.9222,"r":0.8469,"tp":83,"fp":7,"fp10k":1.23,"v":0.8153,"c":2036.0},{"t":0.825148,"p":0.9222,"r":0.8469,"tp":83,"fp":7,"fp10k":1.23,"v":0.8153,"c":2036.0},{"t":0.83,"p":0.9222,"r":0.8469,"tp":83,"fp":7,"fp10k":1.23,"v":0.8153,"c":2036.0},{"t":0.84,"p":0.9222,"r":0.8469,"tp":83,"fp":7,"fp10k":1.23,"v":0.8153,"c":2036.0},{"t":0.85,"p":0.9222,"r":0.8469,"tp":83,"fp":7,"fp10k":1.23,"v":0.8153,"c":2036.0},{"t":0.86,"p":0.9222,"r":0.8469,"tp":83,"fp":7,"fp10k":1.23,"v":0.8153,"c":2036.0},{"t":0.865546,"p":0.9222,"r":0.8469,"tp":83,"fp":7,"fp10k":1.23,"v":0.8153,"c":2036.0},{"t":0.87,"p":0.9222,"r":0.8469,"tp":83,"fp":7,"fp10k":1.23,"v":0.8153,"c":2036.0},{"t":0.88,"p":0.9432,"r":0.8469,"tp":83,"fp":5,"fp10k":0.88,"v":0.8153,"c":2016.0},{"t":0.89,"p":0.9425,"r":0.8367,"tp":82,"fp":5,"fp10k":0.88,"v":0.8152,"c":2017.0},{"t":0.9,"p":0.9425,"r":0.8367,"tp":82,"fp":5,"fp10k":0.88,"v":0.8152,"c":2017.0},{"t":0.907922,"p":0.9425,"r":0.8367,"tp":82,"fp":5,"fp10k":0.88,"v":0.8152,"c":2017.0},{"t":0.91,"p":0.9425,"r":0.8367,"tp":82,"fp":5,"fp10k":0.88,"v":0.8152,"c":2017.0},{"t":0.92,"p":0.9425,"r":0.8367,"tp":82,"fp":5,"fp10k":0.88,"v":0.8152,"c":2017.0},{"t":0.93,"p":0.9419,"r":0.8265,"tp":81,"fp":5,"fp10k":0.88,"v":0.8151,"c":2018.0},{"t":0.94,"p":0.9412,"r":0.8163,"tp":80,"fp":5,"fp10k":0.88,"v":0.6451,"c":3827.68},{"t":0.95,"p":0.9412,"r":0.8163,"tp":80,"fp":5,"fp10k":0.88,"v":0.6451,"c":3827.68},{"t":0.952373,"p":0.9412,"r":0.8163,"tp":80,"fp":5,"fp10k":0.88,"v":0.6451,"c":3827.68},{"t":0.96,"p":0.9524,"r":0.8163,"tp":80,"fp":4,"fp10k":0.7,"v":0.6451,"c":3817.68},{"t":0.97,"p":0.9634,"r":0.8061,"tp":79,"fp":3,"fp10k":0.53,"v":0.645,"c":3808.68},{"t":0.98,"p":0.963,"r":0.7959,"tp":78,"fp":3,"fp10k":0.53,"v":0.6281,"c":3988.34},{"t":0.99,"p":0.9747,"r":0.7857,"tp":77,"fp":2,"fp10k":0.35,"v":0.6281,"c":3979.34},{"t":0.999,"p":0.973,"r":0.7347,"tp":72,"fp":2,"fp10k":0.35,"v":0.525,"c":5076.03}];
+  var PR = [[0.0102,1.0],[0.0204,1.0],[0.0306,1.0],[0.0408,1.0],[0.051,1.0],[0.0612,1.0],[0.0714,1.0],[0.0816,1.0],[0.0918,1.0],[0.102,1.0],[0.1122,1.0],[0.1224,1.0],[0.1327,1.0],[0.1429,1.0],[0.1531,1.0],[0.1633,1.0],[0.1735,1.0],[0.1837,1.0],[0.1939,1.0],[0.2041,1.0],[0.2143,1.0],[0.2245,1.0],[0.2347,1.0],[0.2449,1.0],[0.2551,1.0],[0.2653,1.0],[0.2755,1.0],[0.2857,1.0],[0.2959,1.0],[0.3061,1.0],[0.3163,1.0],[0.3265,1.0],[0.3367,1.0],[0.3469,1.0],[0.3571,1.0],[0.3673,1.0],[0.3776,1.0],[0.3878,1.0],[0.398,1.0],[0.4082,1.0],[0.4184,1.0],[0.4286,1.0],[0.4388,1.0],[0.449,1.0],[0.4592,1.0],[0.4694,1.0],[0.4796,1.0],[0.4898,1.0],[0.5,1.0],[0.5102,1.0],[0.5204,1.0],[0.5306,1.0],[0.5408,1.0],[0.551,1.0],[0.5612,1.0],[0.5714,1.0],[0.5816,0.9828],[0.5918,0.9831],[0.602,0.9833],[0.6122,0.9836],[0.6224,0.9839],[0.6327,0.9841],[0.6429,0.9692],[0.6531,0.9697],[0.6633,0.9701],[0.6735,0.9706],[0.6837,0.971],[0.6939,0.9714],[0.7041,0.9718],[0.7143,0.9722],[0.7245,0.9726],[0.7347,0.973],[0.7449,0.9733],[0.7551,0.9737],[0.7653,0.974],[0.7755,0.9744],[0.7857,0.9747],[0.7959,0.975],[0.8061,0.9634],[0.8163,0.9524],[0.8265,0.9419],[0.8367,0.9425],[0.8469,0.9432],[0.8571,0.866],[0.8673,0.8095],[0.8776,0.7963],[0.8878,0.478],[0.898,0.2885],[0.9082,0.191],[0.9184,0.1343],[0.9286,0.1087],[0.9388,0.0195],[0.949,0.0112],[0.9592,0.01],[0.9694,0.0062],[0.9796,0.0048],[0.9898,0.0045],[1.0,0.0034]];
+  var DEFAULT_INDEX = 158;
+  var slider = document.getElementById('fd-threshold');
+  slider.max = TABLE.length - 1;
+  slider.value = DEFAULT_INDEX;
+  var path = document.getElementById('fd-pr-path');
+  var dot = document.getElementById('fd-pr-dot');
+  function x(recall){ return 38 + recall * 292; }
+  function y(precision){ return 218 - precision * 206; }
+  path.setAttribute('d', PR.map(function(p,i){
+    return (i===0?'M':'L') + x(p[0]).toFixed(1) + ' ' + y(p[1]).toFixed(1);
+  }).join(' '));
+  function fmt(n, d){ return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}); }
+  function render(){
+    var r = TABLE[Number(slider.value)];
+    document.getElementById('fd-threshold-label').textContent =
+      fmt(r.t, r.t < 0.01 ? 4 : (r.t > 0.99 ? 3 : 2));
+    document.getElementById('fd-precision').textContent = fmt(r.p*100,1) + '%';
+    document.getElementById('fd-recall').textContent = fmt(r.r*100,1) + '%';
+    document.getElementById('fd-caught').textContent = r.tp + ' of 98';
+    document.getElementById('fd-false').textContent = r.fp.toLocaleString('en-US') + ' (' + fmt(r.fp10k,1) + ')';
+    document.getElementById('fd-value').textContent = fmt(r.v*100,1) + '%';
+    document.getElementById('fd-cost').textContent = fmt(r.c,2);
+    dot.setAttribute('cx', x(r.r)); dot.setAttribute('cy', y(r.p));
+  }
+  slider.addEventListener('input', render);
+  render();
+})();
+</script>
+</section>
+</div></section>
+
 <section id="method"><div class="wrap">
 <div class="num">DATA AND METHOD</div><h2>Sources and integrity checks</h2>
 <div class="grid2"><div class="panel"><h3>SEC filings used</h3><ul class="src"><li><b>Coca-Cola (CIK 21344)</b><span>10-K FY2025 · 0001628280-26-010047; 10-K FY2023 · 0000021344-24-000009; 10-Q quarter ended Jul 3, 2026 · 0001628280-26-050503</span></li><li><b>PepsiCo (CIK 77476)</b><span>10-K FY2025 · 0000077476-26-000007; 10-K FY2023 · 0000077476-24-000008; 10-Q quarter ended Jun 13, 2026 · 0000077476-26-000035</span></li><li><b>Monster Beverage (CIK 865752)</b><span>10-K FY2025 · 0001104659-26-020831; 10-K FY2023 · 0001104659-24-029425; 10-Q period ended Jun 30, 2026 · 0001104659-26-092193; 8-K stock split · 0001104659-26-081842</span></li></ul></div>
@@ -194,7 +633,7 @@ nav{display:none}.strip .wrap{grid-template-columns:1fr}.strip .cell{border-left
 <section id="contact"><div class="wrap"><div class="num">CONTACT</div><h2>Let's talk</h2>
 <p class="sub">I’m interested in opportunities in finance and would welcome the chance to connect.</p><p><a href="mailto:Tithisingh8174@gmail.com">Tithisingh8174@gmail.com</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/tithi-singh-920a1b324" target="_blank" rel="noopener noreferrer">LinkedIn</a> &nbsp;·&nbsp; <a href="https://github.com/tithisingh8174-crypto" target="_blank" rel="noopener noreferrer">GitHub</a></p></div></section>
 </main>
-<footer><div class="wrap">© Tithi Singh. Figures from company filings with the U.S. SEC; educational use only, not investment advice.</div></footer>
+<footer><div class="wrap">© Tithi Singh. Figures from company filings with the U.S. SEC, market price history and the ULB credit-card fraud dataset; educational use only, not investment advice.</div></footer>
 <script id="data" type="application/json">{"years": [2021, 2022, 2023, 2024, 2025], "p1": {"KO": {"rev": [38655, 43004, 45754, 47061, 47941], "rev_cagr": 0.05529857762651691, "gm": [0.6027163368257664, 0.5814342851827737, 0.5952266468505486, 0.6106330082233696, 0.6162574831563797], "om": [0.26666666666666666, 0.2536740768300623, 0.24721335839489444, 0.21232018019166612, 0.28706117936630443], "nm": [0.2527745440434614, 0.2218863361547763, 0.23416531887922368, 0.22589830220352308, 0.2733985523873094], "fcf": [11258, 9534, 9747, 4741, 5296], "fcf_margin": [0.29124304747121976, 0.22170030694819087, 0.2130305547055995, 0.10074159070143006, 0.11046911829123297], "capex_int": [0.035364118484025354, 0.03450841782159799, 0.04047733531494514, 0.04385797156881494, 0.04405414989257629], "cash_conv": [1.1521850373554396, 0.9991616013414378, 0.9097442598469293, 0.4459599285109585, 0.40405889982452126], "eps": [2.25, 2.19, 2.47, 2.46, 3.04], "eps_cagr": 0.07813406012928015, "oi": [10308, 10909, 11311, 9992, 13762], "ni": [9771, 9542, 10714, 10631, 13107], "ebitda": [11760, 12169, 12439, 11067, 14812], "payout_div": [0.7421962951591444, 0.7981555229511633, 0.7422064588389023, 0.7862853917787602, 0.6697947661554894], "shareholder_ret": [7363, 9034, 10241, 10154, 9525], "bs": {"dso": [29.59620035345549, 27.203086068977576, 27.680776014109345, 23.129888821676644], "dio": [85.83583333333333, 87.19006479481641, 94.1781270464964, 87.79284665978149], "cur": [1.1453559115798013, 1.1341054685842773, 1.0296249356410154, 1.4587660354306657], "cash_tot": [11631, 13663, 14571, 15806], "net_debt": [27518, 28401, 29951, 29686], "nd_ebitda": [2.2613197468978554, 2.283222123964949, 2.7063341465618507, 2.0041857953011073], "at": [0.46359000894753294, 0.4682967769669304, 0.46804045788620474, 0.45738246069302396], "em": [3.8482887367766025, 3.766354419644578, 4.045260701641455, 3.258292144611272], "nm": [0.2218863361547763, 0.23416531887922368, 0.22589830220352308, 0.2733985523873094], "roe": [0.3958514830947936, 0.41301414748853166, 0.4277035725780496, 0.4074419472162642]}, "om_adj": [0.2885525805199845, 0.2819272625802251, 0.2898544389561568, 0.30077983893244936, 0.3133643436724307], "capex": [1367, 1484, 1852, 2064, 2112], "div": [7252, 7616, 7952, 8359, 8779], "bb": [111, 1418, 2289, 1795, 746], "ocf": [12625, 11018, 11599, 6805, 7408]}, "PEP": {"rev": [79474, 86392, 91471, 91854, 93925], "rev_cagr": 0.04265116526253587, "gm": [0.5334952311447769, 0.5303268821187147, 0.5421390386023985, 0.5455396607659982, 0.541485227575193], "om": [0.14044844854921107, 0.13325307898879526, 0.1310360660755868, 0.1402987349489407, 0.12241682193239287], "nm": [0.09585524825729169, 0.10313454949532364, 0.09920083961036831, 0.10427417423302197, 0.08772957146659568], "fcf": [6991, 5604, 7924, 7189, 7672], "fcf_margin": [0.08796587563228225, 0.0648671173256783, 0.086628548939008, 0.07826550830666057, 0.08168219323928666], "capex_int": [0.05819513299947152, 0.06027178442448375, 0.060325130369188046, 0.057896226620506454, 0.0470055895661432], "cash_conv": [0.9176949330532949, 0.6289562289562289, 0.8732642715450738, 0.7505742326164127, 0.9310679611650485], "eps": [5.49, 6.42, 6.56, 6.95, 6.0], "eps_cagr": 0.02245623230465621, "oi": [11162, 11512, 11986, 12887, 11498], "ni": [7618, 8910, 9074, 9578, 8240], "ebitda": [13872, 14275, 14934, 16047, 14949], "payout_div": [0.7633237070097139, 0.6927048260381594, 0.7363896848137536, 0.7547504698266861, 0.9269417475728156], "shareholder_ret": [5921, 7672, 7682, 8229, 8638], "bs": {"dso": [42.93794564311511, 43.15548097211138, 41.06021512400113, 44.71322863987224], "dio": [46.97431979495268, 46.486712351663044, 46.39445189727866, 49.53849904797288], "cur": [0.8041441105096135, 0.851581508515815, 0.8189370877727042, 0.8530399218654621], "cash_tot": [5348, 10003, 9266, 9530], "net_debt": [33723, 34102, 35040, 39652], "nd_ebitda": [2.3623817863397547, 2.2835141288335343, 2.1835857169564403, 2.652485116061275], "at": [0.9371386421078894, 0.9102044877854619, 0.9234620527411102, 0.8745425935064572], "em": [5.375648725873229, 5.431281413824785, 5.513386175932598, 5.263108889542291], "nm": [0.10313454949532364, 0.09920083961036831, 0.10427417423302197, 0.08772957146659568], "roe": [0.5195638229634382, 0.49040696103334597, 0.5309018347098277, 0.4038028030971283]}, "om_adj": [0.14044844854921107, 0.13145893138253542, 0.1411704255993703, 0.14065800074030527, 0.143635879691243], "capex": [4625, 5207, 5518, 5318, 4415], "div": [5815, 6172, 6682, 7229, 7638], "bb": [106, 1500, 1000, 1000, 1000], "ocf": [11616, 10811, 13442, 12507, 12087]}, "MNST": {"rev": [5541.352, 6311.05, 7140.027, 7492.709, 8294.343], "rev_cagr": 0.1060927943777612, "gm": [0.5609665294678988, 0.5030172475261644, 0.5313993910667285, 0.54037571724726, 0.558476421821475], "om": [0.32437336592225147, 0.2511025899018388, 0.27357809711363834, 0.2576229772169185, 0.291687237916252], "nm": [0.24858103221018985, 0.18881549029083908, 0.228428828070258, 0.2014021897820935, 0.2297266944470466], "fcf": [1111.873, 698.973, 1496.3249999999998, 1664.4589999999998, 1965.902], "fcf_margin": [0.2006501301487435, 0.1107538365248255, 0.20956853524503477, 0.22214382007895941, 0.23701720558216605], "capex_int": [0.007916479588374823, 0.029904057169567663, 0.031012207656917822, 0.03524412865894031, 0.01594761634526086], "cash_conv": [0.8071819815241656, 0.5865717709613099, 0.9174347082872466, 1.1029861210511527, 1.0317355854210488], "eps": [0.645, 0.56, 0.77, 0.745, 0.97], "eps_cagr": 0.1073961388004725, "oi": [1797.467, 1584.721, 1953.355, 1930.294, 2419.354], "ni": [1377.475, 1191.624, 1630.988, 1509.048, 1905.432], "ebitda": [1847.622, 1645.962, 2022.253, 2010.728, 2533.7949999999996], "payout_div": [0.0, 0.0, 0.0, 0.0, 0.0], "shareholder_ret": [13.83, 771.028, 658.952, 3771.875, 103.646], "bs": {"dso": [58.77216865656269, 61.03574398248073, 59.51129157691831, 71.20470904084868], "dio": [108.8816087955841, 105.97195426772682, 78.12347789424045, 79.69705074726636], "cur": [4.755490639515039, 4.811094879954962, 3.317941648390597, 3.7029686830872093], "cash_tot": [2730.898, 3329.7110000000002, 1533.287, 3252.53], "net_debt": [-2730.898, -3329.7110000000002, -1159.336, -3252.53], "nd_ebitda": [-1.659150089734757, -1.6465353247096186, -0.5765752503570846, -1.2836594910006534], "at": [0.7609996497090054, 0.7371094599279286, 0.9706727050303475, 0.8303522544172584], "em": [1.1805062774722594, 1.177156805461441, 1.2956452453775087, 1.2101786165143464], "nm": [0.18881549029083908, 0.228428828070258, 0.2014021897820935, 0.2297266944470466], "roe": [0.16962520218743204, 0.19820619039795134, 0.2532929554571063, 0.23084650697567805]}, "om_adj": [0.32437336592225147, 0.2511025899018388, 0.27357809711363834, 0.2576229772169185, 0.291687237916252], "capex": [43.868, 188.726, 221.428, 264.074, 132.275], "div": [0, 0, 0, 0, 0], "bb": [13.83, 771.028, 658.952, 3771.875, 103.646], "ocf": [1155.741, 887.699, 1717.753, 1928.533, 2098.177]}}, "ttm": {"KO": {"rev": 50129, "oi": 14854, "da": 1034, "ni": 14316, "eps": 3.3300000000000005, "ocf": 16342, "capex": 2045, "ebitda": 15888, "fcf": 14297, "h1_growth": 0.0924611223799865, "price": 91.95, "mcap": 395660.85000000003, "ev": 424997.85000000003, "pe": 27.612612612612608, "ev_ebitda": 26.74961291540786, "ev_sales": 8.478083544455306, "om": 0.2963155059945341, "fcf_yield": 0.036134482347697526, "shares": 4303, "cash": 16371, "debt": 43543, "mi": 2165}, "PEP": {"rev": 96904, "oi": 14362, "da": 3599, "ni": 10451, "eps": 7.629999999999999, "ocf": 13456, "capex": 4174, "ebitda": 17961, "fcf": 9282, "h1_growth": 0.07329314798868247, "price": 129.27, "mcap": 176582.82, "ev": 219252.82, "pe": 16.94233289646134, "ev_ebitda": 12.207161071209844, "ev_sales": 2.262577602575745, "om": 0.14820853628333197, "fcf_yield": 0.052564569984781075, "shares": 1366, "cash": 10716, "debt": 53214, "mi": 172}, "MNST": {"rev": 9218.957, "oi": 2688.388, "da": 120.22, "ni": 2127.67, "eps": 1.08, "ocf": 2238.762, "capex": 140.846, "ebitda": 2808.6079999999997, "fcf": 2097.916, "h1_growth": 0.23312633158100415, "price": 44.22, "mcap": 86626.0956, "ev": 82425.52560000001, "pe": 40.94444444444444, "ev_ebitda": 29.34746522120567, "ev_sales": 8.94087320290137, "om": 0.2916152011556188, "fcf_yield": 0.024218060221566768, "shares": 1958.98, "cash": 4200.57, "debt": 0, "mi": 0}}, "price": 44.22, "insights": {"revidx": "Monster grew revenue at 10.6% a year from 2021 to 2025, about twice Coca-Cola (5.5%) and PepsiCo (4.3%).", "epsidx": "EPS tells a sharper story than revenue: Monster 10.7% a year, Coca-Cola 7.8%, PepsiCo only 2.2% because its FY2025 EPS fell to $6.00 from $6.95.", "gm": "Coca-Cola's gross margin is the highest (61.6% in FY2025). Monster dropped to 50.3% in 2022 and has rebuilt to 55.8%; PepsiCo sits at 54.1%.", "om": "Coca-Cola and Monster both earn roughly 29 cents of operating profit per dollar of sales (28.7% and 29.2%); PepsiCo earns 12.2%, down from 14.0% in 2021.", "nm": "Net margin: Monster 23.0%, Coca-Cola 27.3% (helped by about $2.0B of equity-method income), PepsiCo 8.8%.", "fcf_margin": "Free cash flow (operating cash flow minus capex) as a share of revenue in FY2025: Monster 23.7%, PepsiCo 8.2%, Coca-Cola 11.0%. Coca-Cola's FY2025 figure is depressed by a one-off $6.1B payment (see the cash chart).", "capex_int": "Monster is asset-light, spending 1.6% of revenue on capex against 4.4% at Coca-Cola and 4.7% at PepsiCo, which also runs a food and manufacturing network."}, "quality": {"KO": "Coca-Cola's reported margin dipped to 21.2% in 2024 because other operating charges jumped to $4,163M. Before those charges the margin held at 30.1%, so the business was steady and the dip was an accounting event.", "PEP": "PepsiCo took $1,993M of impairment charges in FY2025. Before them margin was 14.4%, versus 14.0% in 2021, so the underlying margin has also slipped.", "MNST": "Monster reports no separate impairment line, so reported and underlying margins match. Operating margin dipped to 25.1% in 2022 and has climbed to 29.2%."}, "dupont": ["2022: PepsiCo ROE 52% and Coca-Cola 40% are driven by different levers. Coca-Cola leans on margin (22% net); PepsiCo leans on leverage (5.4x equity multiplier). Monster's 17% is held down by low leverage (1.2x equity multiplier) and a large cash balance.", "2023: PepsiCo ROE 49% and Coca-Cola 41% are driven by different levers. Coca-Cola leans on margin (23% net); PepsiCo leans on leverage (5.4x equity multiplier). Monster's 20% is held down by low leverage (1.2x equity multiplier) and a large cash balance.", "2024: PepsiCo ROE 53% and Coca-Cola 43% are driven by different levers. Coca-Cola leans on margin (23% net); PepsiCo leans on leverage (5.5x equity multiplier). Monster's 25% is held down by low leverage (1.3x equity multiplier) and a large cash balance.", "2025: PepsiCo ROE 40% and Coca-Cola 41% are driven by different levers. Coca-Cola leans on margin (27% net); PepsiCo leans on leverage (5.3x equity multiplier). Monster's 23% is held down by low leverage (1.2x equity multiplier) and a large cash balance."], "wc": {"dso": "PepsiCo collects slowest (45 days of sales outstanding in FY2025), Monster 71 days, Coca-Cola 23. Monster's was 59 days in 2022.", "dio": "Monster cut inventory days from 109 (2022) to 80 (2025). Coca-Cola (88) and PepsiCo (50) are flat. Payables are not compared because Coca-Cola and PepsiCo report payables combined with accrued liabilities.", "cur": "Liquidity: Monster's current ratio is 3.7x versus 1.5x at Coca-Cola and 0.9x at PepsiCo, both of which also carry short-term debt."}, "cash": {"KO": "Coca-Cola paid $8,779M of dividends and bought back $746M in FY2025 against free cash flow of $5,296M. The company's release attributes the weak year to a $6.1B contingent-consideration payment for fairlife; excluding it, it reports free cash flow of $11.4B, which covers the dividend.", "PEP": "PepsiCo returned $8,638M (dividends $7,638M plus buybacks $1,000M) in FY2025 against free cash flow of $7,672M, i.e. 113% of free cash flow. The payout was therefore not covered by free cash flow that year.", "MNST": "Monster pays no dividend. FY2025 free cash flow was $1,966M and it spent only $104M on buybacks, after a $3,772M repurchase in 2024. Cash and investments grew to $3,253M."}, "dcf": {"assump": {"rev0": 9218.957, "g": [0.15, 0.1275, 0.105, 0.08249999999999999, 0.06], "m": [0.29, 0.29, 0.29, 0.29, 0.29], "tax": 0.24, "da": 0.013, "capex": 0.016, "nwc": 0.15, "wacc": 0.07872, "tg": 0.03, "cash": 4200.57, "debt": 0, "shares": 1958.98}, "coe": 0.07872}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>(function(){

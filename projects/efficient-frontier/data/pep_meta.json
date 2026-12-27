@@ -1,0 +1,6 @@
+{
+  "ticker": "PEP",
+  "download_date": "2026-12-27",
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/PEP?period1=1602713490&period2=1798370610&interval=1d&events=div%2Csplit",
+  "splits_in_window": []
+}

@@ -1,0 +1,251 @@
+<!-- Project 3 section. build.py inserts this file into index.html. Styles scoped under .ef-; self-contained. -->
+<section class="ef-section" id="efficient-frontier">
+<style>
+.ef-section{max-width:760px;line-height:1.55}
+.ef-section h2{font-size:1.7rem;line-height:1.25;margin:.2em 0 .4em}
+.ef-section h3{font-size:1.05rem;margin:1.4em 0 .4em}
+.ef-kicker{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;opacity:.65}
+.ef-headline{font-size:1.12rem}
+.ef-cards{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.ef-card{flex:1 1 150px;border:1px solid rgba(128,128,128,.35);border-radius:8px;padding:12px}
+.ef-card .ef-big{font-size:1.35rem;font-weight:bold}
+.ef-card .ef-lab{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;opacity:.65}
+.ef-controls{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:14px 0;font-size:.9rem}
+.ef-controls label{display:flex;flex-direction:column;gap:4px}
+.ef-controls select,.ef-controls input{font-size:1rem;padding:6px 8px;background:transparent;color:inherit;border:1px solid rgba(128,128,128,.5);border-radius:6px;width:130px}
+.ef-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ef-section table{border-collapse:collapse;width:100%;font-size:.88rem;margin:8px 0 16px}
+.ef-section th,.ef-section td{border-bottom:1px solid rgba(128,128,128,.3);padding:6px 8px;text-align:right;white-space:nowrap}
+.ef-section th:first-child,.ef-section td:first-child,.ef-section td:nth-child(2){text-align:left}
+.ef-section svg{width:100%;height:auto;display:block}
+.ef-legend{font-size:.8rem;opacity:.78;margin:4px 0 12px}
+.ef-note{font-size:.9rem;opacity:.78}
+.ef-section ul{padding-left:1.2em}
+@media (max-width:520px){.ef-section h2{font-size:1.4rem}.ef-card{flex:1 1 42%}}
+</style>
+
+<p class="ef-kicker">Project 3 · Portfolio optimisation</p>
+<h2>Ten large-cap stocks: what diversification actually buys you</h2>
+<p class="ef-headline" id="ef-headline">Over five years the average one of these ten stocks had 26.4% annualised volatility. The minimum-volatility mix of the same ten had 12.8% — 52% lower — and even a plain equal-weight portfolio had 14.9%. Diversification did most of that work; optimisation added a smaller, less reliable slice on top.</p>
+
+<div class="ef-cards">
+  <div class="ef-card"><div class="ef-lab">Max-Sharpe portfolio</div>
+    <div class="ef-big" id="ef-ms-sharpe">Sharpe 1.31</div>
+    <div class="ef-note" id="ef-ms-stats">25.6% return · 16.0% vol</div></div>
+  <div class="ef-card"><div class="ef-lab">Minimum-volatility</div>
+    <div class="ef-big" id="ef-mv-vol">12.8% vol</div>
+    <div class="ef-note" id="ef-mv-stats">15.2% return · Sharpe 0.84</div></div>
+  <div class="ef-card"><div class="ef-lab">Equal-weight (10 stocks)</div>
+    <div class="ef-big" id="ef-eq-vol">14.9% vol</div>
+    <div class="ef-note" id="ef-eq-stats">17.9% return · Sharpe 0.90</div></div>
+  <div class="ef-card"><div class="ef-lab">Average single stock</div>
+    <div class="ef-big" id="ef-avg-vol">26.4% vol</div>
+    <div class="ef-note">volatility, same window</div></div>
+</div>
+
+<div class="ef-controls">
+  <label>Lookback
+    <select id="ef-lookback">
+      <option value="5" selected>5 years</option>
+      <option value="3">3 years</option>
+    </select></label>
+  <label>Risk-free rate (% / year)
+    <input id="ef-rf" type="number" min="0" max="10" step="0.1" value="4.5"></label>
+  <span class="ef-note" id="ef-window"></span>
+</div>
+
+<div id="ef-chart" role="img" aria-label="Efficient frontier chart: annualised return against annualised volatility"></div>
+<p class="ef-legend">Grey dots: individual stocks. Blue curve: long-only efficient frontier.
+Coloured markers: max-Sharpe (recomputed when you change the inputs), minimum-volatility,
+equal-weight, and the beverage-only portfolio from Projects 1–2. NVIDIA (54.1% vol, 45.1% return, 5-year) sits off the top-right of the chart and is omitted from the axes so the portfolio region is readable.</p>
+
+<h3>What I analyzed</h3>
+<p>Daily dividend- and split-adjusted closing prices for ten large-cap US stocks — the three beverage companies from Projects 1–2 (KO, PEP, MNST) plus AAPL, MSFT, JPM, XOM, PG, WMT and NVDA — from 2021-12-27 to 2026-12-24 (1,254 daily returns; a 3-year window is in the controls above). From those returns I computed each stock's annualised return and volatility and the full covariance matrix, then traced the long-only efficient frontier (weights between 0 and 1, summing to 1) and solved for the maximum-Sharpe portfolio at a 4.5% risk-free rate and the minimum-volatility portfolio. Two benchmarks keep the optimiser honest: equal-weight across all ten, and equal-weight across just the three beverage stocks.</p>
+
+<h3>What I found</h3>
+<ul>
+<li><strong>Diversification is the big effect.</strong> Average pairwise correlation was only 0.25, so combining stocks cut volatility from 26.4% (average single stock) to 14.9% equal-weighted and 12.8% at the minimum-volatility point — with no return assumption needed for the equal-weight result.</li>
+<li><strong>The optimiser concentrates.</strong> The max-Sharpe portfolio (25.6% return, 16.0% vol, Sharpe 1.31 in-sample) holds only 6 of the ten stocks — KO 17.0%, MNST 3.2%, JPM 1.5%, XOM 30.5%, WMT 32.6%, NVDA 15.2% — with WMT and XOM alone at 63% combined, and zero in PEP, AAPL, MSFT, PG. It is mostly a bet that the recent past repeats.</li>
+<li><strong>Single-stock Sharpe ratios are dominated by the window.</strong> Best was WMT (0.84); worst was PEP (-0.16, 1.4% annualised return). NVIDIA returned 45.1% a year arithmetic (35.8% compounded) at 54.1% volatility — the frontier's top end is basically NVIDIA.</li>
+<li><strong>The beverage trio diversifies poorly.</strong> KO–PEP correlation was 0.67 (the highest pair was KO–PEP at 0.67; the lowest KO–NVDA at -0.06). Equal-weight KO/PEP/MNST returned 10.3% at 16.8% vol (Sharpe 0.35) — worse on both axes than the ten-stock equal-weight portfolio. Three stocks in one industry is not a portfolio.</li>
+<li><strong>The "optimal" weights are unstable.</strong> Switch the lookback to 3 years above: the max-Sharpe portfolio becomes KO 34.7%, MNST 1.6%, JPM 10.4%, XOM 14.6%, WMT 25.6%, NVDA 13.2% (Sharpe 1.81 in that window). KO alone jumps from 17.0% to 34.7%. Nothing about the companies changed that much — the historical means the optimiser feeds on are just noisy.</li>
+</ul>
+
+<h3>So what</h3>
+<p>For an investor, the reliable takeaway is the boring one: spreading across genuinely different businesses cut volatility roughly in half here (26.4% to 12.8%), and equal-weighting captured most of that benefit (14.9% vol, Sharpe 0.90) without forecasting anything. The max-Sharpe weights, by contrast, are an in-sample artefact: a frontier built on historical average returns is estimation-error-sensitive, so it loads up on whatever already went up (WMT, XOM, NVDA) and zeroes out whatever lagged (PEP, AAPL, MSFT, PG). I would trust the shape of the frontier — diversification works, correlations are what matter — and not the precise "optimal" weights. Anyone using this seriously would shrink the return estimates toward a common value, cap single-name weights, and judge the result out-of-sample.</p>
+
+<h3>Portfolio weights</h3>
+<div class="ef-scroll"><table>
+<thead><tr><th>Ticker</th><th>Max-Sharpe</th><th>Min-vol</th><th>Equal-weight</th><th>Beverage-only</th></tr></thead>
+<tbody id="ef-weights"><tr><td>KO</td><td data-w='ms'>17.0%</td><td>26.4%</td><td>10.0%</td><td>33.3%</td></tr>
+<tr><td>PEP</td><td data-w='ms'>0.0%</td><td>6.4%</td><td>10.0%</td><td>33.3%</td></tr>
+<tr><td>MNST</td><td data-w='ms'>3.2%</td><td>2.5%</td><td>10.0%</td><td>33.3%</td></tr>
+<tr><td>AAPL</td><td data-w='ms'>0.0%</td><td>0.0%</td><td>10.0%</td><td>0.0%</td></tr>
+<tr><td>MSFT</td><td data-w='ms'>0.0%</td><td>9.9%</td><td>10.0%</td><td>0.0%</td></tr>
+<tr><td>JPM</td><td data-w='ms'>1.5%</td><td>9.7%</td><td>10.0%</td><td>0.0%</td></tr>
+<tr><td>XOM</td><td data-w='ms'>30.5%</td><td>15.5%</td><td>10.0%</td><td>0.0%</td></tr>
+<tr><td>PG</td><td data-w='ms'>0.0%</td><td>17.8%</td><td>10.0%</td><td>0.0%</td></tr>
+<tr><td>WMT</td><td data-w='ms'>32.6%</td><td>10.3%</td><td>10.0%</td><td>0.0%</td></tr>
+<tr><td>NVDA</td><td data-w='ms'>15.2%</td><td>1.3%</td><td>10.0%</td><td>0.0%</td></tr></tbody>
+<tfoot id="ef-weight-stats"></tfoot>
+</table></div>
+
+<h3>Each stock on its own</h3>
+<div class="ef-scroll"><table>
+<thead><tr><th>Ticker</th><th>Company</th><th>Ann. return</th><th>CAGR</th><th>Volatility</th><th>Sharpe</th></tr></thead>
+<tbody id="ef-assets"><tr><td>KO</td><td>Coca-Cola</td><td>13.8%</td><td>13.1%</td><td>16.7%</td><td>0.56</td></tr>
+<tr><td>PEP</td><td>PepsiCo</td><td>1.4%</td><td>-0.5%</td><td>19.4%</td><td>-0.16</td></tr>
+<tr><td>MNST</td><td>Monster Beverage</td><td>15.8%</td><td>13.5%</td><td>25.1%</td><td>0.45</td></tr>
+<tr><td>AAPL</td><td>Apple</td><td>17.4%</td><td>14.5%</td><td>27.9%</td><td>0.46</td></tr>
+<tr><td>MSFT</td><td>Microsoft</td><td>11.1%</td><td>7.3%</td><td>28.7%</td><td>0.23</td></tr>
+<tr><td>JPM</td><td>JPMorgan Chase</td><td>19.1%</td><td>17.4%</td><td>24.5%</td><td>0.60</td></tr>
+<tr><td>XOM</td><td>Exxon Mobil</td><td>26.1%</td><td>25.1%</td><td>26.7%</td><td>0.81</td></tr>
+<tr><td>PG</td><td>Procter & Gamble</td><td>6.0%</td><td>4.4%</td><td>18.5%</td><td>0.08</td></tr>
+<tr><td>WMT</td><td>Walmart</td><td>23.5%</td><td>23.1%</td><td>22.7%</td><td>0.84</td></tr>
+<tr><td>NVDA</td><td>NVIDIA</td><td>45.1%</td><td>35.8%</td><td>54.1%</td><td>0.75</td></tr></tbody>
+</table></div>
+<p class="ef-note">Annualised return is the arithmetic mean of daily returns × 252 (the input the
+optimiser uses); CAGR is the compounded growth actually delivered. The gap between them is
+volatility drag, largest for NVIDIA.</p>
+
+<h3>Method, sources and limits</h3>
+<p class="ef-note">Prices: Yahoo Finance chart API, dividend- and split-adjusted daily closes, downloaded 2026-12-27; full series 2020-10-14 to 2026-12-24 for every ticker, no missing values on common trading days. (Stooq's CSV endpoint was tried first and returned a browser-verification page instead of data.) Split adjustment was checked explicitly: Monster split 2-for-1 on 2026-08-11 and its adjusted series shows no −50% jump that month (daily moves between −4.0% and +4.1%); Walmart (3-for-1, Feb 2024) and NVIDIA (10-for-1, Jun 2024) are likewise adjusted, and dividends are included, so returns are total returns. Returns are daily simple returns; annualised mean = daily mean × 252, volatility = daily standard deviation × √252, covariance × 252. Portfolios are long-only, fully invested, rebalanced frictionlessly; no transaction costs, taxes or slippage. Sharpe ratios use a 4.5% risk-free rate unless you change it above — the max-Sharpe weights and headline stats recompute in your browser from the embedded means and covariance matrix. Limits: ten large caps chosen today (survivorship/selection bias — these are companies that already won); historical means are noisy estimates of future returns, which is exactly what the frontier is most sensitive to; correlations estimated over a mostly rising market can spike in a crisis; everything is in-sample, so the max-Sharpe Sharpe of 1.31 overstates what the same weights should be expected to earn next.</p>
+<p class="ef-note">Educational project, not investment advice. Past returns do not predict future returns.</p>
+
+<script>
+(function(){
+"use strict";
+var DATA = {"tickers": ["KO", "PEP", "MNST", "AAPL", "MSFT", "JPM", "XOM", "PG", "WMT", "NVDA"], "names": {"KO": "Coca-Cola", "PEP": "PepsiCo", "MNST": "Monster Beverage", "AAPL": "Apple", "MSFT": "Microsoft", "JPM": "JPMorgan Chase", "XOM": "Exxon Mobil", "PG": "Procter & Gamble", "WMT": "Walmart", "NVDA": "NVIDIA"}, "riskFree": 0.045, "lookbacks": {"5": {"windowStart": "2021-12-27", "windowEnd": "2026-12-24", "tradingDays": 1254, "mu": [0.13790685652798762, 0.014163399513520608, 0.15815715440081904, 0.17447863672699174, 0.11124248183667233, 0.19119356932324183, 0.2606808696123682, 0.0602113259219996, 0.2345740772140288, 0.45097101577761833], "cov": [[0.027954615991008746, 0.02183587193944736, 0.01906804475937796, 0.011989607468206806, 0.005279178988498724, 0.007196791114476387, 0.006959677540003808, 0.01931750901428044, 0.013898579625771748, -0.0052017538526818435], [0.02183587193944736, 0.037618792425219934, 0.021808340961892655, 0.014366970306044977, 0.005877679491241583, 0.007053490720701829, 0.006750791296327551, 0.021546842325997843, 0.01504184093231804, -0.00511212741144687], [0.01906804475937796, 0.021808340961892655, 0.06302468664163224, 0.023090006968696345, 0.017943110078520005, 0.014182504710821317, 0.002880971609810596, 0.01693240532741055, 0.014303545208251911, 0.018442082793577296], [0.011989607468206806, 0.014366970306044977, 0.023090006968696345, 0.07800603554139228, 0.04213866865417637, 0.025686207522137745, 0.012327661968345517, 0.013501539944175342, 0.017032596156653233, 0.06698630882100189], [0.005279178988498724, 0.005877679491241583, 0.017943110078520005, 0.04213866865417637, 0.08211202346514443, 0.022395437939810577, 0.0031124845493079633, 0.006782908295010465, 0.010237529075161974, 0.08277099720542717], [0.007196791114476387, 0.007053490720701829, 0.014182504710821317, 0.025686207522137745, 0.022395437939810577, 0.0600994242850541, 0.01572914075158397, 0.008004983348726446, 0.011276361342487107, 0.044933150598620485], [0.006959677540003808, 0.006750791296327551, 0.002880971609810596, 0.012327661968345517, 0.0031124845493079633, 0.01572914075158397, 0.07127799771769258, 0.002293883610458341, 0.006601391423896028, 0.006025584490677553], [0.01931750901428044, 0.021546842325997843, 0.01693240532741055, 0.013501539944175342, 0.006782908295010465, 0.008004983348726446, 0.002293883610458341, 0.0340761957419609, 0.01577298577623034, -0.0035537926598443884], [0.013898579625771748, 0.01504184093231804, 0.014303545208251911, 0.017032596156653233, 0.010237529075161974, 0.011276361342487107, 0.006601391423896028, 0.01577298577623034, 0.051491348858615865, 0.008963239555619132], [-0.0052017538526818435, -0.00511212741144687, 0.018442082793577296, 0.06698630882100189, 0.08277099720542717, 0.044933150598620485, 0.006025584490677553, -0.0035537926598443884, 0.008963239555619132, 0.29303543698307466]], "cagr": [0.131496824098704, -0.004599919355698812, 0.13464234444792322, 0.14479726522563174, 0.07277511230234901, 0.17428401878419475, 0.25132777140423124, 0.04396034127141335, 0.23119198079390246, 0.35825717325951056], "frontier": [{"return": 0.1521935900149953, "vol": 0.12802254574223745}, {"return": 0.15966302565907423, "vol": 0.12813621485789506}, {"return": 0.16713246130314105, "vol": 0.1284766190756327}, {"return": 0.17460189694719436, "vol": 0.12904812676560992}, {"return": 0.18207133259126929, "vol": 0.12993454035470298}, {"return": 0.18954076823532834, "vol": 0.13115739017167036}, {"return": 0.19701020387939566, "vol": 0.13270737613349606}, {"return": 0.20447963952345966, "vol": 0.13457319505712745}, {"return": 0.21194907516752276, "vol": 0.13674191910169062}, {"return": 0.21941851081159483, "vol": 0.139251489092363}, {"return": 0.22688794645566093, "vol": 0.1424103463657092}, {"return": 0.23435738209972248, "vol": 0.14623310456474253}, {"return": 0.24182681774378206, "vol": 0.15066923896526085}, {"return": 0.24929625338785405, "vol": 0.155666318936292}, {"return": 0.2567656890319168, "vol": 0.16117217723000252}, {"return": 0.26423512467593346, "vol": 0.16713663629202313}, {"return": 0.2717045603200519, "vol": 0.17354444299580302}, {"return": 0.2791739959641013, "vol": 0.18037314230166737}, {"return": 0.28664343160814937, "vol": 0.18757677227788183}, {"return": 0.2941128672521736, "vol": 0.19537810915961823}, {"return": 0.3015823028961273, "vol": 0.2046831041794228}, {"return": 0.30905173854037643, "vol": 0.2153969439248314}, {"return": 0.31652117418397263, "vol": 0.22732051487944946}, {"return": 0.32399060982850714, "vol": 0.2402737859950534}, {"return": 0.33146004547257246, "vol": 0.254099332358637}, {"return": 0.33892948111663773, "vol": 0.2686625241665443}, {"return": 0.346398916760703, "vol": 0.2838498472708743}, {"return": 0.35386835240476844, "vol": 0.2995663906675515}, {"return": 0.3613377880488339, "vol": 0.31573313376520223}, {"return": 0.36880722369289903, "vol": 0.33228437190835736}, {"return": 0.37627665933665755, "vol": 0.3491654315494381}, {"return": 0.3837460949810299, "vol": 0.36634929135923755}, {"return": 0.3912155306250953, "vol": 0.38407913375870417}, {"return": 0.39868496626916067, "vol": 0.4023770394465641}, {"return": 0.406154401913226, "vol": 0.42116897551250276}, {"return": 0.41362383755729143, "vol": 0.44039170424775803}, {"return": 0.42109327320135675, "vol": 0.45999122120075553}, {"return": 0.4285627088454221, "vol": 0.47992136560982984}, {"return": 0.43603214448948746, "vol": 0.5001426135927333}, {"return": 0.4435015801335527, "vol": 0.5206210463182024}, {"return": 0.45097101577761795, "vol": 0.541327476656297}], "minVol": {"weights": {"KO": 0.26407571360617516, "PEP": 0.06435353179143334, "MNST": 0.02547442510887568, "AAPL": 1.164670302474663e-21, "MSFT": 0.09937161109581295, "JPM": 0.09708733259559438, "XOM": 0.15485514247084986, "PG": 0.17842616534786362, "WMT": 0.10335532112366291, "NVDA": 0.013000756859732194}, "return": 0.15219359001500388, "vol": 0.1280225457422638, "sharpe": 0.8373024407029604}, "equal": {"weights": {"KO": 0.1, "PEP": 0.1, "MNST": 0.1, "AAPL": 0.1, "MSFT": 0.1, "JPM": 0.1, "XOM": 0.1, "PG": 0.1, "WMT": 0.1, "NVDA": 0.1}, "return": 0.17935793868552483, "vol": 0.1492527727791084, "sharpe": 0.9002039706449696}, "beverage": {"weights": {"KO": 0.3333333333333333, "PEP": 0.3333333333333333, "MNST": 0.3333333333333333, "AAPL": 0.0, "MSFT": 0.0, "JPM": 0.0, "XOM": 0.0, "PG": 0.0, "WMT": 0.0, "NVDA": 0.0}, "return": 0.10340913681410908, "vol": 0.16800218595776822, "sharpe": 0.34766890966997155}, "avgSingleVol": 0.2643019879875358, "avgCorr": 0.24770408560009155}, "3": {"windowStart": "2023-12-26", "windowEnd": "2026-12-24", "tradingDays": 752, "mu": [0.2007942294461602, 0.00033699994876802485, 0.18123311938612421, 0.2361884639889371, 0.11798610089571569, 0.2555978851106992, 0.21135369111855948, 0.10695111808692623, 0.3292932678772103, 0.49082708907351236], "cov": [[0.027656974726202845, 0.020539789931270664, 0.016619452020191508, 0.005877672516885341, -0.0032756033082798636, 0.0011012575227624974, 0.0058890605598385295, 0.017331454753892663, 0.012862393989849095, -0.02243819389065216], [0.020539789931270664, 0.042646914240976455, 0.018988970436021928, 0.009630969091313734, -0.003315558198731129, 0.0023679751903939476, 0.006801884027005071, 0.020639524410164145, 0.013722958218007938, -0.022577035064209914], [0.016619452020191508, 0.018988970436021928, 0.06123094255643091, 0.014227275344712215, 0.00433518763327625, 0.0070340960304383126, 0.001975940917258654, 0.013577748661462278, 0.01240204276429594, -0.008988304439985339], [0.005877672516885341, 0.009630969091313734, 0.014227275344712215, 0.07371357573011199, 0.02632637535114901, 0.01909381075596661, 0.007186470289668193, 0.00853657694527473, 0.01583330452701923, 0.038947516941571475], [-0.0032756033082798636, -0.003315558198731129, 0.00433518763327625, 0.02632637535114901, 0.0742089675809585, 0.01701831546705014, -0.0017127675699461417, -0.002253895832614536, 0.005490838752786775, 0.05698153328183893], [0.0011012575227624974, 0.0023679751903939476, 0.0070340960304383126, 0.01909381075596661, 0.01701831546705014, 0.056175608464086514, 0.010221335339586368, 0.0031758022541832492, 0.01117423489508468, 0.033198363745786795], [0.0058890605598385295, 0.006801884027005071, 0.001975940917258654, 0.007186470289668193, -0.0017127675699461417, 0.010221335339586368, 0.05675278394767019, 0.0018827683883823468, 0.003711973316537776, -0.0033849661488559108], [0.017331454753892663, 0.020639524410164145, 0.013577748661462278, 0.00853657694527473, -0.002253895832614536, 0.0031758022541832492, 0.0018827683883823468, 0.03337464993835848, 0.015255951568551484, -0.018586418759289527], [0.012862393989849095, 0.013722958218007938, 0.01240204276429594, 0.01583330452701923, 0.005490838752786775, 0.01117423489508468, 0.003711973316537776, 0.015255951568551484, 0.053865064374463555, 0.0015681722770679598], [-0.02243819389065216, -0.022577035064209914, -0.008988304439985339, 0.038947516941571475, 0.05698153328183893, 0.033198363745786795, -0.0033849661488559108, -0.018586418759289527, 0.0015681722770679598, 0.27553235020048994]], "cagr": [0.2047506170538158, -0.020611032423436315, 0.1620065336468428, 0.21992374601943077, 0.08435627662364498, 0.2543387111376334, 0.19979106216320552, 0.09409391025776714, 0.35136552323711223, 0.42538251820135686], "frontier": [{"return": 0.19156212817119986, "vol": 0.11032184013529313}, {"return": 0.1990437521937617, "vol": 0.11041469050200003}, {"return": 0.206525376216307, "vol": 0.1106927765058342}, {"return": 0.21400700023886915, "vol": 0.11122223037173899}, {"return": 0.22148862426143126, "vol": 0.11207254642590898}, {"return": 0.22897024828398896, "vol": 0.11323653001183011}, {"return": 0.23645187230654804, "vol": 0.11470463255267214}, {"return": 0.24393349632910732, "vol": 0.11646535391341582}, {"return": 0.25141512035166425, "vol": 0.1185054176309909}, {"return": 0.2588967443742211, "vol": 0.12081159557935878}, {"return": 0.2663783683967734, "vol": 0.12347439156063207}, {"return": 0.2738599924193341, "vol": 0.12671819279655291}, {"return": 0.2813416164418993, "vol": 0.1307238740755994}, {"return": 0.28882324046444613, "vol": 0.13542694402718766}, {"return": 0.2963048644870013, "vol": 0.14080505024032205}, {"return": 0.3037864885095665, "vol": 0.14681010890418483}, {"return": 0.3112681125321246, "vol": 0.1533684937605126}, {"return": 0.3187497365546646, "vol": 0.16041235170305798}, {"return": 0.3262313605772354, "vol": 0.16788058606668071}, {"return": 0.3337129845993465, "vol": 0.17571909593364685}, {"return": 0.3411946086217832, "vol": 0.18388053478311836}, {"return": 0.3486762326446705, "vol": 0.19232379563470328}, {"return": 0.3561578566674729, "vol": 0.20101336911053738}, {"return": 0.3636394806900168, "vol": 0.20992254355500176}, {"return": 0.37112110471192494, "vol": 0.21910295467428315}, {"return": 0.37860272873466017, "vol": 0.22875549630031541}, {"return": 0.386084352757704, "vol": 0.23962443090210842}, {"return": 0.3935659767802617, "vol": 0.2527859860780569}, {"return": 0.4010476008028193, "vol": 0.26792055273147797}, {"return": 0.4085292248253771, "vol": 0.2847136655319069}, {"return": 0.4160108488479348, "vol": 0.3028895855777766}, {"return": 0.4234924728704925, "vol": 0.3222143878049656}, {"return": 0.43097409689286376, "vol": 0.3424936544104369}, {"return": 0.4384557209156079, "vol": 0.36356770464550114}, {"return": 0.4459373449381657, "vol": 0.3853061501673915}, {"return": 0.4534189689607234, "vol": 0.40760270337501814}, {"return": 0.4609005929832812, "vol": 0.43037063002326115}, {"return": 0.4683822170058388, "vol": 0.45353894598016925}, {"return": 0.4758638410283966, "vol": 0.4770493190448722}, {"return": 0.48334546505095444, "vol": 0.5008535824247825}, {"return": 0.49082708907341877, "vol": 0.5249117546789865}], "minVol": {"weights": {"KO": 0.2620855194286515, "PEP": 0.03904076285224743, "MNST": 0.04881883873025044, "AAPL": 0.0, "MSFT": 0.12286868791978302, "JPM": 0.08894233291653035, "XOM": 0.1623448103684804, "PG": 0.1802722640301182, "WMT": 0.04756192522692912, "NVDA": 0.04806485852700964}, "return": 0.19156212817120277, "vol": 0.11032184013533204, "sharpe": 1.328496043860533}, "equal": {"weights": {"KO": 0.1, "PEP": 0.1, "MNST": 0.1, "AAPL": 0.1, "MSFT": 0.1, "JPM": 0.1, "XOM": 0.1, "PG": 0.1, "WMT": 0.1, "NVDA": 0.1}, "return": 0.2130561964932613, "vol": 0.12430407642421522, "sharpe": 1.3519765507909192}, "beverage": {"weights": {"KO": 0.3333333333333333, "PEP": 0.3333333333333333, "MNST": 0.3333333333333333, "AAPL": 0.0, "MSFT": 0.0, "JPM": 0.0, "XOM": 0.0, "PG": 0.0, "WMT": 0.0, "NVDA": 0.0}, "return": 0.12745478292701748, "vol": 0.16459757534955718, "sharpe": 0.5009477372428336}, "avgSingleVol": 0.25791096045598644, "avgCorr": 0.15955795260623948}}};
+/*OPT-START*/
+function efProjectSimplex(v){
+  var u=v.slice().sort(function(a,b){return b-a;}), css=0, rho=0;
+  for(var i=0;i<u.length;i++){ css+=u[i]; if(u[i]-(css-1)/(i+1)>0) rho=i; }
+  var theta=(u.slice(0,rho+1).reduce(function(s,x){return s+x;},0)-1)/(rho+1);
+  return v.map(function(x){return Math.max(x-theta,0);});
+}
+function efStats(w,mu,cov,rf){
+  var ret=0,varr=0,i,j;
+  for(i=0;i<w.length;i++){ ret+=w[i]*mu[i];
+    for(j=0;j<w.length;j++) varr+=w[i]*w[j]*cov[i][j]; }
+  var vol=Math.sqrt(Math.max(varr,0));
+  return {ret:ret,vol:vol,sharpe:vol>0?(ret-rf)/vol:0};
+}
+function efMaxSharpe(mu,cov,rf,extraStarts){
+  var n=mu.length, e=mu.map(function(m){return m-rf;});
+  function grad(w){
+    var num=0,varr=0,cw=[],i,j;
+    for(i=0;i<n;i++){ num+=w[i]*e[i]; cw[i]=0;
+      for(j=0;j<n;j++){ cw[i]+=cov[i][j]*w[j]; } varr+=w[i]*cw[i]; }
+    var vol=Math.sqrt(Math.max(varr,1e-18));
+    return e.map(function(ei,i){ return ei/vol - num*cw[i]/(vol*vol*vol); });
+  }
+  function run(w){
+    var f=efStats(w,mu,cov,rf).sharpe;
+    for(var iter=0;iter<800;iter++){
+      var g=grad(w), step=1.0, improved=false;
+      while(step>1e-10){
+        var cand=efProjectSimplex(w.map(function(wi,i){return wi+step*g[i];}));
+        var fc=efStats(cand,mu,cov,rf).sharpe;
+        if(fc>f+1e-12){ w=cand; f=fc; improved=true; break; }
+        step/=2;
+      }
+      if(!improved) break;
+    }
+    return {w:w,f:f};
+  }
+  var starts=[mu.map(function(){return 1/n;})];
+  for(var i=0;i<n;i++){ var s=mu.map(function(){return 0;}); s[i]=1; starts.push(s); }
+  (extraStarts||[]).forEach(function(s){ starts.push(s.slice()); });
+  var best=null;
+  starts.forEach(function(s){ var r=run(s); if(!best||r.f>best.f) best=r; });
+  var w=best.w.map(function(x){return x<1e-6?0:x;});
+  var sum=w.reduce(function(a,b){return a+b;},0);
+  return w.map(function(x){return x/sum;});
+}
+/*OPT-END*/
+
+var $=function(id){return document.getElementById(id);};
+function pc(x,dp){ return (100*x).toFixed(dp===undefined?1:dp)+"%"; }
+function weightsArray(p){ return DATA.tickers.map(function(t){return p.weights[t];}); }
+
+function drawChart(L,msW,rf){
+  var W=640,H=420,ml=56,mr=14,mt=14,mb=46;
+  var x0=0.08,x1=0.32,y0=0,y1=0.32;
+  function X(v){return ml+(v-x0)/(x1-x0)*(W-ml-mr);}
+  function Y(r){return H-mb-(r-y0)/(y1-y0)*(H-mt-mb);}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" font-family="Helvetica,Arial,sans-serif" font-size="12">';
+  var v,r;
+  for(v=0.08;v<=0.321;v+=0.04){ s+='<line x1="'+X(v)+'" y1="'+mt+'" x2="'+X(v)+'" y2="'+(H-mb)+'" stroke="rgba(128,128,128,.25)"/>'
+    +'<text x="'+X(v)+'" y="'+(H-mb+18)+'" text-anchor="middle" fill="currentColor" opacity=".65">'+pc(v,0)+'</text>'; }
+  for(r=0;r<=0.321;r+=0.05){ s+='<line x1="'+ml+'" y1="'+Y(r)+'" x2="'+(W-mr)+'" y2="'+Y(r)+'" stroke="rgba(128,128,128,.25)"/>'
+    +'<text x="'+(ml-6)+'" y="'+(Y(r)+4)+'" text-anchor="end" fill="currentColor" opacity=".65">'+pc(r,0)+'</text>'; }
+  s+='<text x="'+((ml+W-mr)/2)+'" y="'+(H-6)+'" text-anchor="middle" fill="currentColor" opacity=".78">Annualised volatility</text>';
+  s+='<text x="14" y="'+(H/2)+'" text-anchor="middle" fill="currentColor" opacity=".78" transform="rotate(-90 14 '+(H/2)+')">Annualised return</text>';
+  var pts=L.frontier.filter(function(p){return p.vol<=x1&&p["return"]<=y1;})
+    .map(function(p){return X(p.vol).toFixed(1)+","+Y(p["return"]).toFixed(1);}).join(" ");
+  s+='<polyline points="'+pts+'" fill="none" stroke="#2563eb" stroke-width="2.5"/>';
+  DATA.tickers.forEach(function(t,i){
+    var vol=Math.sqrt(L.cov[i][i]), ret=L.mu[i];
+    if(vol>x1||ret>y1) return;
+    s+='<circle cx="'+X(vol)+'" cy="'+Y(ret)+'" r="4" fill="#9ca3af"/>'
+      +'<text x="'+(X(vol)+7)+'" y="'+(Y(ret)+4)+'" fill="currentColor" opacity=".7">'+t+'</text>';
+  });
+  function marker(w,rfv,color,label,dy){
+    var st=efStats(w,L.mu,L.cov,rfv);
+    if(st.vol>x1||st.ret>y1) return "";
+    return '<circle cx="'+X(st.vol)+'" cy="'+Y(st.ret)+'" r="6" fill="'+color+'" stroke="#fff" stroke-width="1.5"/>'
+      +'<text x="'+(X(st.vol)+9)+'" y="'+(Y(st.ret)+dy)+'" fill="'+color+'" font-weight="bold">'+label+'</text>';
+  }
+  s+=marker(weightsArray(L.beverage),rf,"#b45309","Beverage-only",14);
+  s+=marker(weightsArray(L.equal),rf,"#059669","Equal-weight",-8);
+  s+=marker(weightsArray(L.minVol),rf,"#7c3aed","Min-vol",14);
+  s+=marker(msW,rf,"#dc2626","Max-Sharpe",-8);
+  s+='</svg>';
+  $("ef-chart").innerHTML=s;
+}
+
+function render(){
+  var years=$("ef-lookback").value;
+  var rf=parseFloat($("ef-rf").value)/100;
+  if(!isFinite(rf)) rf=DATA.riskFree;
+  var L=DATA.lookbacks[years];
+  var msW=efMaxSharpe(L.mu,L.cov,rf,[weightsArray(L.minVol),weightsArray(L.equal)]);
+  var ms=efStats(msW,L.mu,L.cov,rf);
+  var mv=efStats(weightsArray(L.minVol),L.mu,L.cov,rf);
+  var eq=efStats(weightsArray(L.equal),L.mu,L.cov,rf);
+  var bev=efStats(weightsArray(L.beverage),L.mu,L.cov,rf);
+
+  $("ef-window").textContent=L.windowStart+" to "+L.windowEnd+" · "+L.tradingDays+" daily returns";
+  $("ef-ms-sharpe").textContent="Sharpe "+ms.sharpe.toFixed(2);
+  $("ef-ms-stats").textContent=pc(ms.ret)+" return · "+pc(ms.vol)+" vol";
+  $("ef-mv-vol").textContent=pc(mv.vol)+" vol";
+  $("ef-mv-stats").textContent=pc(mv.ret)+" return · Sharpe "+mv.sharpe.toFixed(2);
+  $("ef-eq-vol").textContent=pc(eq.vol)+" vol";
+  $("ef-eq-stats").textContent=pc(eq.ret)+" return · Sharpe "+eq.sharpe.toFixed(2);
+  $("ef-avg-vol").textContent=pc(L.avgSingleVol)+" vol";
+
+  $("ef-weights").innerHTML=DATA.tickers.map(function(t,i){
+    return "<tr><td>"+t+"</td><td>"+pc(msW[i])+"</td><td>"+pc(L.minVol.weights[t])
+      +"</td><td>"+pc(L.equal.weights[t])+"</td><td>"+pc(L.beverage.weights[t])+"</td></tr>";
+  }).join("");
+  function statRow(label,f){ return "<tr><th>"+label+"</th><td>"+f(ms)+"</td><td>"+f(mv)
+    +"</td><td>"+f(eq)+"</td><td>"+f(bev)+"</td></tr>"; }
+  $("ef-weight-stats").innerHTML=
+    statRow("Return",function(s){return pc(s.ret);})
+    +statRow("Volatility",function(s){return pc(s.vol);})
+    +statRow("Sharpe",function(s){return s.sharpe.toFixed(2);});
+
+  $("ef-assets").innerHTML=DATA.tickers.map(function(t,i){
+    var vol=Math.sqrt(L.cov[i][i]);
+    return "<tr><td>"+t+"</td><td>"+DATA.names[t]+"</td><td>"+pc(L.mu[i])+"</td><td>"
+      +pc(L.cagr[i])+"</td><td>"+pc(vol)+"</td><td>"+((L.mu[i]-rf)/vol).toFixed(2)+"</td></tr>";
+  }).join("");
+
+  drawChart(L,msW,rf);
+}
+$("ef-lookback").addEventListener("change",render);
+$("ef-rf").addEventListener("input",render);
+render();
+})();
+</script>
+</section>
